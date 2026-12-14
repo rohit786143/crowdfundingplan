@@ -362,8 +362,8 @@ export default function AdminPanelPage() {
     setLoading(true);
     try {
       const message = `Verify Admin Access for CommunityProtocol (${PROTOCOL_ADDRESS}) at ${new Date().toISOString()}`;
-      if (!useDemoAdmin && isConnected) {
-        await signMessageAsync({ message });
+      if (!useDemoAdmin && isConnected && connectedAddress) {
+        await signMessageAsync({ account: connectedAddress, message });
       } else {
         const demoClient = getDemoWalletClient(activeWallet);
         await demoClient.signMessage({ account: activeWallet, message });

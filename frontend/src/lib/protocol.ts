@@ -38,15 +38,15 @@ export const USDT_ABI = deployments.abis.MockUSDT as Abi;
 export const PROTOCOL_ABI = deployments.abis.CommunityProtocol as Abi;
 export const TEST_POOL_ADDRESSES = (deployments.testPoolAddresses || []) as Address[];
 
-export const publicClient = createPublicClient({
-  chain: activeChain,
+export const publicClient: any = createPublicClient({
+  chain: activeChain as any,
   transport: http(RPC_URL),
 });
 
-export function getDemoWalletClient(account: Address) {
+export function getDemoWalletClient(account: Address): any {
   return createWalletClient({
     account,
-    chain: activeChain,
+    chain: activeChain as any,
     transport: http(RPC_URL),
   });
 }
