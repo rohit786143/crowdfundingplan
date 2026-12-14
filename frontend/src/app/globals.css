@@ -1,0 +1,316 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #2b103f;
+    color: #fdf2f8;
+  }
+}
+
+/* Animated Flowing Cosmic Rose-Violet Gradient Border + Glass Light Sweep */
+@keyframes borderFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes cardLightGlide {
+  0% { transform: translateX(-160%) skewX(-22deg); }
+  55%, 100% { transform: translateX(280%) skewX(-22deg); }
+}
+
+@keyframes textLightSweep {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* Moving Luminous Light Text Utilities (Bold, Pure-Bright & 100% Visible) */
+.text-light-move {
+  background: linear-gradient(
+    110deg,
+    #ffffff 0%,
+    #ffffff 28%,
+    #fef08a 48%,
+    #ffffff 68%,
+    #ffffff 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+  filter: drop-shadow(0 1px 2px rgba(12, 2, 26, 0.9));
+  animation: textLightSweep 3.8s linear infinite;
+}
+
+.text-light-emerald {
+  background: linear-gradient(
+    110deg,
+    #6ee7b7 0%,
+    #ffffff 42%,
+    #a7f3d0 68%,
+    #6ee7b7 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+  filter: drop-shadow(0 1px 2px rgba(8, 20, 16, 0.9));
+  animation: textLightSweep 3.4s linear infinite;
+}
+
+.text-light-gold {
+  background: linear-gradient(
+    110deg,
+    #fef08a 0%,
+    #ffffff 42%,
+    #fde047 68%,
+    #fef08a 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+  filter: drop-shadow(0 1px 2px rgba(24, 14, 2, 0.9));
+  animation: textLightSweep 3.6s linear infinite;
+}
+
+.text-light-pink {
+  background: linear-gradient(
+    110deg,
+    #fbcfe8 0%,
+    #ffffff 42%,
+    #f9a8d4 68%,
+    #fbcfe8 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+  filter: drop-shadow(0 1px 2px rgba(28, 4, 24, 0.9));
+  animation: textLightSweep 3.6s linear infinite;
+}
+
+.text-light-sky {
+  background: linear-gradient(
+    110deg,
+    #bae6fd 0%,
+    #ffffff 42%,
+    #7dd3fc 68%,
+    #bae6fd 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+  filter: drop-shadow(0 1px 2px rgba(8, 16, 36, 0.9));
+  animation: textLightSweep 3.8s linear infinite;
+}
+
+/* Small Coins Moving Smoothly Inside Dashboard Boxes */
+@keyframes miniCoinFloatA {
+  0%   { transform: translate3d(0px, 0px, 0px) rotateY(0deg) rotateZ(0deg); }
+  25%  { transform: translate3d(58px, -18px, 0px) rotateY(120deg) rotateZ(15deg); }
+  50%  { transform: translate3d(110px, 14px, 0px) rotateY(240deg) rotateZ(-10deg); }
+  75%  { transform: translate3d(44px, 24px, 0px) rotateY(320deg) rotateZ(12deg); }
+  100% { transform: translate3d(0px, 0px, 0px) rotateY(360deg) rotateZ(0deg); }
+}
+
+@keyframes miniCoinFloatB {
+  0%   { transform: translate3d(0px, 0px, 0px) rotateY(0deg) rotateZ(0deg); }
+  33%  { transform: translate3d(-65px, 22px, 0px) rotateY(-140deg) rotateZ(-14deg); }
+  66%  { transform: translate3d(-115px, -16px, 0px) rotateY(-260deg) rotateZ(12deg); }
+  100% { transform: translate3d(0px, 0px, 0px) rotateY(-360deg) rotateZ(0deg); }
+}
+
+@keyframes miniCoinFloatC {
+  0%   { transform: translate3d(0px, 0px, 0px) rotateY(0deg); }
+  50%  { transform: translate3d(70px, -24px, 0px) rotateY(180deg); }
+  100% { transform: translate3d(0px, 0px, 0px) rotateY(360deg); }
+}
+
+.mini-coin-a { animation: miniCoinFloatA 11s ease-in-out infinite; }
+.mini-coin-b { animation: miniCoinFloatB 13s ease-in-out infinite; }
+.mini-coin-c { animation: miniCoinFloatC 9.5s ease-in-out infinite; }
+
+/* Matching Animated Rose-Pink & Violet Cosmic Frosted-Glass Card */
+.smart-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(54, 16, 82, 0.78), rgba(92, 24, 118, 0.68), rgba(34, 22, 78, 0.82)) padding-box,
+    linear-gradient(125deg, #f472b6, #e879f9, #fbbf24, #a855f7, #ec4899) border-box;
+  background-size: 100% 100%, 260% 260%;
+  border: 1.5px solid transparent;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow:
+    0 20px 44px -14px rgba(15, 4, 30, 0.65),
+    0 0 26px -6px rgba(236, 72, 153, 0.34),
+    inset 0 1px 0 rgba(255, 228, 242, 0.28);
+  animation: borderFlow 6s ease infinite;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.smart-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 228, 242, 0.14) 50%,
+    transparent 100%
+  );
+  animation: cardLightGlide 6.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.smart-card > :not(.card-mini-coins) {
+  position: relative;
+  z-index: 2;
+}
+
+.card-mini-coins {
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.smart-card:hover {
+  box-shadow:
+    0 26px 54px -14px rgba(15, 4, 30, 0.75),
+    0 0 34px -4px rgba(244, 114, 182, 0.55),
+    inset 0 1px 0 rgba(255, 240, 248, 0.42);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 26s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.animate-spin-slow { animation: spinSlow 18s linear infinite; }
+.animate-spin-reverse { animation: spinReverse 24s linear infinite; }
+
+/* 7 Faster Full-Page Sweeping 3D Floating Coin Paths (Moves across the entire viewport!) */
+@keyframes coinPath1 {
+  0%   { transform: perspective(800px) translate3d(0vw, 0vh, 0px) rotateY(0deg) rotateX(10deg) rotateZ(0deg); }
+  25%  { transform: perspective(800px) translate3d(-42vw, 24vh, 0px) rotateY(140deg) rotateX(-12deg) rotateZ(12deg); }
+  50%  { transform: perspective(800px) translate3d(-72vw, 56vh, 0px) rotateY(260deg) rotateX(10deg) rotateZ(-8deg); }
+  75%  { transform: perspective(800px) translate3d(-30vw, 34vh, 0px) rotateY(330deg) rotateX(-8deg) rotateZ(10deg); }
+  100% { transform: perspective(800px) translate3d(0vw, 0vh, 0px) rotateY(360deg) rotateX(10deg) rotateZ(0deg); }
+}
+
+@keyframes coinPath2 {
+  0%   { transform: perspective(800px) translate3d(0vw, 0vh, 0px) rotateY(0deg) rotateX(-8deg) rotateZ(0deg); }
+  33%  { transform: perspective(800px) translate3d(48vw, 32vh, 0px) rotateY(-130deg) rotateX(14deg) rotateZ(-14deg); }
+  66%  { transform: perspective(800px) translate3d(76vw, 62vh, 0px) rotateY(-250deg) rotateX(-10deg) rotateZ(10deg); }
+  100% { transform: perspective(800px) translate3d(0vw, 0vh, 0px) rotateY(-360deg) rotateX(-8deg) rotateZ(0deg); }
+}
+
+@keyframes coinPath3 {
+  0%   { transform: perspective(800px) translate3d(0vw, 0vh, 0px) rotateY(0deg) rotateX(12deg); }
+  33%  { transform: perspective(800px) translate3d(-46vw, -36vh, 0px) rotateY(150deg) rotateX(-14deg); }
+  66%  { transform: perspective(800px) translate3d(-76vw, -12vh, 0px) rotateY(270deg) rotateX(10deg); }
+  100% { transform: perspective(800px) translate3d(0vw, 0vh, 0px) rotateY(360deg) rotateX(12deg); }
+}
+
+@keyframes coinPath4 {
+  0%   { transform: perspective(800px) translate3d(0vw, 0vh, 0px) rotateY(0deg) rotateX(-10deg); }
+  33%  { transform: perspective(800px) translate3d(40vw, -44vh, 0px) rotateY(-145deg) rotateX(12deg); }
+  66%  { transform: perspective(800px) translate3d(72vw, -24vh, 0px) rotateY(-260deg) rotateX(-12deg); }
+  100% { transform: perspective(800px) translate3d(0vw, 0vh, 0px) rotateY(-360deg) rotateX(-10deg); }
+}
+
+@keyframes coinPath5 {
+  0%   { transform: perspective(800px) translate3d(0vw, 0vh, 0px) rotateY(0deg) rotateX(8deg); }
+  50%  { transform: perspective(800px) translate3d(-74vw, 28vh, 0px) rotateY(180deg) rotateX(-14deg); }
+  100% { transform: perspective(800px) translate3d(0vw, 0vh, 0px) rotateY(360deg) rotateX(8deg); }
+}
+
+@keyframes coinPath6 {
+  0%   { transform: perspective(800px) translate3d(0vw, 0vh, 0px) rotateY(0deg) rotateX(-12deg); }
+  33%  { transform: perspective(800px) translate3d(-38vw, -52vh, 0px) rotateY(-135deg) rotateX(10deg); }
+  66%  { transform: perspective(800px) translate3d(28vw, -46vh, 0px) rotateY(-255deg) rotateX(-8deg); }
+  100% { transform: perspective(800px) translate3d(0vw, 0vh, 0px) rotateY(-360deg) rotateX(-12deg); }
+}
+
+@keyframes coinPath7 {
+  0%   { transform: perspective(800px) translate3d(0vw, 0vh, 0px) rotateY(0deg) rotateX(10deg); }
+  33%  { transform: perspective(800px) translate3d(-34vw, 44vh, 0px) rotateY(140deg) rotateX(-10deg); }
+  66%  { transform: perspective(800px) translate3d(34vw, 38vh, 0px) rotateY(265deg) rotateX(12deg); }
+  100% { transform: perspective(800px) translate3d(0vw, 0vh, 0px) rotateY(360deg) rotateX(10deg); }
+}
+
+.coin-path-1 { animation: coinPath1 15s ease-in-out infinite; }
+.coin-path-2 { animation: coinPath2 17s ease-in-out infinite; }
+.coin-path-3 { animation: coinPath3 16s ease-in-out infinite; }
+.coin-path-4 { animation: coinPath4 14.5s ease-in-out infinite; }
+.coin-path-5 { animation: coinPath5 18s ease-in-out infinite; }
+.coin-path-6 { animation: coinPath6 15.5s ease-in-out infinite; }
+.coin-path-7 { animation: coinPath7 16.5s ease-in-out infinite; }
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  45%, 100% { transform: translateX(280%) skewX(-20deg); }
+}
+
+.shimmer-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.24) 50%, transparent 100%);
+  animation: shimmerSweep 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-float-icon { animation: floatIcon 2.4s ease-in-out infinite; }
+
+@keyframes flowDash {
+  to { stroke-dashoffset: -24; }
+}
+
+.animate-flow-dash {
+  stroke-dasharray: 6 6;
+  animation: flowDash 1s linear infinite;
+}

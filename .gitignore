@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Secrets & Environment Files (NEVER commit private keys!)
+.env
+.env.*
+!.env.example
+frontend/.env.local
+frontend/.env*.local
+
+# Hardhat build outputs
+cache/
+artifacts/
+typechain/
+typechain-types/
+
+# Next.js build outputs
+frontend/.next/
+frontend/out/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
