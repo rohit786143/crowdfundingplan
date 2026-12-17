@@ -31,6 +31,7 @@ import {
   Network,
   Crown,
   ArrowUpRight,
+  X,
 } from "lucide-react";
 import {
   publicClient,
@@ -99,6 +100,19 @@ interface HistoryEvent {
 }
 
 type TopTab = "home" | "matrix" | "team" | "royalty";
+type IncomeCategory = "all" | "direct" | "monoline" | "part1" | "part2" | "royalty" | "claimed";
+
+interface PersonalIncomeRow {
+  category: Exclude<IncomeCategory, "all">;
+  fromAddress?: string;
+  fromId?: number;
+  sourceLabel: string;
+  detail: string;
+  amount: string;
+  badgeColor: string;
+  blockNumber: bigint;
+  txHash: string;
+}
 
 const toNum = (val: bigint | undefined, decimals: number) =>
   val ? Number(fmtUsdt(val, decimals).replace(/,/g, "")) : 0;
@@ -236,6 +250,8 @@ function UserAppInner() {
     utc: { year: 2026, month: 1, day: 1 },
   });
   const [events, setEvents] = useState<HistoryEvent[]>([]);
+  const [personalLedger, setPersonalLedger] = useState<PersonalIncomeRow[]>([]);
+  const [ledgerModalCat, setLedgerModalCat] = useState<IncomeCategory | null>(null);
 
   const [claimInput, setClaimInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -444,6 +460,167 @@ function UserAppInner() {
         fromBlock,
       });
 
+      // Build Address -> User ID lookup map (from UserRegistered events + directory + fallback lookup)
+      const addrToId = new Map<string, number>();
+      for (const acc of registeredList) {
+        addrToId.set(acc.address.toLowerCase(), acc.id);
+      }
+      for (const log of logs as any[]) {
+        if (log.eventName === "UserRegistered" && log.args?.user && log.args?.userId) {
+          addrToId.set(String(log.args.user).toLowerCase(), Number(log.args.userId));
+        }
+      }
+
+      const myAddr = sessionAddress.toLowerCase();
+      const missingAddrs = new Set<string>();
+      for (const log of logs as any[]) {
+        const fromA = log.args?.fromUser ? String(log.args.fromUser).toLowerCase() : "";
+        if (fromA && !addrToId.has(fromA)) missingAddrs.add(String(log.args.fromUser));
+      }
+      if (missingAddrs.size > 0) {
+        await Promise.all(
+          Array.from(missingAddrs)
+            .slice(0, 25)
+            .map(async (addr) => {
+              try {
+                const inf: any = await publicClient.readContract({
+                  address: PROTOCOL_ADDRESS,
+                  abi: PROTOCOL_ABI,
+                  functionName: "getUserInfo",
+                  args: [addr as Address],
+                });
+                if (inf?.id && Number(inf.id) > 0) {
+                  addrToId.set(addr.toLowerCase(), Number(inf.id));
+                }
+              } catch {}
+            })
+        );
+      }
+
+      const idLabel = (addr?: string) => {
+        if (!addr) return "Protocol";
+        const found = addrToId.get(addr.toLowerCase());
+        return found ? `ID #${found} (${shortAddr(addr)})` : shortAddr(addr);
+      };
+
+      // Build personal per-stream income ledger for logged-in user
+      const myRows: PersonalIncomeRow[] = [];
+      for (const log of logs as any[]) {
+        const ev = log.eventName;
+        const args = log.args || {};
+
+        if (ev === "DirectIncomePaid" && String(args.sponsor || "").toLowerCase() === myAddr) {
+          const fromA = String(args.fromUser || "");
+          myRows.push({
+            category: "direct",
+            fromAddress: fromA,
+            fromId: addrToId.get(fromA.toLowerCase()),
+            sourceLabel: "Direct Sponsor ($5)",
+            detail: "New $25 registration credited to Claimable Balance",
+            amount: `+$${fmtUsdt(args.amount, decimals)}`,
+            badgeColor: "bg-emerald-500/25 text-emerald-200 border border-emerald-400/50",
+            blockNumber: log.blockNumber,
+            txHash: log.transactionHash,
+          });
+        } else if (ev === "MonoLinePaid" && String(args.recipient || "").toLowerCase() === myAddr) {
+          const fromA = String(args.fromUser || "");
+          myRows.push({
+            category: "monoline",
+            fromAddress: fromA,
+            fromId: addrToId.get(fromA.toLowerCase()),
+            sourceLabel: `Mono-Line ${args.isFromDownline ? "Downline" : "Upline"} #${args.offset}`,
+            detail: Number(args.sourceType) === 0 ? "$25 Entry Mono-Line" : "5% Claim Mono-Line (5↑ / 5↓, 0 Directs)",
+            amount: `+$${fmtUsdt(args.amount, decimals)}`,
+            badgeColor: "bg-pink-500/25 text-pink-200 border border-pink-400/50",
+            blockNumber: log.blockNumber,
+            txHash: log.transactionHash,
+          });
+        } else if (ev === "GenerationIncomePaid" && String(args.recipient || "").toLowerCase() === myAddr) {
+          const fromA = String(args.fromUser || "");
+          const genIdx = Number(args.generation) - 1;
+          const pct = GEN_TABLE[genIdx]?.pct || 0;
+          myRows.push({
+            category: "part1",
+            fromAddress: fromA,
+            fromId: addrToId.get(fromA.toLowerCase()),
+            sourceLabel: `Gen ${args.generation} (${pct}%)`,
+            detail: Number(args.sourceType) === 0 ? "Part 1 ($10 Entry Pool)" : "10% Claim Generation Flow",
+            amount: `+$${fmtUsdt(args.amount, decimals)}`,
+            badgeColor: "bg-sky-500/25 text-sky-200 border border-sky-400/50",
+            blockNumber: log.blockNumber,
+            txHash: log.transactionHash,
+          });
+        } else if (ev === "MatrixSeatPaid" && String(args.recipient || "").toLowerCase() === myAddr) {
+          const fromA = String(args.fromUser || "");
+          const rName = RANK_TABLE[Number(args.rank)]?.name || `R${args.rank}`;
+          const tot = (args.immediateAmount || 0n) + (args.reserveAmount || 0n);
+          myRows.push({
+            category: "part2",
+            fromAddress: fromA,
+            fromId: addrToId.get(fromA.toLowerCase()),
+            sourceLabel: `2×2 Matrix ${rName} Seat`,
+            detail: `Claimable: $${fmtUsdt(args.immediateAmount, decimals)} • Reserve: $${fmtUsdt(args.reserveAmount, decimals)}`,
+            amount: `+$${fmtUsdt(tot, decimals)}`,
+            badgeColor: "bg-violet-500/25 text-violet-200 border border-violet-400/50",
+            blockNumber: log.blockNumber,
+            txHash: log.transactionHash,
+          });
+        } else if (ev === "UpgradeReserveReleased" && String(args.user || "").toLowerCase() === myAddr) {
+          const rName = RANK_TABLE[Number(args.targetRank)]?.name || `R${args.targetRank}`;
+          myRows.push({
+            category: "part2",
+            fromAddress: sessionAddress,
+            fromId: addrToId.get(myAddr),
+            sourceLabel: `${rName} Reserve Released`,
+            detail: `Self-upgrade unlocked ${rName} reserve into Claimable Balance`,
+            amount: `+$${fmtUsdt(args.amount, decimals)}`,
+            badgeColor: "bg-amber-500/25 text-amber-200 border border-amber-400/50",
+            blockNumber: log.blockNumber,
+            txHash: log.transactionHash,
+          });
+        } else if (ev === "RoyaltyDistributed") {
+          const userTierNum = Number(tier);
+          const r5Paid = (args.r5Distributed || 0n) as bigint;
+          const r5Cnt = Number(args.r5Count || 0);
+          const r6Paid = (args.r6Distributed || 0n) as bigint;
+          const r6Cnt = Number(args.r6Count || 0);
+          if (userTierNum === 1 && r5Paid > 0n && r5Cnt > 0) {
+            myRows.push({
+              category: "royalty",
+              sourceLabel: `R5 Royalty (Day ${args.dayMarker})`,
+              detail: `Cycle #${args.cycleId} • Split among ${r5Cnt} R5 leaders`,
+              amount: `+$${fmtUsdt(r5Paid / BigInt(r5Cnt), decimals, 4)}`,
+              badgeColor: "bg-amber-500/25 text-amber-200 border border-amber-400/50",
+              blockNumber: log.blockNumber,
+              txHash: log.transactionHash,
+            });
+          } else if (userTierNum === 2 && r6Paid > 0n && r6Cnt > 0) {
+            myRows.push({
+              category: "royalty",
+              sourceLabel: `R6+ Royalty (Day ${args.dayMarker})`,
+              detail: `Cycle #${args.cycleId} • Split among ${r6Cnt} R6+ leaders`,
+              amount: `+$${fmtUsdt(r6Paid / BigInt(r6Cnt), decimals, 4)}`,
+              badgeColor: "bg-amber-500/25 text-amber-200 border border-amber-400/50",
+              blockNumber: log.blockNumber,
+              txHash: log.transactionHash,
+            });
+          }
+        } else if (ev === "ClaimProcessed" && String(args.user || "").toLowerCase() === myAddr) {
+          myRows.push({
+            category: "claimed",
+            fromAddress: sessionAddress,
+            fromId: addrToId.get(myAddr),
+            sourceLabel: "75% Cash Claimed",
+            detail: `Gross Claim: $${fmtUsdt(args.grossAmount, decimals)} (10% Gen • 5% Mono • 5% Royalty • 5% Admin)`,
+            amount: `+$${fmtUsdt(args.cashToWallet, decimals)}`,
+            badgeColor: "bg-teal-500/25 text-teal-200 border border-teal-400/50",
+            blockNumber: log.blockNumber,
+            txHash: log.transactionHash,
+          });
+        }
+      }
+      setPersonalLedger(myRows.reverse());
+
       const parsed: HistoryEvent[] = logs
         .map((log: any) => {
           const ev = log.eventName;
@@ -452,7 +629,7 @@ function UserAppInner() {
             return {
               type: "Direct $5",
               badgeColor: "bg-emerald-50 text-emerald-700 border border-emerald-200",
-              summary: `${shortAddr(args.fromUser)} -> Sponsor ${shortAddr(args.sponsor)}`,
+              summary: `${idLabel(args.fromUser)} -> Sponsor ${idLabel(args.sponsor)}`,
               amount: `$${fmtUsdt(args.amount, decimals)}`,
               blockNumber: log.blockNumber,
               txHash: log.transactionHash,
@@ -462,7 +639,7 @@ function UserAppInner() {
             return {
               type: `Mono-Line ${args.isFromDownline ? "Down" : "Up"} #${args.offset}`,
               badgeColor: "bg-violet-50 text-violet-700 border border-violet-200",
-              summary: `${shortAddr(args.fromUser)} -> ${shortAddr(args.recipient)} (${Number(args.sourceType) === 0 ? "$25 Entry" : "Claim 5% (5↑ 5↓)"})`,
+              summary: `${idLabel(args.fromUser)} -> ${idLabel(args.recipient)} (${Number(args.sourceType) === 0 ? "$25 Entry" : "Claim 5% (5↑ 5↓)"})`,
               amount: `$${fmtUsdt(args.amount, decimals)}`,
               blockNumber: log.blockNumber,
               txHash: log.transactionHash,
@@ -472,7 +649,7 @@ function UserAppInner() {
             return {
               type: `Gen ${args.generation} Income`,
               badgeColor: "bg-blue-50 text-blue-700 border border-blue-200",
-              summary: `${shortAddr(args.fromUser)} -> ${shortAddr(args.recipient)} (${Number(args.sourceType) === 0 ? "Entry" : "Claim 10%"})`,
+              summary: `${idLabel(args.fromUser)} -> ${idLabel(args.recipient)} (${Number(args.sourceType) === 0 ? "Entry" : "Claim 10%"})`,
               amount: `$${fmtUsdt(args.amount, decimals)}`,
               blockNumber: log.blockNumber,
               txHash: log.transactionHash,
@@ -482,7 +659,7 @@ function UserAppInner() {
             return {
               type: `Pass-Up Gen ${args.generation}`,
               badgeColor: "bg-amber-50 text-amber-800 border border-amber-200",
-              summary: `Skipped ${shortAddr(args.skippedUpline)} (${Number(args.actualDirects)}/${args.requiredDirects} directs)`,
+              summary: `Skipped ${idLabel(args.skippedUpline)} (${Number(args.actualDirects)}/${args.requiredDirects} directs)`,
               amount: `$${fmtUsdt(args.amount, decimals)}`,
               blockNumber: log.blockNumber,
               txHash: log.transactionHash,
@@ -493,7 +670,7 @@ function UserAppInner() {
             return {
               type: `Matrix ${rName}`,
               badgeColor: "bg-indigo-50 text-indigo-700 border border-indigo-200",
-              summary: `${shortAddr(args.fromUser)} -> ${shortAddr(args.recipient)} (Reserve: $${fmtUsdt(args.reserveAmount, decimals)})`,
+              summary: `${idLabel(args.fromUser)} -> ${idLabel(args.recipient)} (Reserve: $${fmtUsdt(args.reserveAmount, decimals)})`,
               amount: `$${fmtUsdt(args.immediateAmount + args.reserveAmount, decimals)}`,
               blockNumber: log.blockNumber,
               txHash: log.transactionHash,
@@ -504,7 +681,7 @@ function UserAppInner() {
             return {
               type: "Reserve Released",
               badgeColor: "bg-amber-50 text-amber-800 border border-amber-200",
-              summary: `${shortAddr(args.user)} unlocked ${rName} reserve`,
+              summary: `${idLabel(args.user)} unlocked ${rName} reserve`,
               amount: `+$${fmtUsdt(args.amount, decimals)}`,
               blockNumber: log.blockNumber,
               txHash: log.transactionHash,
@@ -514,7 +691,7 @@ function UserAppInner() {
             return {
               type: "Unified Claim",
               badgeColor: "bg-emerald-50 text-emerald-800 border border-emerald-200",
-              summary: `${shortAddr(args.user)} received $${fmtUsdt(args.cashToWallet, decimals)} cash (75%)`,
+              summary: `${idLabel(args.user)} received $${fmtUsdt(args.cashToWallet, decimals)} cash (75%)`,
               amount: `$${fmtUsdt(args.grossAmount, decimals)}`,
               blockNumber: log.blockNumber,
               txHash: log.transactionHash,
@@ -530,7 +707,7 @@ function UserAppInner() {
     } catch (err) {
       console.error(err);
     }
-  }, [sessionAddress, decimals]);
+  }, [sessionAddress, decimals, registeredList]);
 
   useEffect(() => {
     loadDashboard();
@@ -1268,39 +1445,50 @@ function UserAppInner() {
                       <CardMiniCoins variant={0} />
                       <div className="space-y-3.5">
                         <div className="flex items-center justify-between">
-                          <h3 className="font-black text-light-move text-base tracking-tight">Income Streams Breakdown</h3>
+                          <div>
+                            <h3 className="font-black text-light-move text-base tracking-tight">Income Streams Breakdown</h3>
+                            <div className="text-[10px] font-bold text-pink-200/90">Click any income box to view ID-wise ledger</div>
+                          </div>
                           <button
-                            onClick={() => setActiveTab("royalty")}
+                            onClick={() => setLedgerModalCat("all")}
                             className="text-xs font-black text-light-gold hover:underline flex items-center gap-0.5"
                           >
-                            Ledger <ArrowUpRight className="w-3.5 h-3.5 text-amber-300" />
+                            My Ledger <ArrowUpRight className="w-3.5 h-3.5 text-amber-300" />
                           </button>
                         </div>
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                           {[
-                            { label: "Direct Income ($5)", val: userInfo?.directEarned, box: "bg-gradient-to-br from-emerald-500/25 via-teal-600/20 to-emerald-900/35 border-emerald-400/50", text: "text-light-emerald", iconColor: "text-emerald-300", icon: Zap },
-                            { label: "Mono-Line (5↑ 5↓)", val: userInfo?.monoLineEarned, box: "bg-gradient-to-br from-pink-500/25 via-fuchsia-600/20 to-purple-900/35 border-pink-400/50", text: "text-light-pink", iconColor: "text-pink-300", icon: Layers },
-                            { label: "Part 1 (7-Gen)", val: userInfo?.part1Earned, box: "bg-gradient-to-br from-sky-500/25 via-blue-600/20 to-indigo-900/35 border-sky-400/50", text: "text-light-sky", iconColor: "text-sky-300", icon: Network },
-                            { label: "Part 2 (2×2 Matrix)", val: userInfo?.part2Earned, box: "bg-gradient-to-br from-violet-500/25 via-purple-600/20 to-indigo-900/35 border-violet-400/50", text: "text-light-move", iconColor: "text-violet-300", icon: GitBranch },
-                            { label: "Royalty Pool", val: userInfo?.royaltyEarned, box: "bg-gradient-to-br from-amber-500/25 via-orange-500/20 to-rose-900/35 border-amber-400/55", text: "text-light-gold", iconColor: "text-amber-300", icon: Crown },
-                            { label: "Claimed Cash (75%)", val: userInfo?.totalClaimedCash, box: "bg-gradient-to-br from-teal-500/25 via-cyan-600/20 to-slate-900/35 border-teal-400/55", text: "text-light-emerald", iconColor: "text-teal-300", icon: Wallet },
+                            { cat: "direct" as IncomeCategory, label: "Direct Income ($5)", val: userInfo?.directEarned, box: "bg-gradient-to-br from-emerald-500/25 via-teal-600/20 to-emerald-900/35 border-emerald-400/50 hover:border-emerald-300", text: "text-light-emerald", iconColor: "text-emerald-300", icon: Zap },
+                            { cat: "monoline" as IncomeCategory, label: "Mono-Line (5↑ 5↓)", val: userInfo?.monoLineEarned, box: "bg-gradient-to-br from-pink-500/25 via-fuchsia-600/20 to-purple-900/35 border-pink-400/50 hover:border-pink-300", text: "text-light-pink", iconColor: "text-pink-300", icon: Layers },
+                            { cat: "part1" as IncomeCategory, label: "Part 1 (7-Gen)", val: userInfo?.part1Earned, box: "bg-gradient-to-br from-sky-500/25 via-blue-600/20 to-indigo-900/35 border-sky-400/50 hover:border-sky-300", text: "text-light-sky", iconColor: "text-sky-300", icon: Network },
+                            { cat: "part2" as IncomeCategory, label: "Part 2 (2×2 Matrix)", val: userInfo?.part2Earned, box: "bg-gradient-to-br from-violet-500/25 via-purple-600/20 to-indigo-900/35 border-violet-400/50 hover:border-violet-300", text: "text-light-move", iconColor: "text-violet-300", icon: GitBranch },
+                            { cat: "royalty" as IncomeCategory, label: "Royalty Pool", val: userInfo?.royaltyEarned, box: "bg-gradient-to-br from-amber-500/25 via-orange-500/20 to-rose-900/35 border-amber-400/55 hover:border-amber-300", text: "text-light-gold", iconColor: "text-amber-300", icon: Crown },
+                            { cat: "claimed" as IncomeCategory, label: "Claimed Cash (75%)", val: userInfo?.totalClaimedCash, box: "bg-gradient-to-br from-teal-500/25 via-cyan-600/20 to-slate-900/35 border-teal-400/55 hover:border-teal-300", text: "text-light-emerald", iconColor: "text-teal-300", icon: Wallet },
                           ].map((s, idx) => {
                             const Icon = s.icon;
+                            const countForCat = personalLedger.filter((r) => r.category === s.cat).length;
                             return (
-                              <motion.div
+                              <motion.button
                                 key={s.label}
+                                type="button"
+                                onClick={() => setLedgerModalCat(s.cat)}
                                 whileHover={{ y: -3, scale: 1.02 }}
-                                className={`relative overflow-hidden p-3.5 rounded-2xl border ${s.box} backdrop-blur-md flex items-center justify-between shadow-[0_8px_22px_-8px_rgba(0,0,0,0.45)] transition`}
+                                whileTap={{ scale: 0.98 }}
+                                className={`relative overflow-hidden text-left p-3.5 rounded-2xl border ${s.box} backdrop-blur-md flex items-center justify-between shadow-[0_8px_22px_-8px_rgba(0,0,0,0.45)] cursor-pointer transition`}
                               >
                                 <CardMiniCoins variant={idx} compact />
-                                <div className="relative z-10">
-                                  <div className="text-[11px] font-black text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)]">{s.label}</div>
+                                <div className="relative z-10 min-w-0">
+                                  <div className="text-[11px] font-black text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.85)] truncate">{s.label}</div>
                                   <div className={`font-mono font-black text-base mt-0.5 tabular-nums ${s.text}`}>
                                     ${fmtUsdt(s.val, decimals)}
                                   </div>
+                                  <div className="text-[10px] font-bold text-white/80 mt-0.5 flex items-center gap-1">
+                                    <span>{countForCat} tx</span>
+                                    <span className="text-pink-200">• View Ledger →</span>
+                                  </div>
                                 </div>
                                 <Icon className={`relative z-10 w-4 h-4 ${s.iconColor} shrink-0`} />
-                              </motion.div>
+                              </motion.button>
                             );
                           })}
                         </div>
@@ -1776,6 +1964,148 @@ function UserAppInner() {
               )}
             </AnimatePresence>
           </main>
+
+          {/* INTERACTIVE PER-STREAM PERSONAL INCOME LEDGER MODAL */}
+          <AnimatePresence>
+            {ledgerModalCat && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setLedgerModalCat(null)}
+                className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4"
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.94, y: 16 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95, y: 12 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="smart-card w-full max-w-3xl max-h-[85vh] rounded-3xl p-6 flex flex-col gap-4"
+                >
+                  <div className="flex items-center justify-between gap-3 border-b border-pink-400/30 pb-3.5">
+                    <div>
+                      <h3 className="text-lg font-black text-light-move flex items-center gap-2">
+                        <Activity className="w-5 h-5 text-pink-300" />
+                        Personal Income Ledger — ID #{userInfo ? Number(userInfo.id) : "..."}
+                      </h3>
+                      <p className="text-xs font-bold text-white/85 mt-0.5">
+                        Exact on-chain breakdown showing which User ID &amp; stream sent each payout
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => setLedgerModalCat(null)}
+                      className="p-2 rounded-xl bg-white/10 hover:bg-pink-500/35 border border-pink-400/40 text-white transition"
+                      title="Close Ledger"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  {/* Quick Category Filter Pills */}
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      { id: "all", label: "All Streams" },
+                      { id: "direct", label: "Direct ($5)" },
+                      { id: "monoline", label: "Mono-Line (5↑ 5↓)" },
+                      { id: "part1", label: "7-Gen Pool" },
+                      { id: "part2", label: "2×2 Matrix" },
+                      { id: "royalty", label: "Royalty Pool" },
+                      { id: "claimed", label: "Claimed Cash" },
+                    ].map((pill) => {
+                      const active = ledgerModalCat === pill.id;
+                      const cnt =
+                        pill.id === "all"
+                          ? personalLedger.length
+                          : personalLedger.filter((r) => r.category === pill.id).length;
+                      return (
+                        <button
+                          key={pill.id}
+                          onClick={() => setLedgerModalCat(pill.id as IncomeCategory)}
+                          className={`px-3 py-1.5 rounded-xl text-xs font-black border transition ${
+                            active
+                              ? "bg-gradient-to-r from-pink-500 to-fuchsia-600 text-white border-pink-300 shadow-md"
+                              : "bg-[#1D0B30]/75 text-white border-pink-400/35 hover:bg-pink-500/25"
+                          }`}
+                        >
+                          {pill.label} ({cnt})
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Ledger Rows Table */}
+                  <div className="overflow-y-auto overflow-x-auto rounded-2xl border border-pink-400/35 bg-[#190829]/80 flex-1">
+                    {(() => {
+                      const rows =
+                        ledgerModalCat === "all"
+                          ? personalLedger
+                          : personalLedger.filter((r) => r.category === ledgerModalCat);
+                      return rows.length === 0 ? (
+                        <div className="py-12 px-4 text-center space-y-2">
+                          <div className="text-sm font-black text-white">No income records in this category yet.</div>
+                          <div className="text-xs font-semibold text-pink-200/80">
+                            As soon as a member registers, upgrades, or claims in your network, every payout with their exact User ID will appear here!
+                          </div>
+                        </div>
+                      ) : (
+                        <table className="w-full text-left text-xs">
+                          <thead>
+                            <tr className="border-b border-pink-400/35 bg-pink-500/20 text-white font-black uppercase text-[11px]">
+                              <th className="py-3 px-3">From User ID</th>
+                              <th className="py-3 px-3">Stream / Level</th>
+                              <th className="py-3 px-3">Details</th>
+                              <th className="py-3 px-3 text-right">Amount</th>
+                              <th className="py-3 px-3 text-right">Block / Tx</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-pink-300/15 font-mono">
+                            {rows.map((r, idx) => (
+                              <tr key={`${r.txHash}-${idx}`} className="hover:bg-pink-500/15 transition">
+                                <td className="py-3 px-3">
+                                  <div className="font-black text-light-gold text-xs">
+                                    {r.fromId ? `ID #${r.fromId}` : "Protocol Pool"}
+                                  </div>
+                                  {r.fromAddress && (
+                                    <div className="text-[10px] text-white/80">{shortAddr(r.fromAddress)}</div>
+                                  )}
+                                </td>
+                                <td className="py-3 px-3">
+                                  <span className={`px-2.5 py-0.5 rounded-full font-sans font-black text-[11px] whitespace-nowrap ${r.badgeColor}`}>
+                                    {r.sourceLabel}
+                                  </span>
+                                </td>
+                                <td className="py-3 px-3 font-sans font-semibold text-white/95 max-w-[220px]">
+                                  {r.detail}
+                                </td>
+                                <td className="py-3 px-3 text-right font-black text-light-emerald text-sm whitespace-nowrap">
+                                  {r.amount}
+                                </td>
+                                <td className="py-3 px-3 text-right whitespace-nowrap">
+                                  <div className="text-white font-bold">#{Number(r.blockNumber)}</div>
+                                  {EXPLORER_BASE ? (
+                                    <a
+                                      href={`${EXPLORER_BASE}/tx/${r.txHash}`}
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="text-[10px] text-light-sky underline hover:text-white"
+                                    >
+                                      BscScan ↗
+                                    </a>
+                                  ) : (
+                                    <span className="text-[10px] text-white/70">{r.txHash.slice(0, 10)}...</span>
+                                  )}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      );
+                    })()}
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       )}
     </div>
