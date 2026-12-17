@@ -2,10 +2,10 @@
   "chainId": 97,
   "network": "bscTestnet",
   "rpcUrl": "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
-  "deployBlock": 149006749,
+  "deployBlock": 149021568,
   "addresses": {
     "usdt": "0xc98c75AA46CF65f6Dc6A5D94E7ec5a08950C9f26",
-    "protocol": "0x9A74bC3de51bA248bFf56045C9f98Ad83E698A84",
+    "protocol": "0x476304446DA4D40dD1F1d59e00837BbbB6C2932b",
     "root": "0x43E4E03d293BB46C4861a0a4dB3B0823a44e4cf5",
     "admin": "0x43E4E03d293BB46C4861a0a4dB3B0823a44e4cf5",
     "admin2": "0x43E4E03d293BB46C4861a0a4dB3B0823a44e4cf5",
