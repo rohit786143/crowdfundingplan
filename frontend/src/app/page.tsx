@@ -2165,17 +2165,19 @@ function UserAppInner() {
                                 </td>
                                 <td className="py-3 px-3 text-right whitespace-nowrap">
                                   <div className="text-white font-bold">#{Number(r.blockNumber)}</div>
-                                  {EXPLORER_BASE ? (
+                                  {r.category === "claimed" && EXPLORER_BASE ? (
                                     <a
                                       href={`${EXPLORER_BASE}/tx/${r.txHash}`}
                                       target="_blank"
                                       rel="noreferrer"
-                                      className="text-[10px] text-light-sky underline hover:text-white"
+                                      className="text-[10px] text-light-sky underline hover:text-white font-sans font-bold"
                                     >
                                       BscScan ↗
                                     </a>
                                   ) : (
-                                    <span className="text-[10px] text-white/70">{r.txHash.slice(0, 10)}...</span>
+                                    <span className="text-[10px] font-sans font-bold text-pink-200/85">
+                                      ID Balance
+                                    </span>
                                   )}
                                 </td>
                               </tr>
