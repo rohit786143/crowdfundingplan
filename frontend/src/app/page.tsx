@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useCallback, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useAccount, useWalletClient } from "wagmi";
+import { useAccount, useWalletClient, useSwitchChain } from "wagmi";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { isAddress, type Address } from "viem";
 import { motion, AnimatePresence } from "framer-motion";
@@ -37,6 +37,7 @@ import {
   publicClient,
   getDemoWalletClient,
   fetchAllProtocolEvents,
+  CHAIN_ID,
   IS_LOCAL,
   IS_TESTNET,
   NETWORK_LABEL,
@@ -201,8 +202,9 @@ function RadialProgress({
 
 function UserAppInner() {
   const searchParams = useSearchParams();
-  const { address: connectedWallet, isConnected } = useAccount();
+  const { address: connectedWallet, isConnected, chainId: connectedChainId } = useAccount();
   const { data: wagmiWalletClient } = useWalletClient();
+  const { switchChainAsync } = useSwitchChain();
 
   const [sessionAddress, setSessionAddress] = useState<Address | null>(null);
   const [authTab, setAuthTab] = useState<"register" | "login">("register");
@@ -255,6 +257,8 @@ function UserAppInner() {
 
   const [claimInput, setClaimInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [upgradingRank, setUpgradingRank] = useState<number | null>(null);
+  const [upgradeStepMsg, setUpgradeStepMsg] = useState<string>("");
   const [toast, setToast] = useState<{ type: "success" | "error" | "info"; msg: string } | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -714,36 +718,61 @@ function UserAppInner() {
     contractAddr: Address,
     abi: any,
     functionName: string,
-    args: any[]
+    args: any[],
+    gasOverride?: bigint
   ) => {
     setLoading(true);
     setToast({ type: "info", msg: `${label}...` });
     try {
       let client: any = null;
-      if (isConnected && connectedWallet?.toLowerCase() === signerAddress.toLowerCase() && wagmiWalletClient) {
+      if (isConnected && connectedWallet?.toLowerCase() === signerAddress.toLowerCase()) {
+        if (!IS_LOCAL && connectedChainId !== CHAIN_ID) {
+          setToast({ type: "info", msg: "Switching wallet to BSC Testnet..." });
+          try {
+            await switchChainAsync({ chainId: CHAIN_ID });
+          } catch {
+            setToast({ type: "error", msg: "Please switch your wallet network to BSC Testnet (Chain ID 97)." });
+            return false;
+          }
+        }
         client = wagmiWalletClient;
       } else if (IS_LOCAL) {
         client = getDemoWalletClient(signerAddress);
-      } else {
+      }
+
+      if (!client) {
         setToast({
           type: "error",
-          msg: "Please connect your MetaMask / Trust Wallet on BSC Testnet first.",
+          msg: `Please connect wallet ${shortAddr(signerAddress)} on BSC Testnet first.`,
         });
         return false;
       }
 
-      const hash = await client.writeContract({
+      const txReq: any = {
         address: contractAddr,
         abi,
         functionName,
         args,
         account: signerAddress,
+      };
+      if (gasOverride) txReq.gas = gasOverride;
+
+      const hash = await client.writeContract(txReq);
+      setToast({ type: "info", msg: `${label} submitted — waiting for on-chain confirmation...` });
+      await publicClient.waitForTransactionReceipt({
+        hash,
+        confirmations: 1,
+        pollingInterval: 1_500,
+        timeout: 60_000,
       });
-      await publicClient.waitForTransactionReceipt({ hash });
       setToast({ type: "success", msg: `${label} confirmed on-chain!` });
       return true;
     } catch (err: any) {
-      setToast({ type: "error", msg: err?.shortMessage || err?.message || "Transaction failed" });
+      const rawMsg = err?.shortMessage || err?.message || "Transaction failed";
+      const friendly = /user rejected|denied/i.test(rawMsg)
+        ? "Transaction cancelled in wallet."
+        : rawMsg;
+      setToast({ type: "error", msg: friendly });
       return false;
     } finally {
       setLoading(false);
@@ -756,8 +785,8 @@ function UserAppInner() {
       setToast({ type: "error", msg: "Connect your wallet on BSC Testnet to mint free Test USDT." });
       return;
     }
-    const ok = await sendTx(targetAddr, "Minting $1,000 Free Test USDT", USDT_ADDRESS, USDT_ABI, "faucet", [
-      parseUsdt(1000, decimals),
+    const ok = await sendTx(targetAddr, "Minting $25,000 Free Test USDT", USDT_ADDRESS, USDT_ABI, "faucet", [
+      parseUsdt(25000, decimals),
     ]);
     if (ok) {
       await refreshDirectory();
@@ -828,30 +857,77 @@ function UserAppInner() {
   };
 
   const handleSelfUpgrade = async (rank: number, price: number) => {
-    if (!sessionAddress) return;
-    const needed = parseUsdt(price, decimals);
-    if (allowance < needed) {
-      const okApp = await sendTx(
+    if (!sessionAddress || upgradingRank !== null) return;
+    setUpgradingRank(rank);
+    try {
+      const needed = parseUsdt(price, decimals);
+
+      // 1. Fresh on-chain balance & allowance pre-check (prevents MetaMask revert/wasted gas!)
+      setUpgradeStepMsg("Checking balance...");
+      const [liveBal, liveAllow] = await Promise.all([
+        publicClient.readContract({ address: USDT_ADDRESS, abi: USDT_ABI, functionName: "balanceOf", args: [sessionAddress] }) as Promise<bigint>,
+        publicClient.readContract({ address: USDT_ADDRESS, abi: USDT_ABI, functionName: "allowance", args: [sessionAddress, PROTOCOL_ADDRESS] }) as Promise<bigint>,
+      ]);
+      setUsdtBalance(liveBal);
+      setAllowance(liveAllow);
+
+      if (liveBal < needed) {
+        setToast({
+          type: "error",
+          msg: `Insufficient USDT: R${rank} needs $${price.toLocaleString()}, your wallet has $${fmtUsdt(liveBal, decimals)}. ${IS_TESTNET ? "Click '+$25k Test USDT' at the top!" : ""}`,
+        });
+        return;
+      }
+
+      // 2. Approve USDT if needed & wait until RPC reflects updated allowance
+      if (liveAllow < needed) {
+        setUpgradeStepMsg(`1/2: Approving $${price.toLocaleString()}...`);
+        const okApp = await sendTx(
+          sessionAddress,
+          `Step 1/2: Approving $${price.toLocaleString()} USDT`,
+          USDT_ADDRESS,
+          USDT_ABI,
+          "approve",
+          [PROTOCOL_ADDRESS, needed],
+          100_000n
+        );
+        if (!okApp) return;
+
+        // Poll allowance up to 6 seconds so public BSC Testnet RPC nodes sync before upgradeRank
+        setUpgradeStepMsg("Syncing approval...");
+        for (let attempt = 0; attempt < 6; attempt++) {
+          const syncedAllow = (await publicClient.readContract({
+            address: USDT_ADDRESS,
+            abi: USDT_ABI,
+            functionName: "allowance",
+            args: [sessionAddress, PROTOCOL_ADDRESS],
+          })) as bigint;
+          if (syncedAllow >= needed) {
+            setAllowance(syncedAllow);
+            break;
+          }
+          await new Promise((r) => setTimeout(r, 1000));
+        }
+      }
+
+      // 3. Execute sequential upgradeRank with safe gas limit so estimation never flakes
+      setUpgradeStepMsg(`2/2: Upgrading to R${rank}...`);
+      const ok = await sendTx(
         sessionAddress,
-        `Approving $${price.toLocaleString()} USDT`,
-        USDT_ADDRESS,
-        USDT_ABI,
-        "approve",
-        [PROTOCOL_ADDRESS, needed]
+        `Self-Upgrading to R${rank}`,
+        PROTOCOL_ADDRESS,
+        PROTOCOL_ABI,
+        "upgradeRank",
+        [rank],
+        500_000n
       );
-      if (!okApp) return;
-    }
-    const ok = await sendTx(
-      sessionAddress,
-      `Self-Upgrading to R${rank}`,
-      PROTOCOL_ADDRESS,
-      PROTOCOL_ABI,
-      "upgradeRank",
-      [rank]
-    );
-    if (ok) {
-      await loadDashboard();
-      await refreshDirectory();
+      if (ok) {
+        setUpgradeStepMsg("Refreshing...");
+        await Promise.all([loadDashboard(), refreshDirectory()]);
+      }
+    } finally {
+      setUpgradingRank(null);
+      setUpgradeStepMsg("");
     }
   };
 
@@ -1062,7 +1138,7 @@ function UserAppInner() {
                             disabled={loading || !isConnected}
                             className="px-2.5 py-1 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/40 text-emerald-100 border border-emerald-400/50 font-mono font-bold text-[11px] disabled:opacity-45 transition"
                           >
-                            + Mint $1,000 Test USDT
+                            + Mint $25,000 Test USDT
                           </button>
                         )}
                       </div>
@@ -1204,10 +1280,10 @@ function UserAppInner() {
                     onClick={handleMintTestUsdt}
                     disabled={loading}
                     className="px-3 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/40 text-emerald-100 border border-emerald-400/45 text-xs font-bold flex items-center gap-1.5 transition"
-                    title="Mint $1,000 Free Testnet USDT"
+                    title="Mint $25,000 Free Testnet USDT"
                   >
                     <Coins className="w-3.5 h-3.5 text-emerald-300" />
-                    <span className="hidden md:inline">+$1k Test USDT</span>
+                    <span className="hidden md:inline">+$25k Test USDT</span>
                   </button>
                 )}
 
@@ -1611,10 +1687,12 @@ function UserAppInner() {
                       {nextRankObj && (
                         <button
                           onClick={() => handleSelfUpgrade(nextRankObj.rank, nextRankObj.price)}
-                          disabled={loading}
-                          className="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-500 via-fuchsia-600 to-violet-600 hover:from-pink-400 hover:to-violet-500 text-white text-xs font-black shadow-[0_0_18px_rgba(236,72,153,0.45)] transition"
+                          disabled={loading || upgradingRank !== null}
+                          className="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-500 via-fuchsia-600 to-violet-600 hover:from-pink-400 hover:to-violet-500 text-white text-xs font-black shadow-[0_0_18px_rgba(236,72,153,0.45)] disabled:opacity-60 transition"
                         >
-                          Quick Self-Upgrade to {nextRankObj.name} (${nextRankObj.price.toLocaleString()})
+                          {upgradingRank === nextRankObj.rank
+                            ? upgradeStepMsg || `Upgrading ${nextRankObj.name}...`
+                            : `Quick Self-Upgrade to ${nextRankObj.name} ($${nextRankObj.price.toLocaleString()})`}
                         </button>
                       )}
                     </motion.div>
@@ -1749,10 +1827,12 @@ function UserAppInner() {
                             ) : canUpgrade ? (
                               <button
                                 onClick={() => handleSelfUpgrade(r.rank, r.price)}
-                                disabled={loading}
-                                className="w-full py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-pink-500 to-violet-600 hover:from-pink-400 hover:to-violet-500 text-white shadow-[0_0_16px_rgba(236,72,153,0.45)] transition"
+                                disabled={loading || upgradingRank !== null}
+                                className="w-full py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-pink-500 to-violet-600 hover:from-pink-400 hover:to-violet-500 text-white shadow-[0_0_16px_rgba(236,72,153,0.45)] disabled:opacity-60 transition"
                               >
-                                Self-Upgrade {r.name} (${r.price.toLocaleString()})
+                                {upgradingRank === r.rank
+                                  ? upgradeStepMsg || `Upgrading ${r.name}...`
+                                  : `Self-Upgrade ${r.name} ($${r.price.toLocaleString()})`}
                               </button>
                             ) : (
                               <div className="w-full py-2 text-center rounded-xl text-xs font-semibold bg-white/10 text-pink-200/75 border border-white/15">
