@@ -61,15 +61,15 @@ describe("CommunityProtocol ($25 BSC USDT Protocol: Direct + 7-Gen + 2x2 Matrix 
     expect(u0.id).to.equal(1002n);
     expect(u0.globalIndex).to.equal(1n);
 
-    // Root earned: $5.00 Direct + $3.00 Gen 1 + $10.00 Entry R. = $18.00 claimable
-    // Unclaimed Gen 2..7 ($7.00) accrues 50/50 into Admin 1 & Admin 2 claimable ($3.50 each); Royalty Pools stay $0.00!
+    // Root earned: $5.00 Direct + $10.00 Part 1 ($3 Gen 1 + $7 unclaimed Gen 2..7 -> Root) + $10.00 Entry R. = $25.00 claimable!
+    // Admin 1 & Admin 2 stay $0.00 and Royalty Pools stay $0.00 until a Withdrawal/Claim occurs!
     const rootInfo = await protocol.getUserInfo(root.address);
     expect(rootInfo.directEarned).to.equal(U(5));
-    expect(rootInfo.part1Earned).to.equal(U(3));
+    expect(rootInfo.part1Earned).to.equal(U(10));
     expect(rootInfo.part2Earned).to.equal(U(10));
-    expect(rootInfo.claimableBalance).to.equal(U(18));
-    expect(await protocol.admin1Claimable()).to.equal(U(3.5));
-    expect(await protocol.admin2Claimable()).to.equal(U(3.5));
+    expect(rootInfo.claimableBalance).to.equal(U(25));
+    expect(await protocol.admin1Claimable()).to.equal(0n);
+    expect(await protocol.admin2Claimable()).to.equal(0n);
     expect(await protocol.royaltyPoolR5()).to.equal(0n);
     expect(await protocol.royaltyPoolR6()).to.equal(0n);
     expect(await protocol.communityFallbackPool()).to.equal(0n);
@@ -94,7 +94,8 @@ describe("CommunityProtocol ($25 BSC USDT Protocol: Direct + 7-Gen + 2x2 Matrix 
     const u5 = await protocol.getUserInfo(users[5].address);
     const rootP1After = (await protocol.getUserInfo(root.address)).part1Earned;
     expect(u5.part1Earned).to.equal(U(3));
-    expect(rootP1After - rootP1Before).to.equal(U(2));
+    // Root gets Gen 2 ($2 pass-up) + unclaimed Gen 3..7 ($5) = $7 total Part 1
+    expect(rootP1After - rootP1Before).to.equal(U(7));
 
     await assertSolvency();
   });
@@ -135,50 +136,54 @@ describe("CommunityProtocol ($25 BSC USDT Protocol: Direct + 7-Gen + 2x2 Matrix 
     await assertSolvency();
   });
 
-  it("5. Unified Claim Wallet (Min $5) & Exact 75% Cash / 10% Gen / 5% Mono-Line (5-Up/5-Down, 0 Directs) / 5% Royalty / 5% Admin Split", async function () {
-    // Register 6 users with 0 directs each
-    for (let i = 0; i < 6; i++) {
+  it("5. Root #1001 100% Zero-Deduction Claim & Normal User 75/10/5/5/5 Claim (5-Up/5-Down 0 Directs)", async function () {
+    // Register users[0] under root, then 6 users under users[0] so users[0] has >$20 claimable & 6 downlines with 0 directs
+    await fundAndApprove(users[0], U(25));
+    await protocol.connect(users[0]).register(root.address);
+
+    for (let i = 1; i <= 6; i++) {
       await fundAndApprove(users[i], U(25));
-      await protocol.connect(users[i]).register(root.address);
+      await protocol.connect(users[i]).register(users[0].address);
     }
 
     await expect(protocol.connect(root).claim(U(4))).to.be.reverted;
 
+    // A) Genesis Root (#1001) claims $20 -> gets 100% ($20) cash, ZERO deductions/distributions to anyone!
     const rootWalletBefore = await usdt.balanceOf(root.address);
-    const a1Before = await protocol.admin1Claimable();
-    const a2Before = await protocol.admin2Claimable();
-    const r5Before = await protocol.royaltyPoolR5();
-    const r6Before = await protocol.royaltyPoolR6();
-
-    // Root claims $20:
-    // - 75% = $15.00 Cash to Root
-    // - 10% = $2.00 Gen 1..7 (root has no upline -> 50/50 Admin 1 & Admin 2 claimable = $1.00 each)
-    // -  5% = $1.00 Mono-Line (5 up + 5 down = 10 slots = $0.10 each):
-    //         users[0..4] (5 downlines, ALL with 0 directs!) each get $0.10 = $0.50 total;
-    //         users[5] (6th downline) gets $0.00!
-    //         5 missing uplines ($0.50) -> 50/50 Admin 1 & Admin 2 claimable ($0.25 each)
-    // -  5% = $1.00 Royalty (PURE: $0.50 R5 + $0.50 R6)
-    // -  5% = $1.00 Dual-Admin Fee (2.5% = $0.50 Admin 1 + 2.5% = $0.50 Admin 2 claimable)
     await protocol.connect(root).claim(U(20));
+    expect(await usdt.balanceOf(root.address)).to.equal(rootWalletBefore + U(20));
+    expect(await protocol.royaltyPoolR5()).to.equal(0n);
+    expect(await protocol.royaltyPoolR6()).to.equal(0n);
+    expect(await protocol.admin1Claimable()).to.equal(0n);
+    expect(await protocol.admin2Claimable()).to.equal(0n);
+    expect((await protocol.getUserInfo(users[0].address)).monoLineEarned).to.equal(0n);
 
-    expect(await usdt.balanceOf(root.address)).to.equal(rootWalletBefore + U(15));
-    // Each admin accrued $0.50 (2.5% fee) + $1.00 (Gen fallback) + $0.25 (Mono fallback) = $1.75
-    expect((await protocol.admin1Claimable()) - a1Before).to.equal(U(1.75));
-    expect((await protocol.admin2Claimable()) - a2Before).to.equal(U(1.75));
+    // B) Normal User (users[0], globalIndex = 1) claims $20:
+    // - 75% = $15.00 Cash to users[0]
+    // - 10% = $2.00 Gen 1..7
+    // -  5% = $1.00 Mono-Line (5 up + 5 down = 10 slots = $0.10 each):
+    //         1 upline (root) gets $0.10 + 4 missing uplines ($0.40) -> root;
+    //         5 downlines (users[1..5], ALL with 0 directs!) each get $0.10 = $0.50;
+    //         6th downline (users[6]) gets $0.00!
+    // -  5% = $1.00 Royalty (PURE: $0.50 R5 + $0.50 R6)
+    // -  5% = $1.00 Dual-Admin Fee (PURE: 2.5% = $0.50 Admin 1 + 2.5% = $0.50 Admin 2 claimable)
+    const u0WalletBefore = await usdt.balanceOf(users[0].address);
+    await protocol.connect(users[0]).claim(U(20));
 
-    // Verify 5 downlines received $0.10 each even with 0 directs, and 6th got $0
-    for (let i = 0; i < 5; i++) {
+    expect(await usdt.balanceOf(users[0].address)).to.equal(u0WalletBefore + U(15));
+    expect(await protocol.admin1Claimable()).to.equal(U(0.5));
+    expect(await protocol.admin2Claimable()).to.equal(U(0.5));
+    expect(await protocol.royaltyPoolR5()).to.equal(U(0.5));
+    expect(await protocol.royaltyPoolR6()).to.equal(U(0.5));
+
+    for (let i = 1; i <= 5; i++) {
       const info = await protocol.getUserInfo(users[i].address);
       expect(info.directCount).to.equal(0n);
       expect(info.monoLineEarned).to.equal(U(0.1));
     }
-    expect((await protocol.getUserInfo(users[5].address)).monoLineEarned).to.equal(0n);
+    expect((await protocol.getUserInfo(users[6].address)).monoLineEarned).to.equal(0n);
 
-    // Pure Royalty pools grew strictly by 2.5% + 2.5% = $0.50 each!
-    expect((await protocol.royaltyPoolR5()) - r5Before).to.equal(U(0.5));
-    expect((await protocol.royaltyPoolR6()) - r6Before).to.equal(U(0.5));
-
-    // Verify Admin 1 and Admin 2 can claim their accumulated balances to their wallets
+    // Verify Admin 1 can claim their accumulated balance to their wallet
     const a1WalletBefore = await usdt.balanceOf(admin1.address);
     const a1Pending = await protocol.admin1Claimable();
     await protocol.connect(admin1).claimAdminShare();

@@ -1638,23 +1638,29 @@ function UserAppInner() {
                         </div>
                       </div>
 
-                      {/* 75/10/5/5/5 Segmented Visual Bar */}
-                      <div className="space-y-2 text-xs">
-                        <div className="h-2.5 w-full rounded-full overflow-hidden flex bg-white/15">
-                          <div className="bg-emerald-400 w-[75%]" title="75% Cash" />
-                          <div className="bg-sky-400 w-[10%]" title="10% Gen 1-7" />
-                          <div className="bg-pink-400 w-[5%]" title="5% Mono-Line" />
-                          <div className="bg-amber-400 w-[5%]" title="5% Royalty" />
-                          <div className="bg-violet-400 w-[5%]" title="5% Admin" />
+                      {/* 75/10/5/5/5 Segmented Visual Bar (or 100% Direct for Root #1001) */}
+                      {userInfo && Number(userInfo.id) === 1001 ? (
+                        <div className="p-3 rounded-2xl bg-emerald-500/20 border border-emerald-400/50 text-xs font-mono font-black text-light-emerald text-center">
+                          Genesis Root #1001: 100% Direct Cash (+${previewClaim.toFixed(2)}) • 0% Deductions
                         </div>
-                        <div className="grid grid-cols-2 gap-1.5 text-xs font-mono font-black">
-                          <span className="text-light-emerald">75% Cash: +${(previewClaim * 0.75).toFixed(2)}</span>
-                          <span className="text-light-sky">10% Gen 1–7: ${(previewClaim * 0.1).toFixed(2)}</span>
-                          <span className="text-light-pink">5% Mono (5↑ 5↓): ${(previewClaim * 0.05).toFixed(2)}</span>
-                          <span className="text-light-gold">5% Royalty: ${(previewClaim * 0.05).toFixed(2)}</span>
-                          <span className="text-light-move col-span-2">5% Admin Fee: ${(previewClaim * 0.05).toFixed(2)}</span>
+                      ) : (
+                        <div className="space-y-2 text-xs">
+                          <div className="h-2.5 w-full rounded-full overflow-hidden flex bg-white/15">
+                            <div className="bg-emerald-400 w-[75%]" title="75% Cash" />
+                            <div className="bg-sky-400 w-[10%]" title="10% Gen 1-7" />
+                            <div className="bg-pink-400 w-[5%]" title="5% Mono-Line" />
+                            <div className="bg-amber-400 w-[5%]" title="5% Royalty" />
+                            <div className="bg-violet-400 w-[5%]" title="5% Admin" />
+                          </div>
+                          <div className="grid grid-cols-2 gap-1.5 text-xs font-mono font-black">
+                            <span className="text-light-emerald">75% Cash: +${(previewClaim * 0.75).toFixed(2)}</span>
+                            <span className="text-light-sky">10% Gen 1–7: ${(previewClaim * 0.1).toFixed(2)}</span>
+                            <span className="text-light-pink">5% Mono (5↑ 5↓): ${(previewClaim * 0.05).toFixed(2)}</span>
+                            <span className="text-light-gold">5% Royalty: ${(previewClaim * 0.05).toFixed(2)}</span>
+                            <span className="text-light-move col-span-2">5% Admin Fee: ${(previewClaim * 0.05).toFixed(2)}</span>
+                          </div>
                         </div>
-                      </div>
+                      )}
 
                       <motion.button
                         whileTap={{ scale: 0.97 }}

@@ -527,6 +527,14 @@ contract CommunityProtocol is ReentrancyGuard, Ownable {
         totalUserClaimable -= claimAmt;
         lastActivityAt = block.timestamp;
 
+        // Genesis Root (#1001) withdraws 100% directly to wallet with zero distribution to others
+        if (user == rootUser) {
+            users[user].totalClaimedCash += claimAmt;
+            usdt.safeTransfer(user, claimAmt);
+            emit ClaimProcessed(user, claimAmt, claimAmt, 0, 0, 0, 0, 0);
+            return;
+        }
+
         uint256 cashAmt = (claimAmt * 7500) / 10_000;        // 75% Cash
         uint256 generationAmt = (claimAmt * 1000) / 10_000;  // 10% Gen 1..7
         uint256 monoLineAmt = (claimAmt * 500) / 10_000;     //  5% Mono-Line (5 up + 5 down, 0 directs)
@@ -758,12 +766,28 @@ contract CommunityProtocol is ReentrancyGuard, Ownable {
     }
 
     /**
-     * @dev Routes any unfilled fallback shares 50/50 into Admin 1 & Admin 2 claimable balances
-     *      so zero USDT ever remains locked and R5/R6 Royalty Pools stay 100% pure withdrawal pools.
+     * @dev Routes any unclaimed fallback share directly to Genesis Root (#1001) claimableBalance
+     *      and credits the matching income stream counter so zero USDT ever remains locked and
+     *      Admin 1 & Admin 2 strictly receive pure 5% Claim Fees + 0-Leader Royalty Pools.
+     *      category: 0 = Part 1 (7-Gen), 1 = Mono-Line, 2 = Part 2 (2x2 Matrix)
      */
-    function _routeFallbackToAdmin(address fromUser, uint256 amount, string memory reason) internal {
+    function _routeFallbackToRoot(
+        address fromUser,
+        uint256 amount,
+        uint8 category,
+        string memory reason
+    ) internal {
         if (amount == 0) return;
-        _creditAdminSplit(amount, reason);
+        users[rootUser].claimableBalance += amount;
+        users[rootUser].totalEarned += amount;
+        if (category == 0) {
+            users[rootUser].part1Earned += amount;
+        } else if (category == 1) {
+            users[rootUser].monoLineEarned += amount;
+        } else {
+            users[rootUser].part2Earned += amount;
+        }
+        totalUserClaimable += amount;
         emit FallbackPoolFunded(fromUser, amount, reason);
     }
 
@@ -809,7 +833,8 @@ contract CommunityProtocol is ReentrancyGuard, Ownable {
 
         uint256 remainder = totalAmount - paidTotal;
         if (remainder > 0) {
-            _routeFallbackToAdmin(fromUser, remainder, "MONOLINE_CLAIM_UNFILLED_SLOTS");
+            _routeFallbackToRoot(fromUser, remainder, 1, "MONOLINE_CLAIM_UNFILLED_SLOTS");
+            emit MonoLinePaid(rootUser, fromUser, remainder, 0, false, 1);
         }
     }
 
@@ -861,7 +886,8 @@ contract CommunityProtocol is ReentrancyGuard, Ownable {
             }
 
             if (!paid) {
-                _routeFallbackToAdmin(fromUser, share, "GEN_NO_ELIGIBLE_UPLINE");
+                _routeFallbackToRoot(fromUser, share, 0, "GEN_NO_ELIGIBLE_UPLINE");
+                emit GenerationIncomePaid(rootUser, fromUser, genNumber, share, sourceType);
             }
         }
     }
@@ -926,7 +952,8 @@ contract CommunityProtocol is ReentrancyGuard, Ownable {
         }
 
         if (target == address(0) || !rankActive[target][rank]) {
-            _routeFallbackToAdmin(fromUser, amount, "MATRIX_NO_ELIGIBLE_UPLINE");
+            _routeFallbackToRoot(fromUser, amount, 2, "MATRIX_NO_ELIGIBLE_UPLINE");
+            emit MatrixSeatPaid(rootUser, fromUser, rank, amount, 0);
             return;
         }
 
