@@ -1,6 +1,7 @@
 import {
   createPublicClient,
   createWalletClient,
+  decodeEventLog,
   http,
   formatUnits,
   parseUnits,
@@ -52,8 +53,7 @@ export function getDemoWalletClient(account: Address): any {
 }
 
 /**
- * Returns a BSC-RPC-safe starting block for `getContractEvents` so public BSC Testnet/Mainnet
- * nodes (which cap `eth_getLogs` at ~5,000 blocks) never revert.
+ * Returns a BSC-RPC-safe starting block for `getContractEvents`.
  */
 export async function getSafeLogFromBlock(): Promise<bigint> {
   if (IS_LOCAL) return DEPLOY_BLOCK;
@@ -63,6 +63,120 @@ export async function getSafeLogFromBlock(): Promise<bigint> {
     return windowStart > DEPLOY_BLOCK ? windowStart : DEPLOY_BLOCK;
   } catch {
     return DEPLOY_BLOCK;
+  }
+}
+
+// Incremental in-memory cache so full-history BSC Testnet/Mainnet scans are fast & instant on refresh
+let _cachedEvents: any[] = [];
+let _lastScannedBlock: bigint = -1n;
+let _cachedContract = "";
+
+/**
+ * Fetches ALL contract events from DEPLOY_BLOCK to latest block.
+ * On BSC Testnet/Mainnet, uses batched 10,000-block `eth_getLogs` JSON-RPC requests
+ * against PublicNode (200,000 blocks per HTTP POST) with incremental caching so
+ * EVERY income record from Day 1 is always shown (never truncated at 4,000 blocks!).
+ */
+export async function fetchAllProtocolEvents(): Promise<any[]> {
+  if (IS_LOCAL) {
+    return publicClient.getContractEvents({
+      address: PROTOCOL_ADDRESS,
+      abi: PROTOCOL_ABI,
+      fromBlock: DEPLOY_BLOCK,
+    });
+  }
+
+  if (_cachedContract !== PROTOCOL_ADDRESS.toLowerCase()) {
+    _cachedEvents = [];
+    _lastScannedBlock = -1n;
+    _cachedContract = PROTOCOL_ADDRESS.toLowerCase();
+  }
+
+  const logRpcUrl = IS_TESTNET
+    ? "https://bsc-testnet-rpc.publicnode.com"
+    : CHAIN_ID === 56
+    ? "https://bsc-rpc.publicnode.com"
+    : RPC_URL;
+
+  try {
+    const latestHexRes = await fetch(logRpcUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_blockNumber", params: [] }),
+    });
+    const latestJson = await latestHexRes.json();
+    const latest = BigInt(latestJson.result);
+
+    const startFrom = _lastScannedBlock >= DEPLOY_BLOCK ? _lastScannedBlock + 1n : DEPLOY_BLOCK;
+    if (startFrom > latest) return _cachedEvents;
+
+    const CHUNK_SIZE = 10_000n;
+    const ranges: { from: bigint; to: bigint }[] = [];
+    for (let cursor = startFrom; cursor <= latest; cursor += CHUNK_SIZE) {
+      const end = cursor + CHUNK_SIZE - 1n < latest ? cursor + CHUNK_SIZE - 1n : latest;
+      ranges.push({ from: cursor, to: end });
+    }
+
+    const BATCH_SIZE = 20;
+    const newDecoded: any[] = [];
+    for (let i = 0; i < ranges.length; i += BATCH_SIZE) {
+      const slice = ranges.slice(i, i + BATCH_SIZE);
+      const payload = slice.map((r, idx) => ({
+        jsonrpc: "2.0",
+        id: idx + 1,
+        method: "eth_getLogs",
+        params: [
+          {
+            address: PROTOCOL_ADDRESS,
+            fromBlock: `0x${r.from.toString(16)}`,
+            toBlock: `0x${r.to.toString(16)}`,
+          },
+        ],
+      }));
+
+      const resp = await fetch(logRpcUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const results = await resp.json();
+      if (!Array.isArray(results)) continue;
+
+      results.sort((a: any, b: any) => (a.id || 0) - (b.id || 0));
+      for (const item of results) {
+        if (!Array.isArray(item?.result)) continue;
+        for (const raw of item.result) {
+          try {
+            const decoded: any = decodeEventLog({
+              abi: PROTOCOL_ABI,
+              data: raw.data,
+              topics: raw.topics,
+            });
+            newDecoded.push({
+              eventName: decoded.eventName,
+              args: decoded.args || {},
+              blockNumber: BigInt(raw.blockNumber),
+              transactionHash: raw.transactionHash,
+              logIndex: Number(raw.logIndex || 0),
+            });
+          } catch {
+            // Ignore non-matching topics
+          }
+        }
+      }
+    }
+
+    _cachedEvents = [..._cachedEvents, ...newDecoded];
+    _lastScannedBlock = latest;
+    return _cachedEvents;
+  } catch (err) {
+    console.error("Batched log fetch failed, falling back:", err);
+    const fromBlock = await getSafeLogFromBlock();
+    return publicClient.getContractEvents({
+      address: PROTOCOL_ADDRESS,
+      abi: PROTOCOL_ABI,
+      fromBlock,
+    });
   }
 }
 

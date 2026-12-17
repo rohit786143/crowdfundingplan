@@ -30,7 +30,7 @@ import {
 import {
   publicClient,
   getDemoWalletClient,
-  getSafeLogFromBlock,
+  fetchAllProtocolEvents,
   IS_LOCAL,
   NETWORK_LABEL,
   EXPLORER_BASE,
@@ -263,12 +263,7 @@ export default function AdminPanelPage() {
       );
       setAllUsers(userRows.reverse()); // Newest joins first
 
-      const fromBlock = await getSafeLogFromBlock();
-      const rawLogs = await publicClient.getContractEvents({
-        address: PROTOCOL_ADDRESS,
-        abi: PROTOCOL_ABI,
-        fromBlock,
-      });
+      const rawLogs = await fetchAllProtocolEvents();
       setLogs(rawLogs.reverse().slice(0, 30));
     } catch (err) {
       console.error(err);

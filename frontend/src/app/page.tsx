@@ -36,7 +36,7 @@ import {
 import {
   publicClient,
   getDemoWalletClient,
-  getSafeLogFromBlock,
+  fetchAllProtocolEvents,
   IS_LOCAL,
   IS_TESTNET,
   NETWORK_LABEL,
@@ -453,12 +453,7 @@ function UserAppInner() {
         utc: { year: Number(utcArr[0]), month: Number(utcArr[1]), day: Number(utcArr[2]) },
       });
 
-      const fromBlock = await getSafeLogFromBlock();
-      const logs = await publicClient.getContractEvents({
-        address: PROTOCOL_ADDRESS,
-        abi: PROTOCOL_ABI,
-        fromBlock,
-      });
+      const logs = await fetchAllProtocolEvents();
 
       // Build Address -> User ID lookup map (from UserRegistered events + directory + fallback lookup)
       const addrToId = new Map<string, number>();
