@@ -103,6 +103,7 @@ contract CommunityProtocol is ReentrancyGuard, Ownable {
     mapping(address => mapping(uint8 => uint16)) public rankSeatsFilled;
     mapping(address => mapping(uint8 => uint256)) public upgradeReserve;
     mapping(address => uint256) public userTotalUpgradeReserve;
+    mapping(address => bool) public nextSpillToLeft; // false = Right leg first (3rd, 5th...), true = Left leg (4th, 6th...)
     uint256 public globalBfsCursor;
 
     // Royalty Pool State (Non-NFT 2-Tier Exclusive: R5 = 1, R6+ = 2)
@@ -892,45 +893,87 @@ contract CommunityProtocol is ReentrancyGuard, Ownable {
         }
     }
 
+    /**
+     * @dev Alternating Right/Left Leg + Top-to-Bottom Right-to-Left Matrix Placement:
+     *      1. First fill sponsor's direct Left & Right seats (whether direct or via spillover).
+     *      2. Once both direct seats are filled, alternate legs on every new direct sponsor:
+     *         3rd -> Right leg, 4th -> Left leg, 5th -> Right leg, 6th -> Left leg...
+     *      3. Inside the selected leg, place Top-to-Bottom, Right-to-Left (rightChild checked before leftChild).
+     */
     function _placeInMatrix(address newUser, address sponsor)
         internal
         returns (address parent, bool isRight)
     {
-        address[] memory queue = new address[](MAX_BFS_NODES);
-        uint256 head = 0;
-        uint256 tail = 0;
-        queue[tail++] = sponsor;
-
-        while (head < tail) {
-            address curr = queue[head++];
-            User storage u = users[curr];
-            if (u.leftChild == address(0)) {
-                u.leftChild = newUser;
-                return (curr, false);
-            }
-            if (u.rightChild == address(0)) {
-                u.rightChild = newUser;
-                return (curr, true);
-            }
-            if (tail < MAX_BFS_NODES) queue[tail++] = u.leftChild;
-            if (tail < MAX_BFS_NODES) queue[tail++] = u.rightChild;
+        User storage sp = users[sponsor];
+        if (sp.leftChild == address(0)) {
+            sp.leftChild = newUser;
+            return (sponsor, false);
+        }
+        if (sp.rightChild == address(0)) {
+            sp.rightChild = newUser;
+            return (sponsor, true);
         }
 
+        // Both direct seats filled -> alternate Right leg (false) then Left leg (true)
+        bool goLeft = nextSpillToLeft[sponsor];
+        nextSpillToLeft[sponsor] = !goLeft;
+
+        address primaryLeg = goLeft ? sp.leftChild : sp.rightChild;
+        address secondaryLeg = goLeft ? sp.rightChild : sp.leftChild;
+
+        bool placed;
+        (placed, parent, isRight) = _bfsPlaceRightToLeft(newUser, primaryLeg);
+        if (placed) return (parent, isRight);
+
+        (placed, parent, isRight) = _bfsPlaceRightToLeft(newUser, secondaryLeg);
+        if (placed) return (parent, isRight);
+
+        // Global fallback (also Right-to-Left) so registration can never revert at deep scale
         while (globalBfsCursor < userList.length) {
             address cand = userList[globalBfsCursor];
             User storage c = users[cand];
-            if (c.leftChild == address(0)) {
-                c.leftChild = newUser;
-                return (cand, false);
-            }
             if (c.rightChild == address(0)) {
                 c.rightChild = newUser;
                 return (cand, true);
+            }
+            if (c.leftChild == address(0)) {
+                c.leftChild = newUser;
+                return (cand, false);
             }
             globalBfsCursor++;
         }
 
         revert InvalidSponsor();
+    }
+
+    /**
+     * @dev Top-to-Bottom, Right-to-Left BFS placement inside a subtree root.
+     */
+    function _bfsPlaceRightToLeft(address newUser, address startNode)
+        internal
+        returns (bool placed, address parent, bool isRight)
+    {
+        address[] memory queue = new address[](MAX_BFS_NODES);
+        uint256 head = 0;
+        uint256 tail = 0;
+        queue[tail++] = startNode;
+
+        while (head < tail) {
+            address curr = queue[head++];
+            User storage u = users[curr];
+            // Right-to-Left priority: check rightChild FIRST, then leftChild
+            if (u.rightChild == address(0)) {
+                u.rightChild = newUser;
+                return (true, curr, true);
+            }
+            if (u.leftChild == address(0)) {
+                u.leftChild = newUser;
+                return (true, curr, false);
+            }
+            if (tail < MAX_BFS_NODES) queue[tail++] = u.rightChild;
+            if (tail < MAX_BFS_NODES) queue[tail++] = u.leftChild;
+        }
+        return (false, address(0), false);
     }
 
     function _distributeMatrixRank(

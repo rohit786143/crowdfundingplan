@@ -47,7 +47,7 @@ module.exports = {
         "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
       chainId: 97,
       accounts,
-      gasPrice: 500_000_000, // 0.5 gwei (fast & ultra-low-cost on BSC Testnet)
+      gasPrice: 250_000_000, // 0.25 gwei (ultra-low-cost on BSC Testnet)
     },
     bscMainnet: {
       url: process.env.BSC_MAINNET_RPC_URL || "https://bsc-dataseed.binance.org/",

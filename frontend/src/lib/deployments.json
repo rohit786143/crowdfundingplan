@@ -2,10 +2,10 @@
   "chainId": 97,
   "network": "bscTestnet",
   "rpcUrl": "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
-  "deployBlock": 149005102,
+  "deployBlock": 149006749,
   "addresses": {
     "usdt": "0xc98c75AA46CF65f6Dc6A5D94E7ec5a08950C9f26",
-    "protocol": "0xd8F954B06E15F140055B7B94AFEA200D13a4FC41",
+    "protocol": "0x9A74bC3de51bA248bFf56045C9f98Ad83E698A84",
     "root": "0x43E4E03d293BB46C4861a0a4dB3B0823a44e4cf5",
     "admin": "0x43E4E03d293BB46C4861a0a4dB3B0823a44e4cf5",
     "admin2": "0x43E4E03d293BB46C4861a0a4dB3B0823a44e4cf5",
@@ -1953,6 +1953,25 @@
             "internalType": "uint256",
             "name": "",
             "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [
+          {
+            "internalType": "address",
+            "name": "",
+            "type": "address"
+          }
+        ],
+        "name": "nextSpillToLeft",
+        "outputs": [
+          {
+            "internalType": "bool",
+            "name": "",
+            "type": "bool"
           }
         ],
         "stateMutability": "view",
