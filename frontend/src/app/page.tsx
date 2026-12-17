@@ -1689,6 +1689,7 @@ function UserAppInner() {
                   className="space-y-6"
                 >
                   <MatrixFlowVisual
+                    rootAddress={sessionAddress || undefined}
                     userId={userInfo ? Number(userInfo.id) : 0}
                     userRankName={currentRankName}
                     leftChild={userInfo?.leftChild}
