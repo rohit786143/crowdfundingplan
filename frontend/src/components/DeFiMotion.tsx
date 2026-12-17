@@ -324,9 +324,12 @@ interface MatrixNodeData {
 const isValidAddr = (a?: string) => Boolean(a && a !== ZERO_ADDR);
 
 const compactWallet = (addr?: string) => {
-  if (!isValidAddr(addr) || !addr) return "Open Slot";
-  return `${addr.slice(0, 5)}..${addr.slice(-4)}`;
+  if (!isValidAddr(addr) || !addr) return "Open";
+  return `${addr.slice(0, 4)}..${addr.slice(-3)}`;
 };
+
+const shortRankLabel = (rankName: string) =>
+  rankName === "Entry R." ? "E.R." : rankName;
 
 export function MatrixFlowVisual({
   rootAddress,
@@ -445,29 +448,61 @@ export function MatrixFlowVisual({
   const rootDisplayAddr = treeData.root?.address ?? rootAddress;
   const isDrilled = navStack.length > 1;
 
+  // Identical uniform box size across ALL 3 levels (fits all 4 boxes side-by-side on any phone!)
+  const UNIFORM_BOX = "w-[68px] sm:w-[126px] h-[64px] sm:h-[78px] px-1 sm:px-2.5 py-1.5 sm:py-2 rounded-xl flex flex-col items-center justify-center";
+
   const renderNodeCard = (
     node: MatrixNodeData | null,
     seatTag: string,
-    accent: "emerald" | "sky" | "pink" | "amber",
-    small = false
+    accent: "root" | "emerald" | "sky" | "pink" | "amber",
+    clickable = true
   ) => {
     const styles = {
-      emerald: "bg-emerald-500/20 border-emerald-400/55 hover:border-emerald-300",
-      sky: "bg-sky-500/20 border-sky-400/55 hover:border-sky-300",
-      pink: "bg-pink-500/20 border-pink-400/55 hover:border-pink-300",
-      amber: "bg-amber-500/20 border-amber-400/55 hover:border-amber-300",
+      root: "bg-gradient-to-br from-pink-600 via-fuchsia-600 to-violet-600 border-pink-300/80 shadow-[0_0_20px_rgba(236,72,153,0.55)]",
+      emerald: "bg-emerald-500/25 border-emerald-400/60 hover:border-emerald-300",
+      sky: "bg-sky-500/25 border-sky-400/60 hover:border-sky-300",
+      pink: "bg-pink-500/25 border-pink-400/60 hover:border-pink-300",
+      amber: "bg-amber-500/25 border-amber-400/60 hover:border-amber-300",
     }[accent];
 
     if (!node) {
       return (
         <div
-          className={`${
-            small ? "w-[96px] py-2 px-1.5" : "w-[132px] py-2.5 px-2.5"
-          } rounded-xl border border-dashed border-pink-300/35 bg-[#190829]/55 text-center select-none`}
+          className={`${UNIFORM_BOX} border border-dashed border-pink-300/35 bg-[#190829]/60 text-center select-none`}
         >
-          <div className="text-[9px] font-black uppercase text-pink-200/70">{seatTag}</div>
-          <div className="text-[10px] font-mono font-bold text-white/55 mt-0.5">Open Slot</div>
+          <div className="text-[8px] sm:text-[10px] font-black uppercase text-pink-200/75 leading-tight">{seatTag}</div>
+          <div className="text-[9px] sm:text-[11px] font-mono font-bold text-white/55 mt-0.5">Open</div>
         </div>
+      );
+    }
+
+    const content = (
+      <>
+        <div className="w-full flex items-center justify-between gap-0.5 leading-none">
+          <span className="text-[9px] sm:text-xs font-black font-mono text-light-gold truncate">#{node.id}</span>
+          <span className="text-[8px] sm:text-[10px] font-black px-1 py-0.5 rounded bg-black/30 text-white shrink-0">
+            <span className="sm:hidden">{shortRankLabel(node.rankName)}</span>
+            <span className="hidden sm:inline">{node.rankName}</span>
+          </span>
+        </div>
+        <div className="font-mono text-[8.5px] sm:text-[11px] font-bold text-white mt-1 truncate w-full text-center">
+          <span className="sm:hidden">{compactWallet(node.address)}</span>
+          <span className="hidden sm:inline">{shortAddr(node.address)}</span>
+        </div>
+        <div className="text-[7.5px] sm:text-[9px] font-bold text-pink-100/90 mt-0.5 leading-none">
+          {accent === "root" ? (isDrilled ? "Focused" : "YOU") : "Tap ↓"}
+        </div>
+      </>
+    );
+
+    if (!clickable) {
+      return (
+        <motion.div
+          whileHover={{ scale: 1.03 }}
+          className={`${UNIFORM_BOX} border ${styles} backdrop-blur-md text-center z-10`}
+        >
+          {content}
+        </motion.div>
       );
     }
 
@@ -475,35 +510,30 @@ export function MatrixFlowVisual({
       <motion.button
         type="button"
         onClick={() => drillDown(node)}
-        whileHover={{ y: -2, scale: 1.03 }}
-        whileTap={{ scale: 0.96 }}
-        className={`${
-          small ? "w-[96px] py-2 px-1.5" : "w-[132px] py-2.5 px-2.5"
-        } rounded-xl border ${styles} backdrop-blur-md text-center cursor-pointer shadow-[0_6px_18px_-6px_rgba(0,0,0,0.55)] transition`}
+        whileHover={{ y: -2, scale: 1.04 }}
+        whileTap={{ scale: 0.95 }}
+        className={`${UNIFORM_BOX} border ${styles} backdrop-blur-md text-center cursor-pointer shadow-[0_6px_16px_-6px_rgba(0,0,0,0.55)] transition`}
         title={`Click to view ID #${node.id}'s next 2 levels`}
       >
-        <div className="flex items-center justify-between gap-1 text-[9px] font-black">
-          <span className="text-light-gold font-mono">#{node.id}</span>
-          <span className="px-1.5 py-0.2 rounded-md bg-white/15 text-white">{node.rankName}</span>
-        </div>
-        <div className="font-mono text-[10px] font-bold text-white mt-1 truncate">
-          {compactWallet(node.address)}
-        </div>
-        <div className="text-[8px] font-bold text-pink-200/90 mt-0.5">Tap to open ↓</div>
+        {content}
       </motion.button>
     );
   };
 
+  const rootNodeObj: MatrixNodeData | null = rootDisplayAddr
+    ? { address: rootDisplayAddr, id: rootDisplayId, rankName: rootDisplayRank }
+    : null;
+
   return (
-    <div className="smart-card rounded-3xl p-4 sm:p-6 relative overflow-hidden">
+    <div className="smart-card rounded-3xl p-3.5 sm:p-6 relative overflow-hidden">
       {/* Header + Navigation Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
         <div>
-          <h3 className="text-sm sm:text-base font-black text-light-move flex items-center gap-2">
-            <Zap className="w-4 h-4 text-pink-300 shrink-0" /> Live 2×2 Crowdfunding Matrix Tree
+          <h3 className="text-sm sm:text-base font-black text-light-move flex items-center gap-1.5">
+            <Zap className="w-4 h-4 text-pink-300 shrink-0" /> Live 2×2 Matrix Tree
           </h3>
-          <p className="text-[11px] font-bold text-white/90 mt-0.5">
-            Viewing 2 levels under <span className="font-mono text-light-gold">ID #{rootDisplayId}</span> • Tap any user to expand next 2 levels
+          <p className="text-[10px] sm:text-xs font-bold text-white/90 mt-0.5">
+            3-Level View (<span className="font-mono text-light-gold">ID #{rootDisplayId}</span>) • Tap any box to expand next 2 levels
           </p>
         </div>
 
@@ -513,118 +543,98 @@ export function MatrixFlowVisual({
               <button
                 type="button"
                 onClick={goBackOne}
-                className="inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-1 rounded-xl bg-pink-500/30 hover:bg-pink-500/45 text-white border border-pink-300/50 transition"
+                className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-black px-2.5 py-1 rounded-xl bg-pink-500/35 hover:bg-pink-500/50 text-white border border-pink-300/55 transition"
               >
                 <ArrowLeft className="w-3 h-3" /> Back
               </button>
               <button
                 type="button"
                 onClick={resetToMe}
-                className="inline-flex items-center gap-1 text-[11px] font-black px-2.5 py-1 rounded-xl bg-amber-500/30 hover:bg-amber-500/45 text-white border border-amber-300/50 transition"
+                className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-black px-2.5 py-1 rounded-xl bg-amber-500/35 hover:bg-amber-500/50 text-white border border-amber-300/55 transition"
               >
-                <Home className="w-3 h-3" /> My ID #{userId}
+                <Home className="w-3 h-3" /> My #{userId}
               </button>
             </>
           )}
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-black px-2.5 py-1 rounded-full bg-emerald-500/25 text-emerald-100 border border-emerald-400/50">
+          <span className="inline-flex items-center gap-1 text-[10px] font-black px-2.5 py-1 rounded-full bg-emerald-500/25 text-emerald-100 border border-emerald-400/50">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             {loadingTree ? "Syncing..." : "Auto-Spillover"}
           </span>
         </div>
       </div>
 
-      {/* Slidable Contained Tree Viewport (Never Overflows Outside Card!) */}
-      <div className="w-full overflow-x-auto pb-2 rounded-2xl bg-[#160626]/55 border border-pink-400/25 p-3">
-        <div className="min-w-[440px] flex flex-col items-center mx-auto">
-          {/* ROW 0: FOCUSED ROOT NODE */}
-          <motion.div
-            whileHover={{ scale: 1.03 }}
-            className="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-pink-600 via-fuchsia-600 to-violet-600 border border-pink-300/60 text-white shadow-[0_0_24px_rgba(236,72,153,0.5)] flex items-center gap-2.5 z-10"
-          >
-            <div className="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center font-black text-[10px]">
-              {isDrilled ? "TOP" : "YOU"}
-            </div>
-            <div>
-              <div className="text-xs font-black font-mono flex items-center gap-1.5">
-                <span>ID #{rootDisplayId}</span>
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-black/25 text-amber-200">{rootDisplayRank}</span>
-              </div>
-              <div className="text-[10px] font-mono text-pink-100 font-bold">
-                {compactWallet(rootDisplayAddr)}
-              </div>
-            </div>
-          </motion.div>
+      {/* Fully Responsive 3-Level (1 -> 2 -> 4) Uniform-Box Tree (Fits 100% on Phone & Desktop!) */}
+      <div className="w-full overflow-x-auto rounded-2xl bg-[#160626]/60 border border-pink-400/25 px-1.5 py-3 sm:p-4">
+        <div className="w-full max-w-[580px] mx-auto flex flex-col items-center">
+          {/* ROW 0: FOCUSED ROOT NODE (Exact same box size!) */}
+          <div className="w-full flex justify-center">
+            {renderNodeCard(rootNodeObj, "YOU", "root", false)}
+          </div>
 
-          {/* CONNECTORS: ROOT -> LEVEL 1 (2 NODES) */}
-          <svg viewBox="0 0 440 36" className="w-[440px] h-9 -my-0.5" fill="none">
+          {/* CONNECTORS: ROOT (50%) -> LEVEL 1 (25% & 75%) */}
+          <svg viewBox="0 0 400 32" preserveAspectRatio="none" className="w-full h-7 sm:h-9 -my-0.5" fill="none">
             <path
-              d="M 220 2 C 220 18, 110 16, 110 34"
+              d="M 200 2 C 200 16, 100 14, 100 30"
               stroke={treeData.l1Left ? "#34D399" : "rgba(255,255,255,0.22)"}
-              strokeWidth="2"
+              strokeWidth="2.2"
               className={treeData.l1Left ? "animate-flow-dash" : ""}
             />
             <path
-              d="M 220 2 C 220 18, 330 16, 330 34"
+              d="M 200 2 C 200 16, 300 14, 300 30"
               stroke={treeData.l1Right ? "#60A5FA" : "rgba(255,255,255,0.22)"}
-              strokeWidth="2"
+              strokeWidth="2.2"
               className={treeData.l1Right ? "animate-flow-dash" : ""}
             />
-            <circle cx="110" cy="34" r="3.5" fill={treeData.l1Left ? "#34D399" : "rgba(255,255,255,0.25)"} />
-            <circle cx="330" cy="34" r="3.5" fill={treeData.l1Right ? "#60A5FA" : "rgba(255,255,255,0.25)"} />
+            <circle cx="100" cy="30" r="3.5" fill={treeData.l1Left ? "#34D399" : "rgba(255,255,255,0.25)"} />
+            <circle cx="300" cy="30" r="3.5" fill={treeData.l1Right ? "#60A5FA" : "rgba(255,255,255,0.25)"} />
           </svg>
 
-          {/* ROW 1: LEVEL 1 (2 NODES) */}
-          <div className="w-[440px] grid grid-cols-2 place-items-center">
+          {/* ROW 1: LEVEL 1 (2 UNIFORM BOXES) */}
+          <div className="w-full grid grid-cols-2 place-items-center">
             {renderNodeCard(treeData.l1Left, "Left #1", "emerald")}
             {renderNodeCard(treeData.l1Right, "Right #2", "sky")}
           </div>
 
-          {/* CONNECTORS: LEVEL 1 (2) -> LEVEL 2 (4 NODES) */}
-          <svg viewBox="0 0 440 34" className="w-[440px] h-8 -my-0.5" fill="none">
-            {/* Under Left #1 (x=110 -> x=55 & x=165) */}
+          {/* CONNECTORS: LEVEL 1 (25%, 75%) -> LEVEL 2 (12.5%, 37.5%, 62.5%, 87.5%) */}
+          <svg viewBox="0 0 400 32" preserveAspectRatio="none" className="w-full h-7 sm:h-9 -my-0.5" fill="none">
             <path
-              d="M 110 2 C 110 16, 55 16, 55 32"
-              stroke={treeData.l2LL ? "#F472B6" : "rgba(255,255,255,0.18)"}
-              strokeWidth="1.8"
+              d="M 100 2 C 100 16, 50 14, 50 30"
+              stroke={treeData.l2LL ? "#F472B6" : "rgba(255,255,255,0.2)"}
+              strokeWidth="2"
               className={treeData.l2LL ? "animate-flow-dash" : ""}
             />
             <path
-              d="M 110 2 C 110 16, 165 16, 165 32"
-              stroke={treeData.l2LR ? "#FBBF24" : "rgba(255,255,255,0.18)"}
-              strokeWidth="1.8"
+              d="M 100 2 C 100 16, 150 14, 150 30"
+              stroke={treeData.l2LR ? "#FBBF24" : "rgba(255,255,255,0.2)"}
+              strokeWidth="2"
               className={treeData.l2LR ? "animate-flow-dash" : ""}
             />
-            {/* Under Right #2 (x=330 -> x=275 & x=385) */}
             <path
-              d="M 330 2 C 330 16, 275 16, 275 32"
-              stroke={treeData.l2RL ? "#F472B6" : "rgba(255,255,255,0.18)"}
-              strokeWidth="1.8"
+              d="M 300 2 C 300 16, 250 14, 250 30"
+              stroke={treeData.l2RL ? "#F472B6" : "rgba(255,255,255,0.2)"}
+              strokeWidth="2"
               className={treeData.l2RL ? "animate-flow-dash" : ""}
             />
             <path
-              d="M 330 2 C 330 16, 385 16, 385 32"
-              stroke={treeData.l2RR ? "#FBBF24" : "rgba(255,255,255,0.18)"}
-              strokeWidth="1.8"
+              d="M 300 2 C 300 16, 350 14, 350 30"
+              stroke={treeData.l2RR ? "#FBBF24" : "rgba(255,255,255,0.2)"}
+              strokeWidth="2"
               className={treeData.l2RR ? "animate-flow-dash" : ""}
             />
-            <circle cx="55" cy="32" r="3" fill={treeData.l2LL ? "#F472B6" : "rgba(255,255,255,0.22)"} />
-            <circle cx="165" cy="32" r="3" fill={treeData.l2LR ? "#FBBF24" : "rgba(255,255,255,0.22)"} />
-            <circle cx="275" cy="32" r="3" fill={treeData.l2RL ? "#F472B6" : "rgba(255,255,255,0.22)"} />
-            <circle cx="385" cy="32" r="3" fill={treeData.l2RR ? "#FBBF24" : "rgba(255,255,255,0.22)"} />
+            <circle cx="50" cy="30" r="3" fill={treeData.l2LL ? "#F472B6" : "rgba(255,255,255,0.22)"} />
+            <circle cx="150" cy="30" r="3" fill={treeData.l2LR ? "#FBBF24" : "rgba(255,255,255,0.22)"} />
+            <circle cx="250" cy="30" r="3" fill={treeData.l2RL ? "#F472B6" : "rgba(255,255,255,0.22)"} />
+            <circle cx="350" cy="30" r="3" fill={treeData.l2RR ? "#FBBF24" : "rgba(255,255,255,0.22)"} />
           </svg>
 
-          {/* ROW 2: LEVEL 2 (4 NODES) */}
-          <div className="w-[440px] grid grid-cols-4 place-items-center gap-1">
-            {renderNodeCard(treeData.l2LL, "L1-L", "pink", true)}
-            {renderNodeCard(treeData.l2LR, "L1-R", "amber", true)}
-            {renderNodeCard(treeData.l2RL, "R2-L", "pink", true)}
-            {renderNodeCard(treeData.l2RR, "R2-R", "amber", true)}
+          {/* ROW 2: LEVEL 2 (4 UNIFORM BOXES — 100% VISIBLE ON PHONE!) */}
+          <div className="w-full grid grid-cols-4 place-items-center gap-1 sm:gap-2">
+            {renderNodeCard(treeData.l2LL, "L1-L", "pink")}
+            {renderNodeCard(treeData.l2LR, "L1-R", "amber")}
+            {renderNodeCard(treeData.l2RL, "R2-L", "pink")}
+            {renderNodeCard(treeData.l2RR, "R2-R", "amber")}
           </div>
         </div>
-      </div>
-
-      <div className="mt-2 text-center text-[10px] font-bold text-pink-200/80 sm:hidden">
-        ← Slide left / right inside box to view full 2×2 tree →
       </div>
     </div>
   );
