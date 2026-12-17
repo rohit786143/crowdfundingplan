@@ -262,6 +262,13 @@ function UserAppInner() {
   const [toast, setToast] = useState<{ type: "success" | "error" | "info"; msg: string } | null>(null);
   const [copied, setCopied] = useState(false);
 
+  // Always start every screen and tab switch cleanly at the top of the page
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    }
+  }, [activeTab, sessionAddress, authTab]);
+
   useEffect(() => {
     const ref = searchParams.get("ref");
     if (ref && ref.trim()) {

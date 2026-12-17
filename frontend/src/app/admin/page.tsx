@@ -132,6 +132,13 @@ export default function AdminPanelPage() {
     (adminRecovery && activeWallet.toLowerCase() === adminRecovery.admin1.toLowerCase()) ||
     (adminRecovery && activeWallet.toLowerCase() === adminRecovery.admin2.toLowerCase());
 
+  // Always start Admin Panel cleanly at the top on open & after signature verification
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    }
+  }, [signatureVerified]);
+
   useEffect(() => {
     if (isConnected && connectedAddress) {
       setUseDemoAdmin(false);
