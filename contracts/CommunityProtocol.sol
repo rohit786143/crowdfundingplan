@@ -103,7 +103,7 @@ contract CommunityProtocol is ReentrancyGuard, Ownable {
     mapping(address => mapping(uint8 => uint16)) public rankSeatsFilled;
     mapping(address => mapping(uint8 => uint256)) public upgradeReserve;
     mapping(address => uint256) public userTotalUpgradeReserve;
-    mapping(address => bool) public nextSpillToLeft; // false = Right leg first (3rd, 5th...), true = Left leg (4th, 6th...)
+    mapping(address => bool) public nextSpillToRight; // false = Left leg first (3rd, 5th...), true = Right leg (4th, 6th...)
     uint256 public globalBfsCursor;
 
     // Royalty Pool State (Non-NFT 2-Tier Exclusive: R5 = 1, R6+ = 2)
@@ -894,11 +894,11 @@ contract CommunityProtocol is ReentrancyGuard, Ownable {
     }
 
     /**
-     * @dev Alternating Right/Left Leg + Top-to-Bottom Right-to-Left Matrix Placement:
+     * @dev Alternating Left/Right Leg + Top-to-Bottom Left-to-Right Matrix Placement:
      *      1. First fill sponsor's direct Left & Right seats (whether direct or via spillover).
      *      2. Once both direct seats are filled, alternate legs on every new direct sponsor:
-     *         3rd -> Right leg, 4th -> Left leg, 5th -> Right leg, 6th -> Left leg...
-     *      3. Inside the selected leg, place Top-to-Bottom, Right-to-Left (rightChild checked before leftChild).
+     *         3rd -> Left leg, 4th -> Right leg, 5th -> Left leg, 6th -> Right leg...
+     *      3. Inside the selected leg, place Top-to-Bottom, Left-to-Right (leftChild checked before rightChild).
      */
     function _placeInMatrix(address newUser, address sponsor)
         internal
@@ -914,31 +914,31 @@ contract CommunityProtocol is ReentrancyGuard, Ownable {
             return (sponsor, true);
         }
 
-        // Both direct seats filled -> alternate Right leg (false) then Left leg (true)
-        bool goLeft = nextSpillToLeft[sponsor];
-        nextSpillToLeft[sponsor] = !goLeft;
+        // Both direct seats filled -> alternate Left leg (false) then Right leg (true)
+        bool goRight = nextSpillToRight[sponsor];
+        nextSpillToRight[sponsor] = !goRight;
 
-        address primaryLeg = goLeft ? sp.leftChild : sp.rightChild;
-        address secondaryLeg = goLeft ? sp.rightChild : sp.leftChild;
+        address primaryLeg = goRight ? sp.rightChild : sp.leftChild;
+        address secondaryLeg = goRight ? sp.leftChild : sp.rightChild;
 
         bool placed;
-        (placed, parent, isRight) = _bfsPlaceRightToLeft(newUser, primaryLeg);
+        (placed, parent, isRight) = _bfsPlaceLeftToRight(newUser, primaryLeg);
         if (placed) return (parent, isRight);
 
-        (placed, parent, isRight) = _bfsPlaceRightToLeft(newUser, secondaryLeg);
+        (placed, parent, isRight) = _bfsPlaceLeftToRight(newUser, secondaryLeg);
         if (placed) return (parent, isRight);
 
-        // Global fallback (also Right-to-Left) so registration can never revert at deep scale
+        // Global fallback (Left-to-Right) so registration can never revert at deep scale
         while (globalBfsCursor < userList.length) {
             address cand = userList[globalBfsCursor];
             User storage c = users[cand];
-            if (c.rightChild == address(0)) {
-                c.rightChild = newUser;
-                return (cand, true);
-            }
             if (c.leftChild == address(0)) {
                 c.leftChild = newUser;
                 return (cand, false);
+            }
+            if (c.rightChild == address(0)) {
+                c.rightChild = newUser;
+                return (cand, true);
             }
             globalBfsCursor++;
         }
@@ -947,9 +947,9 @@ contract CommunityProtocol is ReentrancyGuard, Ownable {
     }
 
     /**
-     * @dev Top-to-Bottom, Right-to-Left BFS placement inside a subtree root.
+     * @dev Top-to-Bottom, Left-to-Right BFS placement inside a subtree root.
      */
-    function _bfsPlaceRightToLeft(address newUser, address startNode)
+    function _bfsPlaceLeftToRight(address newUser, address startNode)
         internal
         returns (bool placed, address parent, bool isRight)
     {
@@ -961,17 +961,17 @@ contract CommunityProtocol is ReentrancyGuard, Ownable {
         while (head < tail) {
             address curr = queue[head++];
             User storage u = users[curr];
-            // Right-to-Left priority: check rightChild FIRST, then leftChild
-            if (u.rightChild == address(0)) {
-                u.rightChild = newUser;
-                return (true, curr, true);
-            }
+            // Left-to-Right priority: check leftChild FIRST, then rightChild
             if (u.leftChild == address(0)) {
                 u.leftChild = newUser;
                 return (true, curr, false);
             }
-            if (tail < MAX_BFS_NODES) queue[tail++] = u.rightChild;
+            if (u.rightChild == address(0)) {
+                u.rightChild = newUser;
+                return (true, curr, true);
+            }
             if (tail < MAX_BFS_NODES) queue[tail++] = u.leftChild;
+            if (tail < MAX_BFS_NODES) queue[tail++] = u.rightChild;
         }
         return (false, address(0), false);
     }

@@ -281,7 +281,7 @@ describe("CommunityProtocol ($25 BSC USDT Protocol: Direct + 7-Gen + 2x2 Matrix 
     await assertSolvency();
   });
 
-  it("8. Alternating Right/Left Leg & Top-to-Bottom Right-to-Left Matrix Spillover Placement", async function () {
+  it("8. Alternating Left/Right Leg & Top-to-Bottom Left-to-Right Matrix Spillover Placement", async function () {
     // 1st (B = users[0]) -> root.leftChild, 2nd (C = users[1]) -> root.rightChild
     for (let i = 0; i < 7; i++) {
       await fundAndApprove(users[i], U(25));
@@ -296,16 +296,16 @@ describe("CommunityProtocol ($25 BSC USDT Protocol: Direct + 7-Gen + 2x2 Matrix 
     const cInfo = await protocol.getUserInfo(users[1].address);
     const u3Info = await protocol.getUserInfo(users[2].address);
 
-    // 3rd (U3 = users[2]) -> Right leg (C), Right-to-Left => C.rightChild
-    expect(cInfo.rightChild).to.equal(users[2].address);
-    // 4th (U4 = users[3]) -> Left leg (B), Right-to-Left => B.rightChild
-    expect(bInfo.rightChild).to.equal(users[3].address);
-    // 5th (U5 = users[4]) -> Right leg (C), next open => C.leftChild
-    expect(cInfo.leftChild).to.equal(users[4].address);
-    // 6th (U6 = users[5]) -> Left leg (B), next open => B.leftChild
-    expect(bInfo.leftChild).to.equal(users[5].address);
-    // 7th (U7 = users[6]) -> Right leg (C), next level Top-to-Bottom Right-to-Left => U3.rightChild
-    expect(u3Info.rightChild).to.equal(users[6].address);
+    // 3rd (U3 = users[2]) -> Left leg (B), Left-to-Right => B.leftChild
+    expect(bInfo.leftChild).to.equal(users[2].address);
+    // 4th (U4 = users[3]) -> Right leg (C), Left-to-Right => C.leftChild
+    expect(cInfo.leftChild).to.equal(users[3].address);
+    // 5th (U5 = users[4]) -> Left leg (B), next open => B.rightChild
+    expect(bInfo.rightChild).to.equal(users[4].address);
+    // 6th (U6 = users[5]) -> Right leg (C), next open => C.rightChild
+    expect(cInfo.rightChild).to.equal(users[5].address);
+    // 7th (U7 = users[6]) -> Left leg (B), next level Top-to-Bottom Left-to-Right => U3.leftChild
+    expect(u3Info.leftChild).to.equal(users[6].address);
 
     await assertSolvency();
   });
