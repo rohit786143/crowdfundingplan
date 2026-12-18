@@ -41,7 +41,7 @@ import {
   fmtUsdt,
   shortAddr,
 } from "@/lib/protocol";
-import { AmbientBackground, AnimatedCounter, CryptoTickerBar } from "@/components/DeFiMotion";
+import { AmbientBackground, AnimatedCounter, CryptoTickerBar, ThemeToggleButton } from "@/components/DeFiMotion";
 
 interface DirectoryUser {
   id: number;
@@ -518,44 +518,45 @@ export default function AdminPanelPage() {
   const isSolvent = stats && stats.vaultUsdtBalance === stats.totalAccounted;
 
   return (
-    <div className="min-h-screen relative text-white">
+    <div className="min-h-screen relative t-primary">
       <AmbientBackground />
       <CryptoTickerBar />
 
       <div className="relative z-10 pb-20">
-        {/* Matching Cosmic Rose-Violet Sticky Admin Header */}
-        <header className="sticky top-0 z-30 bg-[#2B103F]/80 backdrop-blur-2xl border-b border-pink-400/35 shadow-[0_8px_32px_-10px_rgba(236,72,153,0.45)]">
+        {/* Clean Institutional Forsage-Style Sticky Admin Header */}
+        <header className="sticky top-0 z-30 app-header">
           <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <Link
                 href="/"
-                className="p-2 rounded-xl border border-pink-400/45 bg-pink-500/20 hover:bg-pink-500/35 text-white transition"
+                className="p-2 rounded-xl inset-panel hover:border-blue-500/50 t-primary transition"
                 title="Back to User DApp"
               >
                 <ArrowLeft className="w-4 h-4" />
               </Link>
               <div>
-                <h1 className="font-black text-base flex items-center gap-2">
-                  <ShieldCheck className="w-5 h-5 text-pink-300" />
-                  <span className="text-light-move">Protocol Admin Command Center</span>
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-black px-2.5 py-0.5 rounded-full bg-emerald-500/25 text-emerald-100 border border-emerald-400/45">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <h1 className="font-extrabold text-base flex items-center gap-2">
+                  <ShieldCheck className="w-5 h-5 text-blue-500" />
+                  <span className="t-primary">Protocol Admin Command Center</span>
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     {NETWORK_LABEL}
                   </span>
                 </h1>
-                <p className="text-xs font-mono font-bold text-white/90">
+                <p className="text-xs font-mono font-semibold t-secondary">
                   Owner: {shortAddr(ownerAddress)} • Contract: {shortAddr(PROTOCOL_ADDRESS)}
                 </p>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <ThemeToggleButton />
               {EXPLORER_BASE && (
                 <a
                   href={`${EXPLORER_BASE}/address/${PROTOCOL_ADDRESS}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-xs font-black px-3 py-2 rounded-xl bg-amber-500/25 hover:bg-amber-500/40 text-amber-100 border border-amber-400/45 flex items-center gap-1 transition"
+                  className="text-xs font-semibold px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-500 border border-amber-500/30 flex items-center gap-1 transition"
                 >
                   BscScan <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
@@ -568,10 +569,10 @@ export default function AdminPanelPage() {
                       setSelectedDemoAdmin(1);
                       setSignatureVerified(false);
                     }}
-                    className={`text-xs font-black px-3 py-2 rounded-xl border transition ${
+                    className={`text-xs font-semibold px-3 py-2 rounded-xl border transition ${
                       useDemoAdmin && selectedDemoAdmin === 1
-                        ? "bg-gradient-to-r from-pink-500 to-fuchsia-600 text-white border-pink-300 shadow-md"
-                        : "bg-white/10 text-white border-pink-400/35 hover:bg-white/20"
+                        ? "bg-blue-600 text-white border-blue-500 shadow-sm"
+                        : "inset-panel t-secondary hover:t-primary"
                     }`}
                   >
                     Admin 1 ({shortAddr(adminRecovery?.admin1 || ADMIN_ADDRESS)})
@@ -583,10 +584,10 @@ export default function AdminPanelPage() {
                         setSelectedDemoAdmin(2);
                         setSignatureVerified(false);
                       }}
-                      className={`text-xs font-black px-3 py-2 rounded-xl border transition ${
+                      className={`text-xs font-semibold px-3 py-2 rounded-xl border transition ${
                         useDemoAdmin && selectedDemoAdmin === 2
-                          ? "bg-gradient-to-r from-violet-500 to-indigo-600 text-white border-violet-300 shadow-md"
-                          : "bg-white/10 text-white border-pink-400/35 hover:bg-white/20"
+                          ? "bg-violet-600 text-white border-violet-500 shadow-sm"
+                          : "inset-panel t-secondary hover:t-primary"
                       }`}
                     >
                       Admin 2 ({shortAddr(adminRecovery.admin2)})
@@ -597,10 +598,10 @@ export default function AdminPanelPage() {
               <ConnectButton showBalance={false} chainStatus="icon" />
               <button
                 onClick={loadAdminData}
-                className="p-2 rounded-xl border border-pink-400/40 bg-white/10 hover:bg-pink-500/30 text-white transition"
+                className="p-2 rounded-xl inset-panel hover:border-blue-500/50 t-primary transition"
                 title="Refresh All On-Chain Data"
               >
-                <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin text-pink-300" : ""}`} />
+                <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin text-blue-500" : ""}`} />
               </button>
             </div>
           </div>
@@ -609,44 +610,44 @@ export default function AdminPanelPage() {
         <main className="max-w-7xl mx-auto px-4 py-6 space-y-6">
           {toast && (
             <div
-              className={`px-4 py-3 rounded-2xl border text-sm font-bold flex items-center justify-between backdrop-blur-xl ${
+              className={`px-4 py-3 rounded-xl border text-sm font-semibold flex items-center justify-between ${
                 toast.type === "error"
-                  ? "bg-rose-500/25 border-rose-400/60 text-white"
+                  ? "bg-rose-500/15 border-rose-500/40 text-rose-500"
                   : toast.type === "success"
-                  ? "bg-emerald-500/25 border-emerald-400/60 text-white"
-                  : "bg-sky-500/25 border-sky-400/60 text-white"
+                  ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-500"
+                  : "bg-blue-500/15 border-blue-500/40 text-blue-500"
               }`}
             >
               <span className="flex items-center gap-2">
-                {toast.type === "error" ? <AlertCircle className="w-4 h-4 text-rose-300" /> : <CheckCircle2 className="w-4 h-4 text-emerald-300" />}
+                {toast.type === "error" ? <AlertCircle className="w-4 h-4" /> : <CheckCircle2 className="w-4 h-4" />}
                 {toast.msg}
               </span>
-              <button onClick={() => setToast(null)} className="text-xs underline font-black">
+              <button onClick={() => setToast(null)} className="text-xs underline font-bold">
                 Dismiss
               </button>
             </div>
           )}
 
           {!isOwner || !signatureVerified ? (
-            <section className="max-w-lg mx-auto smart-card rounded-3xl p-8 text-center space-y-4 mt-10">
-              <div className="w-14 h-14 rounded-2xl bg-pink-500/25 border border-pink-400/50 text-pink-200 flex items-center justify-center mx-auto">
+            <section className="max-w-lg mx-auto smart-card rounded-2xl p-8 text-center space-y-4 mt-10">
+              <div className="w-14 h-14 rounded-2xl bg-blue-500/15 border border-blue-500/30 text-blue-500 flex items-center justify-center mx-auto">
                 <Lock className="w-7 h-7" />
               </div>
-              <h2 className="text-xl font-black text-light-move">Admin Wallet Verification Required</h2>
-              <p className="text-sm text-white/90 font-semibold">
-                Restricted to Admin 1 / Admin 2 / Owner (<span className="font-mono text-light-gold">{shortAddr(ownerAddress)}</span>). Active:{" "}
-                <span className="font-mono text-light-emerald">{shortAddr(activeWallet)}</span>.
+              <h2 className="text-xl font-extrabold t-primary">Admin Wallet Verification Required</h2>
+              <p className="text-sm t-secondary font-medium">
+                Restricted to Admin 1 / Admin 2 / Owner (<span className="font-mono text-amber-500 font-bold">{shortAddr(ownerAddress)}</span>). Active:{" "}
+                <span className="font-mono text-emerald-500 font-bold">{shortAddr(activeWallet)}</span>.
               </p>
               {isOwner ? (
                 <button
                   onClick={handleVerifySignature}
                   disabled={loading}
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-pink-500 via-fuchsia-600 to-violet-600 hover:from-pink-400 hover:to-violet-500 text-white font-black text-sm flex items-center justify-center gap-2 shadow-[0_0_24px_rgba(236,72,153,0.5)] transition"
+                  className="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition"
                 >
-                  <KeyRound className="w-4 h-4" /> Sign & Verify Admin Session
+                  <KeyRound className="w-4 h-4" /> Sign &amp; Verify Admin Session
                 </button>
               ) : (
-                <div className="p-3 rounded-xl bg-rose-500/25 border border-rose-400/50 text-white text-xs font-bold">
+                <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-500 text-xs font-semibold">
                   Connected wallet is not an authorized Admin. Switch to Admin 1 / Admin 2 above.
                 </div>
               )}
@@ -655,61 +656,61 @@ export default function AdminPanelPage() {
             <>
               {/* 1. EXECUTIVE KPI CARDS */}
               <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="smart-card rounded-2xl p-5 hover:-translate-y-1 transition-all">
-                  <div className="text-xs font-black text-white flex justify-between items-center">
+                <div className="smart-card rounded-2xl p-5 hover:-translate-y-0.5 transition-all">
+                  <div className="text-xs font-semibold t-secondary flex justify-between items-center">
                     <span>Total Members</span>
-                    <Users className="w-4 h-4 text-pink-300" />
+                    <Users className="w-4 h-4 text-blue-500" />
                   </div>
-                  <div className="text-3xl font-black text-light-move mt-2 font-mono">
+                  <div className="text-3xl font-extrabold t-primary mt-2 font-mono">
                     <AnimatedCounter value={stats?.totalUsers ?? 0} decimals={0} />
                   </div>
-                  <div className="text-xs font-bold text-emerald-200 mt-1">
+                  <div className="text-xs font-semibold text-emerald-500 mt-1">
                     +{todayJoinsCount} joined today ({todayIso})
                   </div>
                 </div>
 
-                <div className="smart-card rounded-2xl p-5 hover:-translate-y-1 transition-all">
-                  <div className="text-xs font-black text-white flex justify-between items-center">
+                <div className="smart-card rounded-2xl p-5 hover:-translate-y-0.5 transition-all">
+                  <div className="text-xs font-semibold t-secondary flex justify-between items-center">
                     <span>Total USDT Volume</span>
-                    <DollarSign className="w-4 h-4 text-emerald-300" />
+                    <DollarSign className="w-4 h-4 text-emerald-500" />
                   </div>
-                  <div className="text-3xl font-black text-light-emerald mt-2 font-mono">
+                  <div className="text-3xl font-extrabold text-emerald-500 mt-2 font-mono">
                     <AnimatedCounter
                       value={stats ? Number(fmtUsdt(stats.totalVolume, decimals).replace(/,/g, "")) : 0}
                       prefix="$"
                     />
                   </div>
-                  <div className="text-xs font-mono font-bold text-white/90 mt-1">
+                  <div className="text-xs font-mono font-medium t-secondary mt-1">
                     Direct: ${fmtUsdt(stats?.totalDirectPaid, decimals)} • P1: ${fmtUsdt(stats?.totalPart1Flow, decimals)}
                   </div>
                 </div>
 
-                <div className="smart-card rounded-2xl p-5 hover:-translate-y-1 transition-all">
-                  <div className="text-xs font-black text-white flex justify-between items-center">
-                    <span>Contract Vault & Solvency</span>
-                    <ShieldCheck className="w-4 h-4 text-emerald-300" />
+                <div className="smart-card rounded-2xl p-5 hover:-translate-y-0.5 transition-all">
+                  <div className="text-xs font-semibold t-secondary flex justify-between items-center">
+                    <span>Contract Vault &amp; Solvency</span>
+                    <ShieldCheck className="w-4 h-4 text-emerald-500" />
                   </div>
-                  <div className="text-3xl font-black text-light-gold mt-2 font-mono">
+                  <div className="text-3xl font-extrabold text-amber-500 mt-2 font-mono">
                     ${fmtUsdt(stats?.vaultUsdtBalance, decimals)}
                   </div>
-                  <div className="text-xs font-mono font-black mt-1">
+                  <div className="text-xs font-mono font-bold mt-1">
                     {isSolvent ? (
-                      <span className="text-emerald-300">100% SOLVENT ✓ (Exact Wei Match)</span>
+                      <span className="text-emerald-500">100% SOLVENT ✓ (Exact Wei Match)</span>
                     ) : (
-                      <span className="text-rose-300">Check Accounting</span>
+                      <span className="text-rose-500">Check Accounting</span>
                     )}
                   </div>
                 </div>
 
-                <div className="smart-card rounded-2xl p-5 hover:-translate-y-1 transition-all">
-                  <div className="text-xs font-black text-white flex justify-between items-center">
-                    <span>Admin Fees & Royalty Paid</span>
-                    <Crown className="w-4 h-4 text-amber-300" />
+                <div className="smart-card rounded-2xl p-5 hover:-translate-y-0.5 transition-all">
+                  <div className="text-xs font-semibold t-secondary flex justify-between items-center">
+                    <span>Admin Fees &amp; Royalty Paid</span>
+                    <Crown className="w-4 h-4 text-amber-500" />
                   </div>
-                  <div className="text-3xl font-black text-light-pink mt-2 font-mono">
+                  <div className="text-3xl font-extrabold text-violet-500 mt-2 font-mono">
                     ${fmtUsdt(stats?.totalCreatorFees, decimals)}
                   </div>
-                  <div className="text-xs font-mono font-bold text-white/90 mt-1">
+                  <div className="text-xs font-mono font-medium t-secondary mt-1">
                     Royalty Paid: ${fmtUsdt(stats?.totalRoyaltyDistributed, decimals)} • P2: ${fmtUsdt(stats?.totalPart2Flow, decimals)}
                   </div>
                 </div>
@@ -718,45 +719,45 @@ export default function AdminPanelPage() {
               {/* 2. DUAL-ADMIN 2.5% + 2.5% CLAIMABLE VAULT & 200-DAY INACTIVITY RECOVERY */}
               {adminRecovery && (
                 <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                  <div className="smart-card rounded-3xl p-6 space-y-4">
+                  <div className="smart-card rounded-2xl p-6 space-y-4">
                     <div className="flex items-center justify-between">
-                      <h2 className="font-black text-light-move text-base">
+                      <h2 className="font-extrabold t-primary text-base">
                         Dual-Admin Claimable Vault (2.5% + 2.5%)
                       </h2>
-                      <span className="text-xs font-mono font-black text-light-emerald">50 / 50 Equal Split</span>
+                      <span className="text-xs font-mono font-bold text-emerald-500">50 / 50 Equal Split</span>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div className="p-4 rounded-2xl bg-[#1D0B30]/80 border border-pink-400/45 space-y-2.5">
-                        <div className="text-xs font-black text-light-pink">Admin 1 (2.5% Share)</div>
-                        <div className="text-xs font-mono font-bold text-white">{shortAddr(adminRecovery.admin1)}</div>
-                        <div className="text-2xl font-black font-mono text-light-emerald">
+                      <div className="p-4 rounded-xl inset-panel space-y-2.5">
+                        <div className="text-xs font-bold text-blue-500">Admin 1 (2.5% Share)</div>
+                        <div className="text-xs font-mono font-semibold t-primary">{shortAddr(adminRecovery.admin1)}</div>
+                        <div className="text-2xl font-extrabold font-mono text-emerald-500">
                           ${fmtUsdt(adminRecovery.admin1Claimable, decimals)}
                         </div>
-                        <div className="text-xs text-white/90 font-mono font-bold">
+                        <div className="text-xs t-secondary font-mono">
                           Claimed: ${fmtUsdt(adminRecovery.admin1TotalClaimed, decimals)}
                         </div>
                         <button
                           onClick={() => handleClaimAdminShare(adminRecovery.admin1)}
                           disabled={loading || adminRecovery.admin1Claimable === 0n}
-                          className="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-fuchsia-600 hover:from-pink-400 hover:to-fuchsia-500 text-white text-xs font-black disabled:opacity-45 transition"
+                          className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold disabled:opacity-45 transition"
                         >
                           Claim Admin 1 Share
                         </button>
                       </div>
 
-                      <div className="p-4 rounded-2xl bg-[#1D0B30]/80 border border-violet-400/45 space-y-2.5">
-                        <div className="text-xs font-black text-light-sky">Admin 2 (2.5% Share)</div>
-                        <div className="text-xs font-mono font-bold text-white">{shortAddr(adminRecovery.admin2)}</div>
-                        <div className="text-2xl font-black font-mono text-light-emerald">
+                      <div className="p-4 rounded-xl inset-panel space-y-2.5">
+                        <div className="text-xs font-bold text-violet-500">Admin 2 (2.5% Share)</div>
+                        <div className="text-xs font-mono font-semibold t-primary">{shortAddr(adminRecovery.admin2)}</div>
+                        <div className="text-2xl font-extrabold font-mono text-emerald-500">
                           ${fmtUsdt(adminRecovery.admin2Claimable, decimals)}
                         </div>
-                        <div className="text-xs text-white/90 font-mono font-bold">
+                        <div className="text-xs t-secondary font-mono">
                           Claimed: ${fmtUsdt(adminRecovery.admin2TotalClaimed, decimals)}
                         </div>
                         <button
                           onClick={() => handleClaimAdminShare(adminRecovery.admin2)}
                           disabled={loading || adminRecovery.admin2Claimable === 0n}
-                          className="w-full py-2.5 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-600 hover:from-violet-400 hover:to-indigo-500 text-white text-xs font-black disabled:opacity-45 transition"
+                          className="w-full py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold disabled:opacity-45 transition"
                         >
                           Claim Admin 2 Share
                         </button>
@@ -764,37 +765,37 @@ export default function AdminPanelPage() {
                     </div>
                   </div>
 
-                  <div className="smart-card rounded-3xl p-6 space-y-4">
+                  <div className="smart-card rounded-2xl p-6 space-y-4">
                     <div className="flex items-center justify-between">
-                      <h2 className="font-black text-light-gold text-base">
+                      <h2 className="font-extrabold text-amber-500 text-base">
                         200-Day Inactivity Recovery (50% / 50%)
                       </h2>
-                      <span className="text-xs font-mono font-black px-2.5 py-0.5 rounded-full bg-amber-500/30 text-amber-100 border border-amber-400/50">
+                      <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-500 border border-amber-500/30">
                         {adminRecovery.recoveryTriggered ? "Snapshot Active" : "Protected 200d"}
                       </span>
                     </div>
                     <div className="grid grid-cols-2 gap-3 text-xs font-mono">
-                      <div className="p-3.5 rounded-2xl bg-[#1D0B30]/75 border border-pink-400/40">
-                        <div className="text-[11px] text-white/90 uppercase font-black">Last Protocol Activity</div>
-                        <div className="text-white font-black text-sm mt-1">
+                      <div className="p-3.5 rounded-xl inset-panel">
+                        <div className="text-[11px] t-muted uppercase font-bold">Last Protocol Activity</div>
+                        <div className="t-primary font-bold text-sm mt-1">
                           {new Date(adminRecovery.lastActivityAt * 1000).toISOString().slice(0, 10)}
                         </div>
                       </div>
-                      <div className="p-3.5 rounded-2xl bg-[#1D0B30]/75 border border-amber-400/40">
-                        <div className="text-[11px] text-amber-200 uppercase font-black">200-Day Unlock Date</div>
-                        <div className="text-light-gold font-black text-sm mt-1">
+                      <div className="p-3.5 rounded-xl inset-panel">
+                        <div className="text-[11px] text-amber-500 uppercase font-bold">200-Day Unlock Date</div>
+                        <div className="text-amber-500 font-bold text-sm mt-1">
                           {new Date(adminRecovery.inactivityUnlockAt * 1000).toISOString().slice(0, 10)}
                         </div>
                       </div>
                     </div>
-                    <p className="text-xs text-white font-semibold leading-relaxed">
-                      After 200 days of zero transactions, either admin can trigger & claim 50% of the contract balance. The 2nd admin&apos;s 50% stays permanently locked for them even if new transactions occur afterwards.
+                    <p className="text-xs t-secondary font-medium leading-relaxed">
+                      After 200 days of zero transactions, either admin can trigger &amp; claim 50% of the contract balance. The 2nd admin&apos;s 50% stays permanently locked for them even if new transactions occur afterwards.
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <button
                         onClick={() => handleInactivityRecovery(adminRecovery.admin1)}
                         disabled={loading || adminRecovery.admin1RecoveryClaimed}
-                        className="py-2.5 px-3 rounded-xl bg-amber-500/35 hover:bg-amber-500/50 border border-amber-400/60 text-white text-xs font-black disabled:opacity-45 transition"
+                        className="py-2.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-500 text-xs font-bold disabled:opacity-45 transition"
                       >
                         {adminRecovery.admin1RecoveryClaimed
                           ? "Admin 1 Recovered ✓"
@@ -805,7 +806,7 @@ export default function AdminPanelPage() {
                       <button
                         onClick={() => handleInactivityRecovery(adminRecovery.admin2)}
                         disabled={loading || adminRecovery.admin2RecoveryClaimed}
-                        className="py-2.5 px-3 rounded-xl bg-amber-500/35 hover:bg-amber-500/50 border border-amber-400/60 text-white text-xs font-black disabled:opacity-45 transition"
+                        className="py-2.5 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-500 text-xs font-bold disabled:opacity-45 transition"
                       >
                         {adminRecovery.admin2RecoveryClaimed
                           ? "Admin 2 Recovered ✓"
@@ -819,20 +820,20 @@ export default function AdminPanelPage() {
               )}
 
               {/* 3. DATE-WISE JOINING REPORT & FULL ALL-USERS DIRECTORY */}
-              <section className="smart-card rounded-3xl p-6 space-y-5">
+              <section className="smart-card rounded-2xl p-6 space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="font-black text-light-move text-lg flex items-center gap-2">
-                      <Calendar className="w-5 h-5 text-pink-300" /> Date-Wise Joinings & Complete User Directory
+                    <h2 className="font-extrabold t-primary text-lg flex items-center gap-2">
+                      <Calendar className="w-5 h-5 text-blue-500" /> Date-Wise Joinings &amp; Complete User Directory
                     </h2>
-                    <p className="text-xs font-bold text-white/90 mt-0.5">
+                    <p className="text-xs font-medium t-secondary mt-0.5">
                       Showing {filteredUsers.length} of {allUsers.length} registered on-chain accounts • Click any date pill to filter
                     </p>
                   </div>
 
                   <button
                     onClick={handleExportCsv}
-                    className="px-3.5 py-2 rounded-xl bg-emerald-500/30 hover:bg-emerald-500/45 border border-emerald-400/55 text-white text-xs font-black flex items-center gap-1.5 transition"
+                    className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition"
                   >
                     <Download className="w-3.5 h-3.5" /> Export CSV ({filteredUsers.length})
                   </button>
@@ -842,10 +843,10 @@ export default function AdminPanelPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     onClick={() => setSelectedDate("ALL")}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-black border transition ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
                       selectedDate === "ALL"
-                        ? "bg-gradient-to-r from-pink-500 to-fuchsia-600 text-white border-pink-300 shadow-md"
-                        : "bg-[#1D0B30]/75 text-white border-pink-400/35 hover:bg-pink-500/25"
+                        ? "bg-blue-600 text-white border-blue-500 shadow-sm"
+                        : "inset-panel t-secondary hover:t-primary"
                     }`}
                   >
                     All Dates ({allUsers.length})
@@ -854,10 +855,10 @@ export default function AdminPanelPage() {
                     <button
                       key={d.date}
                       onClick={() => setSelectedDate(d.date)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-mono font-black border transition ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold border transition ${
                         selectedDate === d.date
-                          ? "bg-gradient-to-r from-amber-500 to-pink-500 text-white border-amber-300 shadow-md"
-                          : "bg-[#1D0B30]/75 text-white border-pink-400/35 hover:bg-pink-500/25"
+                          ? "bg-amber-500 text-white border-amber-400 shadow-sm"
+                          : "inset-panel t-secondary hover:t-primary"
                       }`}
                     >
                       {d.date} • {d.count} {d.count === 1 ? "Join" : "Joins"}
@@ -868,19 +869,19 @@ export default function AdminPanelPage() {
                 {/* Search & Rank Filter Bar */}
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
                   <div className="sm:col-span-8 relative">
-                    <Search className="w-4 h-4 text-pink-300 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Search className="w-4 h-4 t-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       value={userSearch}
                       onChange={(e) => setUserSearch(e.target.value)}
                       placeholder="Search by User ID (e.g. 1001), Wallet Address, or Sponsor Address..."
-                      className="w-full bg-[#1D0B30]/80 border border-pink-400/40 rounded-xl pl-10 pr-4 py-2.5 text-sm font-mono font-bold text-white placeholder:text-white/60 focus:outline-none focus:border-pink-400"
+                      className="w-full inset-panel rounded-xl pl-10 pr-4 py-2.5 text-sm font-mono font-semibold t-primary placeholder:opacity-60 focus:outline-none focus:border-blue-500"
                     />
                   </div>
                   <div className="sm:col-span-4">
                     <select
                       value={selectedRankFilter}
                       onChange={(e) => setSelectedRankFilter(e.target.value)}
-                      className="w-full bg-[#1D0B30]/80 border border-pink-400/40 rounded-xl px-4 py-2.5 text-sm font-bold text-white focus:outline-none focus:border-pink-400"
+                      className="w-full inset-panel rounded-xl px-4 py-2.5 text-sm font-semibold t-primary focus:outline-none focus:border-blue-500"
                     >
                       <option value="ALL">All Ranks (Entry R. → R7)</option>
                       {RANK_TABLE.map((r) => (
@@ -893,12 +894,12 @@ export default function AdminPanelPage() {
                 </div>
 
                 {/* Full All-Users Data Table */}
-                <div className="overflow-x-auto rounded-2xl border border-pink-400/35 bg-[#190829]/75">
+                <div className="overflow-x-auto rounded-xl inset-panel">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-pink-400/35 bg-pink-500/20 text-white font-black uppercase tracking-wider text-[11px]">
+                      <tr className="border-b border-[var(--border-card)] t-muted font-bold uppercase tracking-wider text-[11px]">
                         <th className="py-3 px-3">ID / Mono</th>
-                        <th className="py-3 px-3">Wallet & Sponsor</th>
+                        <th className="py-3 px-3">Wallet &amp; Sponsor</th>
                         <th className="py-3 px-3">Joining Date (UTC)</th>
                         <th className="py-3 px-3">Rank</th>
                         <th className="py-3 px-3 text-center">Directs</th>
@@ -909,60 +910,60 @@ export default function AdminPanelPage() {
                         <th className="py-3 px-3 text-center">Action</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-pink-300/15 font-mono">
+                    <tbody className="divide-y divide-[var(--border-card)] font-mono">
                       {filteredUsers.length === 0 ? (
                         <tr>
-                          <td colSpan={10} className="py-8 text-center text-white/80 font-sans font-bold">
+                          <td colSpan={10} className="py-8 text-center t-muted font-sans font-semibold">
                             No users match your current date/search filter.
                           </td>
                         </tr>
                       ) : (
                         filteredUsers.map((u) => (
-                          <tr key={u.id} className="hover:bg-pink-500/15 transition">
+                          <tr key={u.id} className="hover:bg-blue-500/5 transition">
                             <td className="py-3 px-3">
-                              <div className="font-black text-light-gold text-sm">#{u.id}</div>
-                              <div className="text-[10px] text-white/80">Pos #{u.globalIndex + 1}</div>
+                              <div className="font-bold text-amber-500 text-sm">#{u.id}</div>
+                              <div className="text-[10px] t-muted">Pos #{u.globalIndex + 1}</div>
                             </td>
                             <td className="py-3 px-3">
-                              <div className="flex items-center gap-1.5 text-white font-bold">
+                              <div className="flex items-center gap-1.5 t-primary font-semibold">
                                 <span>{shortAddr(u.address)}</span>
                                 <button
                                   onClick={() => handleCopy(u.address)}
-                                  className="text-pink-300 hover:text-white"
+                                  className="text-blue-500 hover:text-blue-400"
                                   title="Copy Wallet Address"
                                 >
-                                  {copiedAddr === u.address ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5" />}
+                                  {copiedAddr === u.address ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                                 </button>
                               </div>
-                              <div className="text-[10px] text-pink-200 font-semibold">
+                              <div className="text-[10px] t-muted font-medium">
                                 Sponsor: {shortAddr(u.sponsor)}
                               </div>
                             </td>
                             <td className="py-3 px-3">
-                              <div className="font-bold text-white">{u.joinDate}</div>
-                              <div className="text-[10px] text-white/80">{u.joinDateTime.slice(11)}</div>
+                              <div className="font-semibold t-primary">{u.joinDate}</div>
+                              <div className="text-[10px] t-muted">{u.joinDateTime.slice(11)}</div>
                             </td>
                             <td className="py-3 px-3">
-                              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-pink-500/30 border border-pink-300/50 text-white">
+                              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-500/15 border border-blue-500/30 text-blue-500">
                                 {RANK_TABLE[u.currentRank]?.name}
                               </span>
                               {u.royaltyTier > 0 && (
-                                <div className="text-[10px] text-amber-300 font-black mt-0.5">
+                                <div className="text-[10px] text-amber-500 font-bold mt-0.5">
                                   {u.royaltyTier === 2 ? "R6+ Royalty" : "R5 Royalty"}
                                 </div>
                               )}
                             </td>
-                            <td className="py-3 px-3 text-center font-black text-white text-sm">{u.directCount}</td>
-                            <td className="py-3 px-3 text-right font-black text-light-move">
+                            <td className="py-3 px-3 text-center font-bold t-primary text-sm">{u.directCount}</td>
+                            <td className="py-3 px-3 text-right font-bold t-primary">
                               ${fmtUsdt(u.totalEarned, decimals)}
                             </td>
-                            <td className="py-3 px-3 text-right font-black text-light-emerald">
+                            <td className="py-3 px-3 text-right font-bold text-emerald-500">
                               ${fmtUsdt(u.claimableBalance, decimals)}
                             </td>
-                            <td className="py-3 px-3 text-right font-black text-light-gold">
+                            <td className="py-3 px-3 text-right font-bold text-amber-500">
                               ${fmtUsdt(u.reserveTotal, decimals)}
                             </td>
-                            <td className="py-3 px-3 text-right font-bold text-white">
+                            <td className="py-3 px-3 text-right font-semibold t-secondary">
                               ${fmtUsdt(u.totalClaimedCash, decimals)}
                             </td>
                             <td className="py-3 px-3 text-center">
@@ -971,7 +972,7 @@ export default function AdminPanelPage() {
                                   handleUserLookup(String(u.id));
                                   document.getElementById("user-inspector")?.scrollIntoView({ behavior: "smooth" });
                                 }}
-                                className="px-2.5 py-1 rounded-lg bg-pink-500/30 hover:bg-pink-500/50 border border-pink-300/50 text-white text-[11px] font-sans font-black inline-flex items-center gap-1 transition"
+                                className="px-2.5 py-1 rounded-lg bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-blue-500 text-[11px] font-sans font-bold inline-flex items-center gap-1 transition"
                               >
                                 <Eye className="w-3 h-3" /> Inspect
                               </button>
@@ -985,29 +986,29 @@ export default function AdminPanelPage() {
               </section>
 
               {/* 4. PURE ROYALTY POOL DISTRIBUTION (10 / 20 / 30) */}
-              <section className="smart-card rounded-3xl p-6 space-y-5">
+              <section className="smart-card rounded-2xl p-6 space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="font-black text-light-move text-lg flex items-center gap-2">
-                    <Award className="w-5 h-5 text-amber-300" /> Pure Royalty Pool Distribution (10 / 20 / 30)
+                  <h2 className="font-extrabold t-primary text-lg flex items-center gap-2">
+                    <Award className="w-5 h-5 text-amber-500" /> Pure Royalty Pool Distribution (10 / 20 / 30)
                   </h2>
-                  <span className="text-xs font-mono font-black text-amber-200 flex items-center gap-1.5">
+                  <span className="text-xs font-mono font-bold text-amber-500 flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5" /> On-Chain UTC: {todayIso}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="p-5 rounded-2xl bg-[#1D0B30]/80 border border-sky-400/45 space-y-2">
-                    <div className="text-xs font-black text-light-sky uppercase">Tier 1: R5 Pool (2.5% of Claims)</div>
-                    <div className="text-3xl font-black font-mono text-light-move">
+                  <div className="p-5 rounded-xl inset-panel space-y-2">
+                    <div className="text-xs font-bold text-blue-500 uppercase">Tier 1: R5 Pool (2.5% of Claims)</div>
+                    <div className="text-3xl font-extrabold font-mono t-primary">
                       ${fmtUsdt(stats?.royaltyPoolR5, decimals, 4)}
                     </div>
-                    <div className="text-xs font-bold text-white/90">
-                      Qualified R5 Leaders (≥10 Directs & R5): <b className="font-mono text-light-gold">{r5Leaders.length}</b>
+                    <div className="text-xs font-medium t-secondary">
+                      Qualified R5 Leaders (≥10 Directs &amp; R5): <b className="font-mono text-amber-500">{r5Leaders.length}</b>
                     </div>
                     {r5Leaders.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {r5Leaders.map((a) => (
-                          <span key={a} className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-lg bg-sky-500/25 border border-sky-400/45 text-white">
+                          <span key={a} className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-lg bg-blue-500/15 border border-blue-500/30 text-blue-500">
                             {shortAddr(a)}
                           </span>
                         ))}
@@ -1015,18 +1016,18 @@ export default function AdminPanelPage() {
                     )}
                   </div>
 
-                  <div className="p-5 rounded-2xl bg-[#1D0B30]/80 border border-amber-400/45 space-y-2">
-                    <div className="text-xs font-black text-light-gold uppercase">Tier 2: R6+ Pool (2.5% of Claims)</div>
-                    <div className="text-3xl font-black font-mono text-light-move">
+                  <div className="p-5 rounded-xl inset-panel space-y-2">
+                    <div className="text-xs font-bold text-amber-500 uppercase">Tier 2: R6+ Pool (2.5% of Claims)</div>
+                    <div className="text-3xl font-extrabold font-mono t-primary">
                       ${fmtUsdt(stats?.royaltyPoolR6, decimals, 4)}
                     </div>
-                    <div className="text-xs font-bold text-white/90">
-                      Qualified R6+ Leaders (≥10 Directs & R6/R7): <b className="font-mono text-light-gold">{r6Leaders.length}</b>
+                    <div className="text-xs font-medium t-secondary">
+                      Qualified R6+ Leaders (≥10 Directs &amp; R6/R7): <b className="font-mono text-amber-500">{r6Leaders.length}</b>
                     </div>
                     {r6Leaders.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {r6Leaders.map((a) => (
-                          <span key={a} className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-lg bg-amber-500/25 border border-amber-400/45 text-white">
+                          <span key={a} className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-500">
                             {shortAddr(a)}
                           </span>
                         ))}
@@ -1041,10 +1042,10 @@ export default function AdminPanelPage() {
                       key={marker}
                       onClick={() => handleDistributeRoyalty(marker)}
                       disabled={loading || cycleStatuses[marker]}
-                      className={`py-3 rounded-xl font-black text-sm transition ${
+                      className={`py-3 rounded-xl font-bold text-sm transition ${
                         cycleStatuses[marker]
-                          ? "bg-emerald-500/25 text-emerald-200 border border-emerald-400/50 cursor-default"
-                          : "bg-gradient-to-r from-pink-500 via-fuchsia-600 to-violet-600 hover:from-pink-400 hover:to-violet-500 text-white shadow-[0_0_20px_rgba(236,72,153,0.45)]"
+                          ? "bg-emerald-500/15 text-emerald-500 border border-emerald-500/30 cursor-default"
+                          : "bg-blue-600 hover:bg-blue-500 text-white shadow-sm"
                       }`}
                     >
                       {cycleStatuses[marker] ? `Day ${marker} Distributed ✓` : `Trigger Day ${marker} Payout`}
@@ -1054,21 +1055,21 @@ export default function AdminPanelPage() {
               </section>
 
               {/* 5. DEEP-DIVE USER MATRIX & DIRECTS INSPECTOR */}
-              <section id="user-inspector" className="smart-card rounded-3xl p-6 space-y-4">
+              <section id="user-inspector" className="smart-card rounded-2xl p-6 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="font-black text-light-move text-lg flex items-center gap-2">
-                    <Search className="w-5 h-5 text-pink-300" /> User Matrix & Rank Deep-Dive Inspector
+                  <h2 className="font-extrabold t-primary text-lg flex items-center gap-2">
+                    <Search className="w-5 h-5 text-blue-500" /> User Matrix &amp; Rank Deep-Dive Inspector
                   </h2>
                   <div className="flex gap-2 w-full sm:w-auto">
                     <input
                       value={lookupInput}
                       onChange={(e) => setLookupInput(e.target.value)}
                       placeholder="User ID (1001) or 0x..."
-                      className="flex-1 sm:w-64 bg-[#1D0B30]/80 border border-pink-400/40 rounded-xl px-3.5 py-2 text-sm font-mono font-bold text-white placeholder:text-white/60 focus:outline-none focus:border-pink-400"
+                      className="flex-1 sm:w-64 inset-panel rounded-xl px-3.5 py-2 text-sm font-mono font-semibold t-primary placeholder:opacity-60 focus:outline-none focus:border-blue-500"
                     />
                     <button
                       onClick={() => handleUserLookup()}
-                      className="px-4 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-violet-600 text-white text-xs font-black"
+                      className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition"
                     >
                       Inspect
                     </button>
@@ -1078,27 +1079,27 @@ export default function AdminPanelPage() {
                 {lookupResult && (
                   <div className="space-y-4 pt-2">
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
-                      <div className="p-3.5 rounded-2xl bg-[#1D0B30]/80 border border-pink-400/35">
-                        <div className="text-white/80 font-sans font-bold">User ID / Rank</div>
-                        <div className="text-sm font-black text-light-gold mt-1">
+                      <div className="p-3.5 rounded-xl inset-panel">
+                        <div className="t-muted font-sans font-semibold">User ID / Rank</div>
+                        <div className="text-sm font-bold text-amber-500 mt-1">
                           #{Number(lookupResult.info.id)} • {RANK_TABLE[Number(lookupResult.info.currentRank)]?.name}
                         </div>
                       </div>
-                      <div className="p-3.5 rounded-2xl bg-[#1D0B30]/80 border border-pink-400/35">
-                        <div className="text-white/80 font-sans font-bold">Sponsor / Matrix Parent</div>
-                        <div className="text-xs font-black text-white mt-1">
+                      <div className="p-3.5 rounded-xl inset-panel">
+                        <div className="t-muted font-sans font-semibold">Sponsor / Matrix Parent</div>
+                        <div className="text-xs font-bold t-primary mt-1">
                           S: {shortAddr(lookupResult.info.sponsor)} • M: {shortAddr(lookupResult.info.matrixParent)}
                         </div>
                       </div>
-                      <div className="p-3.5 rounded-2xl bg-[#1D0B30]/80 border border-pink-400/35">
-                        <div className="text-white/80 font-sans font-bold">Left / Right Matrix Child</div>
-                        <div className="text-xs font-black text-light-sky mt-1">
+                      <div className="p-3.5 rounded-xl inset-panel">
+                        <div className="t-muted font-sans font-semibold">Left / Right Matrix Child</div>
+                        <div className="text-xs font-bold text-blue-500 mt-1">
                           L: {shortAddr(lookupResult.info.leftChild)} • R: {shortAddr(lookupResult.info.rightChild)}
                         </div>
                       </div>
-                      <div className="p-3.5 rounded-2xl bg-[#1D0B30]/80 border border-pink-400/35">
-                        <div className="text-white/80 font-sans font-bold">Claimable / Total Earned</div>
-                        <div className="text-sm font-black text-light-emerald mt-1">
+                      <div className="p-3.5 rounded-xl inset-panel">
+                        <div className="t-muted font-sans font-semibold">Claimable / Total Earned</div>
+                        <div className="text-sm font-bold text-emerald-500 mt-1">
                           ${fmtUsdt(lookupResult.info.claimableBalance, decimals)} / ${fmtUsdt(lookupResult.info.totalEarned, decimals)}
                         </div>
                       </div>
@@ -1112,18 +1113,18 @@ export default function AdminPanelPage() {
                         return (
                           <div
                             key={r.rank}
-                            className={`p-3 rounded-2xl border text-center ${
+                            className={`p-3 rounded-xl border text-center ${
                               act
-                                ? "bg-emerald-500/25 border-emerald-400/55 text-white"
-                                : "bg-[#1D0B30]/75 border-pink-400/30 text-white/85"
+                                ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-500"
+                                : "inset-panel t-secondary"
                             }`}
                           >
-                            <div className="font-black text-sm">{r.name}</div>
-                            <div className="text-[11px] font-bold mt-0.5">
+                            <div className="font-bold text-sm">{r.name}</div>
+                            <div className="text-[11px] font-semibold mt-0.5">
                               {seats}/{r.seats}
                             </div>
                             {res > 0n && (
-                              <div className="text-[10px] text-amber-300 font-black mt-0.5">
+                              <div className="text-[10px] text-amber-500 font-bold mt-0.5">
                                 Res: ${fmtUsdt(res, decimals, 0)}
                               </div>
                             )}
@@ -1136,39 +1137,39 @@ export default function AdminPanelPage() {
               </section>
 
               {/* 6. LIVE ON-CHAIN EVENT AUDIT LOG */}
-              <section className="smart-card rounded-3xl p-6 space-y-4">
-                <h2 className="font-black text-light-move text-lg flex items-center gap-2">
-                  <Activity className="w-5 h-5 text-pink-300" /> Live On-Chain Contract Events ({logs.length})
+              <section className="smart-card rounded-2xl p-6 space-y-4">
+                <h2 className="font-extrabold t-primary text-lg flex items-center gap-2">
+                  <Activity className="w-5 h-5 text-blue-500" /> Live On-Chain Contract Events ({logs.length})
                 </h2>
-                <div className="overflow-x-auto rounded-2xl border border-pink-400/35 bg-[#190829]/75">
+                <div className="overflow-x-auto rounded-xl inset-panel">
                   <table className="w-full text-left text-xs font-mono">
                     <thead>
-                      <tr className="border-b border-pink-400/35 bg-pink-500/20 text-white font-black uppercase text-[11px]">
+                      <tr className="border-b border-[var(--border-card)] t-muted font-bold uppercase text-[11px]">
                         <th className="py-2.5 px-3">Event</th>
                         <th className="py-2.5 px-3">Block</th>
                         <th className="py-2.5 px-3">Tx Hash</th>
                         <th className="py-2.5 px-3">Details</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-pink-300/15">
+                    <tbody className="divide-y divide-[var(--border-card)]">
                       {logs.length === 0 ? (
                         <tr>
-                          <td colSpan={4} className="py-6 text-center text-white/80 font-sans font-bold">
+                          <td colSpan={4} className="py-6 text-center t-muted font-sans font-semibold">
                             No on-chain events yet.
                           </td>
                         </tr>
                       ) : (
                         logs.map((l, idx) => (
-                          <tr key={`${l.transactionHash}-${idx}`} className="hover:bg-pink-500/15">
-                            <td className="py-2.5 px-3 font-black text-light-pink">{l.eventName}</td>
-                            <td className="py-2.5 px-3 text-white font-bold">#{Number(l.blockNumber)}</td>
-                            <td className="py-2.5 px-3 text-light-sky">
+                          <tr key={`${l.transactionHash}-${idx}`} className="hover:bg-blue-500/5">
+                            <td className="py-2.5 px-3 font-bold text-blue-500">{l.eventName}</td>
+                            <td className="py-2.5 px-3 t-primary font-semibold">#{Number(l.blockNumber)}</td>
+                            <td className="py-2.5 px-3 text-blue-500">
                               {EXPLORER_BASE ? (
                                 <a
                                   href={`${EXPLORER_BASE}/tx/${l.transactionHash}`}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="underline hover:text-white"
+                                  className="underline hover:text-blue-400"
                                 >
                                   {l.transactionHash?.slice(0, 14)}...
                                 </a>
@@ -1176,7 +1177,7 @@ export default function AdminPanelPage() {
                                 `${l.transactionHash?.slice(0, 14)}...`
                               )}
                             </td>
-                            <td className="py-2.5 px-3 text-white/90 truncate max-w-md">
+                            <td className="py-2.5 px-3 t-secondary truncate max-w-md">
                               {JSON.stringify(l.args, (_, v) => (typeof v === "bigint" ? v.toString() : v))}
                             </td>
                           </tr>

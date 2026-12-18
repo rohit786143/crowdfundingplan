@@ -23,8 +23,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${jetbrains.variable}`}>
-      <body className="min-h-screen bg-[#FFF5F8] text-[#1E1B2E] font-sans antialiased selection:bg-pink-500/20 selection:text-pink-700 overflow-x-hidden">
+    <html lang="en" data-theme="dark" className={`${outfit.variable} ${jetbrains.variable}`}>
+      <body className="min-h-screen font-sans antialiased selection:bg-blue-500/20 selection:text-blue-400 overflow-x-hidden">
         <Providers>{children}</Providers>
       </body>
     </html>
