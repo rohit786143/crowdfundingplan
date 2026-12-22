@@ -435,145 +435,37 @@ function OqxLogoMark({ size = 36 }: { size?: number }) {
   );
 }
 
-/** Section 11A: 3D Glowing Decentralized Node & Core */
+/** Section 11A: 3D Glowing Decentralized Node & Core (Studio 3D Render) */
 function OqxHeroCoreVisual() {
-  const outerNodes = [
-    { cx: 52, cy: 76, label: "Wallet 01", color: "#22D3EE" },
-    { cx: 348, cy: 72, label: "Wallet 02", color: "#F59E0B" },
-    { cx: 36, cy: 204, label: "Node 03", color: "#00FFA3" },
-    { cx: 364, cy: 204, label: "Node 04", color: "#22D3EE" },
-    { cx: 68, cy: 326, label: "SafePal", color: "#F59E0B" },
-    { cx: 332, cy: 326, label: "Trust", color: "#00FFA3" },
-  ];
-
   return (
-    <div className="relative w-full max-w-[360px] sm:max-w-[390px] mx-auto aspect-square flex items-center justify-center">
-      {/* Ambient Cyan/Gold Glow */}
+    <div className="relative w-full max-w-[390px] sm:max-w-[420px] mx-auto aspect-square flex items-center justify-center">
+      {/* Soft Ambient Cyan & Gold Aura */}
       <div
-        className="absolute inset-8 rounded-full blur-3xl opacity-40 pointer-events-none"
+        className="absolute inset-4 rounded-full blur-3xl opacity-50 pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle at 35% 35%, rgba(34,211,238,0.45), rgba(245,158,11,0.22) 55%, transparent 75%)",
+            "radial-gradient(circle at 40% 40%, rgba(34,211,238,0.5), rgba(251,191,36,0.28) 55%, transparent 75%)",
         }}
       />
-
-      <svg viewBox="0 0 400 400" className="w-full h-full relative z-10 overflow-visible">
-        <defs>
-          <linearGradient id="fiberCyan" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#22D3EE" />
-            <stop offset="100%" stopColor="#F59E0B" />
-          </linearGradient>
-          <radialGradient id="coreSphere" cx="35%" cy="30%" r="70%">
-            <stop offset="0%" stopColor="#67E8F9" stopOpacity="0.95" />
-            <stop offset="45%" stopColor="#0284C7" stopOpacity="0.7" />
-            <stop offset="100%" stopColor="#0B0E14" stopOpacity="0.95" />
-          </radialGradient>
-        </defs>
-
-        {/* Orbital Rings */}
-        <circle
-          cx="200"
-          cy="200"
-          r="152"
-          fill="none"
-          stroke="rgba(34,211,238,0.16)"
-          strokeWidth="1"
-          strokeDasharray="4 6"
-          className="origin-center animate-spin-slow"
+      <motion.div
+        animate={{ y: [0, -8, 0] }}
+        transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+        className="relative z-10 w-full h-full rounded-[2rem] overflow-hidden shadow-[0_24px_60px_-15px_rgba(34,211,238,0.35)] ring-1 ring-cyan-400/25"
+      >
+        <img
+          src="/images/oqx-hero-core.jpg"
+          alt="OQX Decentralized Web3 Core"
+          className="w-full h-full object-cover scale-[1.03]"
         />
-        <circle
-          cx="200"
-          cy="200"
-          r="112"
-          fill="none"
-          stroke="rgba(245,158,11,0.2)"
-          strokeWidth="1.2"
-          strokeDasharray="8 6"
-          className="origin-center animate-spin-reverse"
-        />
-
-        {/* Fiber-Optic Lines from Core to Surrounding Wallet Nodes */}
-        {outerNodes.map((n, idx) => (
-          <g key={idx}>
-            <line
-              x1="200"
-              y1="200"
-              x2={n.cx}
-              y2={n.cy}
-              stroke="url(#fiberCyan)"
-              strokeOpacity="0.28"
-              strokeWidth="1.5"
-            />
-            <line
-              x1="200"
-              y1="200"
-              x2={n.cx}
-              y2={n.cy}
-              stroke={n.color}
-              strokeWidth="2"
-              className="animate-flow-dash"
-            />
-            {/* Wallet Node */}
-            <circle cx={n.cx} cy={n.cy} r="22" fill="rgba(11,14,20,0.92)" stroke={n.color} strokeWidth="1.5" />
-            <circle cx={n.cx} cy={n.cy} r="4.5" fill={n.color} />
-            <text
-              x={n.cx}
-              y={n.cy + 34}
-              textAnchor="middle"
-              fill="currentColor"
-              className="t-muted font-mono"
-              fontSize="9.5"
-              fontWeight="600"
-            >
-              {n.label}
-            </text>
-          </g>
-        ))}
-
-        {/* Central 3D Crystal Cube / Hexagon Core */}
-        <g className="animate-float-icon">
-          <polygon
-            points="200,122 268,161 268,239 200,278 132,239 132,161"
-            fill="url(#coreSphere)"
-            stroke="url(#fiberCyan)"
-            strokeWidth="2.4"
-          />
-          <polygon
-            points="200,122 268,161 200,200 132,161"
-            fill="rgba(34,211,238,0.22)"
-            stroke="rgba(103,232,249,0.5)"
-            strokeWidth="1"
-          />
-          <polygon
-            points="200,200 268,161 268,239 200,278"
-            fill="rgba(245,158,11,0.12)"
-            stroke="rgba(245,158,11,0.35)"
-            strokeWidth="1"
-          />
-          <text
-            x="200"
-            y="206"
-            textAnchor="middle"
-            fill="#FFFFFF"
-            fontSize="26"
-            fontWeight="800"
-            letterSpacing="3"
-          >
-            OQX
-          </text>
-          <text
-            x="200"
-            y="224"
-            textAnchor="middle"
-            fill="#67E8F9"
-            fontSize="8.5"
-            fontWeight="700"
-            letterSpacing="1.6"
-          >
-            BEP-20 CORE
-          </text>
-        </g>
-      </svg>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#131E36]/65 via-transparent to-transparent pointer-events-none" />
+        <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between px-3.5 py-2 rounded-xl bg-[#0F172A]/75 backdrop-blur-md border border-cyan-400/30 text-[11px] font-mono font-bold">
+          <span className="inline-flex items-center gap-1.5 text-[#00FFA3]">
+            <span className="w-2 h-2 rounded-full bg-[#00FFA3] animate-pulse" />
+            OQX CORE LIVE
+          </span>
+          <span className="text-amber-300">BEP-20 • NON-CUSTODIAL</span>
+        </div>
+      </motion.div>
     </div>
   );
 }
@@ -626,48 +518,47 @@ function ArchitectureIcon({ index }: { index: number }) {
   );
 }
 
-/** Section 11C: 3-Step Isometric Workflow Visuals */
+/** Section 11C: 3-Step Studio 3D Isometric Workflow Visuals */
 function StepVisual({ index }: { index: number }) {
-  if (index === 0) {
-    return (
-      <div className="h-28 rounded-xl inset-panel flex items-center justify-center relative overflow-hidden">
-        <svg viewBox="0 0 180 90" className="w-40 h-20" fill="none">
-          <rect x="64" y="10" width="52" height="70" rx="10" fill="rgba(34,211,238,0.12)" stroke="#22D3EE" strokeWidth="2" />
-          <rect x="72" y="20" width="36" height="42" rx="4" fill="rgba(11,14,20,0.85)" stroke="rgba(148,163,184,0.25)" />
-          <circle cx="90" cy="40" r="10" fill="rgba(245,158,11,0.2)" stroke="#F59E0B" strokeWidth="1.8" />
-          <path d="M86 40L89 43L95 37" stroke="#00FFA3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          <rect x="14" y="34" width="40" height="22" rx="6" fill="rgba(34,211,238,0.15)" stroke="#22D3EE" strokeWidth="1.2" />
-          <text x="34" y="48" textAnchor="middle" fill="#67E8F9" fontSize="8" fontWeight="700">SafePal</text>
-          <rect x="126" y="34" width="40" height="22" rx="6" fill="rgba(245,158,11,0.15)" stroke="#F59E0B" strokeWidth="1.2" />
-          <text x="146" y="48" textAnchor="middle" fill="#FBBF24" fontSize="8" fontWeight="700">Trust</text>
-        </svg>
-      </div>
-    );
-  }
-  if (index === 1) {
-    return (
-      <div className="h-28 rounded-xl inset-panel flex items-center justify-center relative overflow-hidden">
-        <svg viewBox="0 0 180 90" className="w-44 h-20" fill="none">
-          <rect x="34" y="18" width="112" height="54" rx="12" fill="rgba(34,211,238,0.1)" stroke="#22D3EE" strokeWidth="1.8" />
-          <path d="M18 32H34M18 45H34M18 58H34M146 32H162M146 45H162M146 58H162" stroke="#F59E0B" strokeWidth="2" strokeLinecap="round" />
-          <text x="90" y="42" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="800">$25 Entry</text>
-          <text x="90" y="58" textAnchor="middle" fill="#00FFA3" fontSize="8.5" fontWeight="700">VERIFIED ON-CHAIN</text>
-        </svg>
-      </div>
-    );
-  }
+  const meta = [
+    {
+      src: "/images/oqx-step1-wallet.jpg",
+      alt: "Connect Self-Custody Wallet",
+      tag: "SafePal • Trust Wallet",
+      tagColor: "text-cyan-300 border-cyan-400/40",
+    },
+    {
+      src: "/images/oqx-step2-activate.jpg",
+      alt: "Activate $25 On-Chain Entry",
+      tag: "$25 Entry • Verified On-Chain",
+      tagColor: "text-[#00FFA3] border-emerald-400/40",
+    },
+    {
+      src: "/images/oqx-step3-ecosystem.jpg",
+      alt: "Unlock OQX Ecosystem & NFT Tiers",
+      tag: "Live Tiers • OQX NFT",
+      tagColor: "text-amber-300 border-amber-400/40",
+    },
+  ][index] || {
+    src: "/images/oqx-step1-wallet.jpg",
+    alt: "OQX Protocol Step",
+    tag: "On-Chain",
+    tagColor: "text-cyan-300 border-cyan-400/40",
+  };
+
   return (
-    <div className="h-28 rounded-xl inset-panel flex items-center justify-center relative overflow-hidden">
-      <svg viewBox="0 0 180 90" className="w-44 h-20" fill="none">
-        <line x1="90" y1="36" x2="46" y2="68" stroke="#22D3EE" strokeWidth="1.6" strokeDasharray="3 3" />
-        <line x1="90" y1="36" x2="134" y2="68" stroke="#22D3EE" strokeWidth="1.6" strokeDasharray="3 3" />
-        <line x1="90" y1="36" x2="90" y2="72" stroke="#F59E0B" strokeWidth="1.6" />
-        <circle cx="46" cy="68" r="8" fill="rgba(34,211,238,0.2)" stroke="#22D3EE" strokeWidth="1.5" />
-        <circle cx="90" cy="72" r="8" fill="rgba(0,255,163,0.2)" stroke="#00FFA3" strokeWidth="1.5" />
-        <circle cx="134" cy="68" r="8" fill="rgba(34,211,238,0.2)" stroke="#22D3EE" strokeWidth="1.5" />
-        <polygon points="90,10 112,22 112,42 90,54 68,42 68,22" fill="rgba(245,158,11,0.22)" stroke="#F59E0B" strokeWidth="2" />
-        <text x="90" y="35" textAnchor="middle" fill="#FBBF24" fontSize="8.5" fontWeight="800">OQX NFT</text>
-      </svg>
+    <div className="group/img relative h-44 sm:h-48 rounded-xl overflow-hidden border border-cyan-400/20 bg-[#142038]">
+      <img
+        src={meta.src}
+        alt={meta.alt}
+        className="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-105"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#131E36]/80 via-transparent to-transparent pointer-events-none" />
+      <span
+        className={`absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-[#0F172A]/80 backdrop-blur-md border text-[10px] font-mono font-bold ${meta.tagColor}`}
+      >
+        {meta.tag}
+      </span>
     </div>
   );
 }

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Sora, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 
-const spaceGrotesk = Space_Grotesk({
+const sora = Sora({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["500", "600", "700"],
+  weight: ["500", "600", "700", "800"],
 });
 
 const jakarta = Plus_Jakarta_Sans({
@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       data-theme="dark"
-      className={`${spaceGrotesk.variable} ${jakarta.variable} ${jetbrains.variable}`}
+      className={`${sora.variable} ${jakarta.variable} ${jetbrains.variable}`}
     >
       <body className="min-h-screen font-sans antialiased selection:bg-amber-400/25 selection:text-amber-300 overflow-x-hidden">
         <Providers>{children}</Providers>
