@@ -1148,25 +1148,57 @@ export function OqxLanding({
             <p className="text-sm sm:text-base t-secondary">{t.arch.subtitle}</p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {t.arch.items.map((item, idx) => {
-              const topBorders = [
-                "border-t-2 border-t-amber-400/80",
-                "border-t-2 border-t-cyan-400/80",
-                "border-t-2 border-t-emerald-400/80",
-                "border-t-2 border-t-violet-400/80",
-              ];
+              const archVisuals = [
+                {
+                  src: "/images/oqx-arch1-custody.jpg",
+                  tag: "SELF-CUSTODY",
+                  topBorder: "border-t-2 border-t-amber-400/90",
+                  tagColor: "text-amber-300 border-amber-400/40",
+                },
+                {
+                  src: "/images/oqx-arch2-immutable.jpg",
+                  tag: "LOCKED CODE",
+                  topBorder: "border-t-2 border-t-[#ff3b6b]/90",
+                  tagColor: "text-rose-300 border-rose-400/40",
+                },
+                {
+                  src: "/images/oqx-arch3-settlement.jpg",
+                  tag: "INSTANT BEP-20",
+                  topBorder: "border-t-2 border-t-sky-400/90",
+                  tagColor: "text-sky-300 border-sky-400/40",
+                },
+                {
+                  src: "/images/oqx-arch4-transparency.jpg",
+                  tag: "OPEN LEDGER",
+                  topBorder: "border-t-2 border-t-emerald-400/90",
+                  tagColor: "text-emerald-300 border-emerald-400/40",
+                },
+              ][idx % 4];
               return (
                 <motion.div
                   key={idx}
-                  whileHover={{ y: -4 }}
-                  className={`smart-card rounded-2xl p-5 space-y-3.5 ${topBorders[idx % 4]}`}
+                  whileHover={{ y: -5 }}
+                  className={`group/arch smart-card rounded-2xl p-4 space-y-3.5 ${archVisuals.topBorder}`}
                 >
-                  <div className="w-12 h-12 rounded-xl inset-panel flex items-center justify-center">
-                    <ArchitectureIcon index={idx} />
+                  <div className="relative h-36 sm:h-40 rounded-xl overflow-hidden border border-white/15 bg-[#18244A]">
+                    <img
+                      src={archVisuals.src}
+                      alt={item.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover/arch:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#151E3D]/80 via-transparent to-transparent pointer-events-none" />
+                    <span
+                      className={`absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-[#0F172A]/80 backdrop-blur-md border text-[9.5px] font-mono font-bold tracking-wider ${archVisuals.tagColor}`}
+                    >
+                      {archVisuals.tag}
+                    </span>
                   </div>
-                  <h3 className="text-base font-bold t-primary">{item.title}</h3>
-                  <p className="text-xs sm:text-sm t-secondary leading-relaxed">{item.desc}</p>
+                  <div className="px-1 space-y-1.5">
+                    <h3 className="text-base font-bold t-primary">{item.title}</h3>
+                    <p className="text-xs sm:text-sm t-secondary leading-relaxed">{item.desc}</p>
+                  </div>
                 </motion.div>
               );
             })}
