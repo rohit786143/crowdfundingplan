@@ -1243,25 +1243,64 @@ export function OqxLanding({
               transition={{ duration: 0.4 }}
               className="lg:col-span-7 space-y-5 pt-2 sm:pt-4"
             >
-              <h1 className="relative z-10 text-[25px] sm:text-[42px] lg:text-[50px] xl:text-[56px] font-extrabold tracking-tight leading-[1.14] drop-shadow-[0_4px_20px_rgba(7,10,26,0.95)]">
-                {lang === "en" ? (
-                  <>
-                    <span className="block whitespace-nowrap t-primary">Own Your Ecosystem.</span>
-                    <span className="block whitespace-nowrap oqx-line-mix">Verified On-Chain.</span>
-                    <span className="block whitespace-nowrap oqx-line-emerald">Built For Global Freedom.</span>
-                  </>
-                ) : (
-                  <>
-                    <span className="block t-primary">अपना इकोसिस्टम खुद संभालें।</span>
-                    <span className="block oqx-line-mix">पूरी तरह ऑन-चेन सत्यापित।</span>
-                    <span className="block oqx-line-emerald">वैश्विक Web3 आज़ादी के लिए।</span>
-                  </>
-                )}
-              </h1>
+              {/* Designer 3-Line Hero Headline with Glowing Accent Graphics */}
+              <div className="relative z-10 space-y-1">
+                <div className="inline-flex items-center gap-2 mb-2">
+                  <span className="h-[2px] w-7 rounded-full bg-gradient-to-r from-[#ff2e63] via-amber-400 to-sky-400" />
+                  <span className="text-[10px] sm:text-[11px] font-mono font-bold tracking-[0.22em] uppercase text-sky-300">
+                    OQX • ONE QUEST XPERIENCE
+                  </span>
+                </div>
 
-              <p className="relative z-10 font-sans text-base sm:text-lg lg:text-xl font-medium leading-relaxed max-w-2xl oqx-subtitle drop-shadow-[0_2px_12px_rgba(7,10,26,0.95)]">
-                {t.hero.subtitle}
-              </p>
+                <h1 className="text-[25px] sm:text-[42px] lg:text-[50px] xl:text-[56px] font-extrabold tracking-tight leading-[1.14] drop-shadow-[0_4px_20px_rgba(7,10,26,0.95)]">
+                  {lang === "en" ? (
+                    <>
+                      <span className="block whitespace-nowrap t-primary">
+                        Own Your{" "}
+                        <span className="relative inline-block">
+                          Ecosystem.
+                          <span
+                            aria-hidden="true"
+                            className="absolute left-0 -bottom-1 w-full h-[3px] rounded-full bg-gradient-to-r from-[#ff2e63] via-amber-400 to-sky-400 opacity-85"
+                          />
+                        </span>
+                      </span>
+                      <span className="flex items-center gap-2 sm:gap-2.5 whitespace-nowrap">
+                        <span className="oqx-line-mix">Verified On-Chain.</span>
+                        <span className="inline-flex items-center justify-center w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-emerald-500/15 border border-emerald-400/45 text-[#00FFA3] shrink-0">
+                          <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                        </span>
+                      </span>
+                      <span className="block whitespace-nowrap oqx-line-emerald">Built For Global Freedom.</span>
+                    </>
+                  ) : (
+                    <>
+                      <span className="block t-primary">अपना इकोसिस्टम खुद संभालें।</span>
+                      <span className="block oqx-line-mix">पूरी तरह ऑन-चेन सत्यापित।</span>
+                      <span className="block oqx-line-emerald">वैश्विक Web3 आज़ादी के लिए।</span>
+                    </>
+                  )}
+                </h1>
+              </div>
+
+              {/* Designer Glass Accent Subtitle Card (Highlighted Key Statements) */}
+              <div className="relative z-10 max-w-2xl rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/12 p-3.5 sm:p-4 overflow-hidden shadow-[0_12px_32px_-12px_rgba(7,10,26,0.85)]">
+                <div
+                  aria-hidden="true"
+                  className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#ff2e63] via-amber-400 to-sky-400"
+                />
+                {lang === "en" ? (
+                  <p className="pl-3 text-sm sm:text-base lg:text-[17px] leading-relaxed t-secondary font-medium">
+                    <span className="t-primary font-bold">Non-custodial BNB Smart Chain</span> protocol.{" "}
+                    <span className="text-sky-300 font-semibold">Automated smart-contract</span> execution.{" "}
+                    <span className="text-amber-300 font-semibold">Zero centralized custody.</span>
+                  </p>
+                ) : (
+                  <p className="pl-3 text-sm sm:text-base lg:text-[17px] leading-relaxed t-secondary font-medium">
+                    {t.hero.subtitle}
+                  </p>
+                )}
+              </div>
 
               {/* Hero CTAs */}
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
