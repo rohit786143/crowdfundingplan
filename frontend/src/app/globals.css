@@ -3,41 +3,41 @@
 @tailwind utilities;
 
 /* =========================================================================
-   OQX NETWORK • BRIGHT LUMINOUS RED × ELECTRIC BLUE × GOLD REFLECTION THEME
+   OQX NETWORK • INSTITUTIONAL OBSIDIAN (#070A10) + SINGLE EMERALD ACCENT
    ========================================================================= */
 :root,
 [data-theme="dark"] {
-  --bg-page: #151e3d;
-  --bg-header: rgba(21, 30, 61, 0.84);
-  --bg-card: rgba(31, 43, 86, 0.78);
-  --bg-card-hover: rgba(39, 54, 106, 0.90);
-  --bg-inset: rgba(22, 32, 66, 0.85);
-  --bg-ticker: #101833;
-  --border-card: rgba(147, 197, 253, 0.24);
-  --border-hover: rgba(255, 59, 107, 0.68);
-  --text-primary: #ffffff;
-  --text-secondary: #e2e8f0;
-  --text-muted: #94a3b8;
-  --shadow-card: 0 18px 44px -14px rgba(10, 16, 40, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  --grid-line: rgba(147, 197, 253, 0.08);
-  --dot-color: rgba(255, 255, 255, 0.18);
+  --bg-page: #070a10;
+  --bg-header: rgba(7, 10, 16, 0.88);
+  --bg-card: #0d111a;
+  --bg-card-hover: #111622;
+  --bg-inset: #090c13;
+  --bg-ticker: #05070b;
+  --border-card: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(16, 185, 129, 0.45);
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --shadow-card: 0 12px 32px -16px rgba(0, 0, 0, 0.75);
+  --grid-line: rgba(255, 255, 255, 0.03);
+  --dot-color: rgba(255, 255, 255, 0.08);
 }
 
 [data-theme="light"] {
-  --bg-page: #f5f7ff;
+  --bg-page: #f8fafc;
   --bg-header: rgba(255, 255, 255, 0.92);
-  --bg-card: rgba(255, 255, 255, 0.96);
+  --bg-card: #ffffff;
   --bg-card-hover: #ffffff;
-  --bg-inset: #eef2ff;
-  --bg-ticker: #151e3d;
-  --border-card: #dbe4ff;
-  --border-hover: #2563eb;
+  --bg-inset: #f1f5f9;
+  --bg-ticker: #070a10;
+  --border-card: #e2e8f0;
+  --border-hover: #10b981;
   --text-primary: #0f172a;
-  --text-secondary: #334155;
+  --text-secondary: #475569;
   --text-muted: #64748b;
-  --shadow-card: 0 12px 32px -12px rgba(37, 99, 235, 0.14);
-  --grid-line: rgba(37, 99, 235, 0.05);
-  --dot-color: rgba(37, 99, 235, 0.14);
+  --shadow-card: 0 10px 28px -14px rgba(15, 23, 42, 0.08);
+  --grid-line: rgba(15, 23, 42, 0.035);
+  --dot-color: rgba(15, 23, 42, 0.08);
 }
 
 html {
@@ -50,23 +50,13 @@ html {
     background-color: var(--bg-page);
     color: var(--text-primary);
     font-family: var(--font-sans), system-ui, sans-serif;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   [data-theme="dark"] body {
     background-image:
-      radial-gradient(ellipse 70% 55% at 88% 8%, rgba(37, 99, 235, 0.34) 0%, rgba(37, 99, 235, 0) 70%),
-      radial-gradient(ellipse 55% 45% at 8% 4%, rgba(255, 46, 99, 0.16) 0%, rgba(255, 46, 99, 0) 68%),
-      radial-gradient(ellipse 65% 55% at 50% 95%, rgba(56, 189, 248, 0.14) 0%, rgba(56, 189, 248, 0) 72%);
-    background-attachment: fixed;
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-  }
-
-  [data-theme="light"] body {
-    background-image:
-      radial-gradient(ellipse 70% 55% at 88% 8%, rgba(37, 99, 235, 0.10) 0%, rgba(37, 99, 235, 0) 70%),
-      radial-gradient(ellipse 55% 45% at 8% 4%, rgba(255, 46, 99, 0.06) 0%, rgba(255, 46, 99, 0) 68%);
+      radial-gradient(ellipse 65% 45% at 85% 0%, rgba(16, 185, 129, 0.09) 0%, rgba(16, 185, 129, 0) 70%),
+      radial-gradient(ellipse 50% 40% at 15% 100%, rgba(16, 185, 129, 0.05) 0%, rgba(16, 185, 129, 0) 70%);
     background-attachment: fixed;
     background-repeat: no-repeat;
     background-size: 100% 100%;
@@ -77,117 +67,32 @@ html {
   h3,
   .font-display {
     font-family: var(--font-sans), system-ui, sans-serif;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
   }
 }
 
-.oqx-subtitle {
-  color: #f8fafc;
-}
-
-[data-theme="light"] .oqx-subtitle {
-  color: #1e293b;
-}
-
-/* Vibrant Bold Red × Electric Blue × Gold Light-Reflection Gradients */
-.oqx-grad-gold {
-  background: linear-gradient(135deg, #fde047 0%, #fb923c 50%, #ff3b6b 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
+/* Single-Accent Institutional Heading Helpers */
+.oqx-grad-gold,
 .oqx-grad-cyber {
-  background: linear-gradient(135deg, #ff3b6b 0%, #f59e0b 35%, #38bdf8 70%, #60a5fa 100%);
-  background-size: 220% 220%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: oqxColorShift 6s ease infinite;
+  color: #10b981;
 }
 
 .oqx-grad-hero {
-  background: linear-gradient(135deg, #ffffff 0%, #bae6fd 42%, #ff5c8a 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--text-primary);
 }
 
-/* Giant Animated 3D OQX Monument Text with Moving Light Reflection */
-.oqx-monument-text {
-  background: linear-gradient(
-    110deg,
-    #ff2e63 0%,
-    #ff6b6b 18%,
-    #fbbf24 34%,
-    #ffffff 48%,
-    #38bdf8 62%,
-    #3b82f6 80%,
-    #ff2e63 100%
-  );
-  background-size: 260% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: oqxLightReflect 4.5s linear infinite;
-  filter: drop-shadow(0 12px 32px rgba(56, 189, 248, 0.42))
-    drop-shadow(0 0 22px rgba(255, 46, 99, 0.35));
-}
-
-@keyframes oqxLightReflect {
-  0% {
-    background-position: 0% center;
-  }
-  100% {
-    background-position: 260% center;
-  }
-}
-
-@keyframes oqxColorShift {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-[data-theme="light"] .oqx-grad-hero {
-  background: linear-gradient(135deg, #0f172a 0%, #2563eb 52%, #e11d48 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-[data-theme="light"] .oqx-grad-gold {
-  background: linear-gradient(135deg, #e11d48 0%, #d97706 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-[data-theme="light"] .oqx-grad-cyber {
-  background: linear-gradient(135deg, #e11d48 0%, #2563eb 65%, #0284c7 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Luminous Frosted Glass Card with Top Specular Light Reflection */
+/* Crisp 1px Hairline Institutional Card */
 .smart-card {
   position: relative;
   background-color: var(--bg-card);
   border: 1px solid var(--border-card);
   box-shadow: var(--shadow-card);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease, background-color 0.25s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
 }
 
 .smart-card:hover {
   border-color: var(--border-hover);
   background-color: var(--bg-card-hover);
-  box-shadow: 0 22px 48px -16px rgba(37, 99, 235, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .inset-panel {
@@ -198,8 +103,8 @@ html {
 .app-header {
   background-color: var(--bg-header);
   border-bottom: 1px solid var(--border-card);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 .t-primary {
@@ -214,23 +119,23 @@ html {
 
 .text-light-move {
   color: var(--text-primary);
-  font-weight: 800;
+  font-weight: 700;
 }
 .text-light-emerald {
   color: #10b981;
-  font-weight: 800;
+  font-weight: 700;
 }
 .text-light-gold {
-  color: #fbbf24;
-  font-weight: 800;
+  color: #10b981;
+  font-weight: 700;
 }
 .text-light-pink {
-  color: #ff3b6b;
-  font-weight: 800;
+  color: #10b981;
+  font-weight: 700;
 }
 .text-light-sky {
-  color: #38bdf8;
-  font-weight: 800;
+  color: #10b981;
+  font-weight: 700;
 }
 
 .tabular-nums {
@@ -257,7 +162,7 @@ html {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marqueeScroll 30s linear infinite;
+  animation: marqueeScroll 32s linear infinite;
 }
 
 .animate-marquee:hover {
@@ -274,8 +179,8 @@ html {
   to { transform: rotate(0deg); }
 }
 
-.animate-spin-slow { animation: spinSlow 18s linear infinite; }
-.animate-spin-reverse { animation: spinReverse 24s linear infinite; }
+.animate-spin-slow { animation: spinSlow 22s linear infinite; }
+.animate-spin-reverse { animation: spinReverse 28s linear infinite; }
 
 @keyframes shimmerSweep {
   0% { transform: translateX(-140%) skewX(-20deg); }
@@ -286,18 +191,18 @@ html {
   content: "";
   position: absolute;
   inset: 0;
-  width: 40%;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
-  animation: shimmerSweep 4.2s ease-in-out infinite;
+  width: 36%;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.14) 50%, transparent 100%);
+  animation: shimmerSweep 5s ease-in-out infinite;
   pointer-events: none;
 }
 
 @keyframes floatIcon {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
+  50% { transform: translateY(-4px); }
 }
 
-.animate-float-icon { animation: floatIcon 3.2s ease-in-out infinite; }
+.animate-float-icon { animation: floatIcon 3s ease-in-out infinite; }
 
 @keyframes flowDash {
   to { stroke-dashoffset: -24; }
