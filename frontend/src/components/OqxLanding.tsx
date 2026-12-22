@@ -33,6 +33,13 @@ import {
   formatOqxId,
 } from "@/lib/protocol";
 import { AnimatedCounter, ThemeToggleButton } from "./DeFiMotion";
+import {
+  ScrollProgressBar,
+  OutcrowdCursor,
+  HeroScrollStage,
+  ScrollZoomSection,
+  MagneticWrap,
+} from "./OutcrowdMotion";
 
 export interface PublicActivityRow {
   timestampUtc: string;
@@ -1054,6 +1061,8 @@ export function OqxLanding({
 
   return (
     <div className="min-h-screen w-full max-w-[100vw] overflow-x-clip relative t-primary">
+      <ScrollProgressBar />
+      <OutcrowdCursor />
       <SpaceCoinsBackdrop />
 
       {/* =====================================================================
@@ -1232,17 +1241,12 @@ export function OqxLanding({
 
       <main id="top" className="relative z-10">
         {/* =====================================================================
-            2. HERO SECTION (ABOVE THE FOLD) + TRUST STRIP
+            2. HERO SECTION (OUTCROWD-STYLE SCROLL ZOOM & PARALLAX STAGE)
             ===================================================================== */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-3 pb-10 sm:pt-4 sm:pb-12 lg:pt-5 lg:pb-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-            {/* Left Copy */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              className="lg:col-span-7 space-y-5 pt-2 sm:pt-4"
-            >
+        <HeroScrollStage
+          className="max-w-7xl mx-auto px-4 sm:px-6 pt-3 pb-10 sm:pt-4 sm:pb-12 lg:pt-5 lg:pb-12"
+          left={
+            <>
               {/* Signature Equal-Width Vertical Brand Graphic: O-N-E / Q-U-E-S-T / X-P-E-R-I-E-N-C-E */}
               <div className="relative z-10 w-full max-w-[470px] flex items-stretch gap-3.5 sm:gap-5 py-1">
                 {/* Left Vertical Glowing Accent Pillar with 3 O-Q-X Nodes */}
@@ -1329,41 +1333,45 @@ export function OqxLanding({
                   : "नॉन-कस्टोडियल BNB Smart Chain प्रोटोकॉल। शून्य केंद्रीकृत कस्टडी।"}
               </p>
 
-              {/* Modern Luxury Pill CTAs */}
+              {/* Modern Luxury Pill CTAs (Magnetic Hover Pull) */}
               <div className="relative z-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 pt-2">
-                <motion.button
-                  whileHover={{ y: -2, scale: 1.01 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={handleOpenRegister}
-                  className="group relative overflow-hidden shimmer-overlay pl-6 pr-3 py-3 rounded-full bg-gradient-to-b from-[#3B82F6] via-[#2563EB] to-[#1D4ED8] text-white font-bold text-sm border border-sky-300/60 shadow-[0_12px_32px_-8px_rgba(37,99,235,0.85),inset_0_1px_1px_rgba(255,255,255,0.45)] transition flex items-center justify-between sm:justify-center gap-3.5"
-                >
-                  <span className="inline-flex items-center gap-2 tracking-wide">
-                    <Sparkles className="w-4 h-4 text-amber-300" />
-                    {t.hero.primaryCta}
-                  </span>
-                  <span className="w-7 h-7 rounded-full bg-white/15 border border-white/25 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
-                    <ArrowUpRight className="w-3.5 h-3.5 text-white rotate-45" />
-                  </span>
-                </motion.button>
+                <MagneticWrap className="w-full sm:w-auto">
+                  <motion.button
+                    whileHover={{ y: -2, scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    onClick={handleOpenRegister}
+                    className="w-full sm:w-auto group relative overflow-hidden shimmer-overlay pl-6 pr-3 py-3 rounded-full bg-gradient-to-b from-[#3B82F6] via-[#2563EB] to-[#1D4ED8] text-white font-bold text-sm border border-sky-300/60 shadow-[0_12px_32px_-8px_rgba(37,99,235,0.85),inset_0_1px_1px_rgba(255,255,255,0.45)] transition flex items-center justify-between sm:justify-center gap-3.5"
+                  >
+                    <span className="inline-flex items-center gap-2 tracking-wide">
+                      <Sparkles className="w-4 h-4 text-amber-300" />
+                      {t.hero.primaryCta}
+                    </span>
+                    <span className="w-7 h-7 rounded-full bg-white/15 border border-white/25 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+                      <ArrowUpRight className="w-3.5 h-3.5 text-white rotate-45" />
+                    </span>
+                  </motion.button>
+                </MagneticWrap>
 
-                <motion.a
-                  whileHover={{ y: -2, scale: 1.01 }}
-                  whileTap={{ scale: 0.98 }}
-                  href={bscContractUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group relative p-[1.5px] rounded-full bg-gradient-to-r from-[#ff3b6b]/70 via-amber-400/65 to-sky-400/80 shadow-[0_10px_28px_-12px_rgba(56,189,248,0.45)] transition"
-                >
-                  <span className="flex items-center justify-between sm:justify-center gap-3 pl-5 pr-3.5 py-2.5 rounded-full bg-[var(--bg-inset)]/95 group-hover:bg-[var(--bg-card)] backdrop-blur-xl t-primary font-semibold text-sm transition">
-                    <span className="inline-flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-[#00FFA3] animate-pulse" />
-                      {t.hero.secondaryCta}
+                <MagneticWrap className="w-full sm:w-auto">
+                  <motion.a
+                    whileHover={{ y: -2, scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    href={bscContractUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block w-full sm:w-auto group relative p-[1.5px] rounded-full bg-gradient-to-r from-[#ff3b6b]/70 via-amber-400/65 to-sky-400/80 shadow-[0_10px_28px_-12px_rgba(56,189,248,0.45)] transition"
+                  >
+                    <span className="flex items-center justify-between sm:justify-center gap-3 pl-5 pr-3.5 py-2.5 rounded-full bg-[var(--bg-inset)]/95 group-hover:bg-[var(--bg-card)] backdrop-blur-xl t-primary font-semibold text-sm transition">
+                      <span className="inline-flex items-center gap-2">
+                        <span className="w-2 h-2 rounded-full bg-[#00FFA3] animate-pulse" />
+                        {t.hero.secondaryCta}
+                      </span>
+                      <span className="w-7 h-7 rounded-full bg-white/5 border border-white/15 flex items-center justify-center group-hover:border-sky-400/60 transition">
+                        <ArrowUpRight className="w-3.5 h-3.5 text-sky-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      </span>
                     </span>
-                    <span className="w-7 h-7 rounded-full bg-white/5 border border-white/15 flex items-center justify-center group-hover:border-sky-400/60 transition">
-                      <ArrowUpRight className="w-3.5 h-3.5 text-sky-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    </span>
-                  </span>
-                </motion.a>
+                  </motion.a>
+                </MagneticWrap>
               </div>
 
               {/* Connected Status Quick Banner (if already connected & registered) */}
@@ -1381,28 +1389,21 @@ export function OqxLanding({
                   </button>
                 </div>
               )}
-            </motion.div>
-
-            {/* Right Visual: Interactive Live OQX Protocol Architecture Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="lg:col-span-5"
-            >
-              <OqxHeroCoreVisual
-                totalParticipants={totalParticipants}
-                onOpenRegister={handleOpenRegister}
-                bscContractUrl={bscContractUrl}
-              />
-            </motion.div>
-          </div>
-        </section>
+            </>
+          }
+          right={
+            <OqxHeroCoreVisual
+              totalParticipants={totalParticipants}
+              onOpenRegister={handleOpenRegister}
+              bscContractUrl={bscContractUrl}
+            />
+          }
+        />
 
         {/* =====================================================================
-            3. CORE ARCHITECTURE (THE OQX UNIQUE EDGE)
+            3. CORE ARCHITECTURE (THE OQX UNIQUE EDGE — SCROLL ZOOM)
             ===================================================================== */}
-        <section id="architecture" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-14 border-t border-[var(--border-card)]">
+        <ScrollZoomSection id="architecture" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-14 border-t border-[var(--border-card)]">
           <div className="max-w-2xl mb-8 space-y-1.5">
             <div className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase oqx-grad-gold inline-block">
               {t.arch.eyebrow}
@@ -1466,12 +1467,12 @@ export function OqxLanding({
               );
             })}
           </div>
-        </section>
+        </ScrollZoomSection>
 
         {/* =====================================================================
-            4. HOW IT WORKS (3-STEP USER FLOW)
+            4. HOW IT WORKS (3-STEP USER FLOW — SCROLL ZOOM)
             ===================================================================== */}
-        <section id="how-it-works" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-14 border-t border-[var(--border-card)]">
+        <ScrollZoomSection id="how-it-works" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-14 border-t border-[var(--border-card)]">
           <div className="max-w-2xl mb-8 space-y-1.5">
             <div className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase oqx-grad-cyber inline-block">
               {t.how.eyebrow}
@@ -1496,12 +1497,12 @@ export function OqxLanding({
               </motion.div>
             ))}
           </div>
-        </section>
+        </ScrollZoomSection>
 
         {/* =====================================================================
-            5. ECOSYSTEM LAYERS (LUXURY 2×2 BENTO GRID — CONCEPTUAL ONLY)
+            5. ECOSYSTEM LAYERS (LUXURY 2×2 BENTO GRID — SCROLL ZOOM)
             ===================================================================== */}
-        <section id="ecosystem" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-14 border-t border-[var(--border-card)]">
+        <ScrollZoomSection id="ecosystem" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-14 border-t border-[var(--border-card)]">
           <div className="max-w-3xl mb-8 space-y-1.5">
             <div className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase oqx-grad-gold inline-block">
               {t.layers.eyebrow}
@@ -1538,12 +1539,12 @@ export function OqxLanding({
               );
             })}
           </div>
-        </section>
+        </ScrollZoomSection>
 
         {/* =====================================================================
-            6. LIVE ACTIVITY FEED (SOCIAL PROOF MODULE)
+            6. LIVE ACTIVITY FEED (SOCIAL PROOF MODULE — SCROLL ZOOM)
             ===================================================================== */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-t border-[var(--border-card)]">
+        <ScrollZoomSection className="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-t border-[var(--border-card)]">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest uppercase text-[#00FFA3]">
@@ -1615,12 +1616,12 @@ export function OqxLanding({
               </table>
             </div>
           </div>
-        </section>
+        </ScrollZoomSection>
 
         {/* =====================================================================
-            7. SECURITY & INDEPENDENT VERIFICATION
+            7. SECURITY & INDEPENDENT VERIFICATION (SCROLL ZOOM)
             ===================================================================== */}
-        <section id="transparency" className="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-t border-[var(--border-card)]">
+        <ScrollZoomSection id="transparency" className="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-t border-[var(--border-card)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-6">
               <div className="space-y-2">
@@ -1668,12 +1669,12 @@ export function OqxLanding({
               <OqxSecurityVisual />
             </div>
           </div>
-        </section>
+        </ScrollZoomSection>
 
         {/* =====================================================================
-            8. FREQUENTLY ASKED QUESTIONS (MODERN 2-COLUMN SPLIT LAYOUT)
+            8. FREQUENTLY ASKED QUESTIONS (MODERN 2-COLUMN SPLIT — SCROLL ZOOM)
             ===================================================================== */}
-        <section id="faq" className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-t border-[var(--border-card)]">
+        <ScrollZoomSection id="faq" className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-t border-[var(--border-card)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left Sticky Header & Quick-Verify Card */}
             <div className="lg:col-span-4 space-y-5 lg:sticky lg:top-28">
@@ -1789,7 +1790,7 @@ export function OqxLanding({
               })}
             </div>
           </div>
-        </section>
+        </ScrollZoomSection>
 
         {/* =====================================================================
             9. FOOTER & LEGAL DISCLAIMER
