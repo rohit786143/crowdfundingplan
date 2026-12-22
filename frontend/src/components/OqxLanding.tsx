@@ -704,7 +704,7 @@ contract CommunityProtocol is ReentrancyGuard {
 }
 
 /* ============================================================================
-   ANIMATED SPACE STARFIELD & FLOATING METALLIC CRYPTO COINS BACKDROP
+   ANIMATED SPACE STARFIELD & FULL-PAGE ZIG-ZAG REAL CRYPTO COINS BACKDROP
    ============================================================================ */
 function SpaceCoinsBackdrop() {
   const stars = [
@@ -734,15 +734,80 @@ function SpaceCoinsBackdrop() {
     { top: "73%", left: "41%", size: 2, delay: 0.9 },
   ];
 
-  const coins = [
-    { symbol: "₿", name: "BTC", top: "12%", left: "4%", size: 68, rim: "#F59E0B", face: "#B45309", dur: 15, dx: 26, dy: -22 },
-    { symbol: "Ξ", name: "ETH", top: "18%", left: "88%", size: 64, rim: "#94A3B8", face: "#334155", dur: 18, dx: -24, dy: 20 },
-    { symbol: "₮", name: "USDT", top: "48%", left: "3%", size: 62, rim: "#10B981", face: "#047857", dur: 16, dx: 22, dy: 24 },
-    { symbol: "◆", name: "BNB", top: "54%", left: "90%", size: 70, rim: "#FBBF24", face: "#92400E", dur: 19, dx: -28, dy: -18 },
-    { symbol: "◎", name: "SOL", top: "78%", left: "6%", size: 58, rim: "#38BDF8", face: "#1D4ED8", dur: 17, dx: 24, dy: -20 },
-    { symbol: "Ð", name: "DOGE", top: "80%", left: "86%", size: 60, rim: "#F59E0B", face: "#A16207", dur: 20, dx: -22, dy: 22 },
-    { symbol: "⬡", name: "POL", top: "33%", left: "48%", size: 50, rim: "#A78BFA", face: "#5B21B6", dur: 22, dx: 18, dy: -16 },
-    { symbol: "OQX", name: "OQX", top: "68%", left: "46%", size: 56, rim: "#38BDF8", face: "#0F172A", dur: 21, dx: -20, dy: 16 },
+  // 7 Real Crypto Coins with unique full-page zig-zag paths across the entire viewport
+  const roamingCoins: Array<{
+    name: string;
+    img?: string;
+    svgType?: "doge" | "usdt";
+    size: number;
+    dur: number;
+    leftPath: string[];
+    topPath: string[];
+    glow: string;
+  }> = [
+    {
+      name: "Bitcoin",
+      img: "/coins/btc.png",
+      size: 74,
+      dur: 34,
+      leftPath: ["4%", "34%", "68%", "88%", "52%", "14%", "4%"],
+      topPath: ["12%", "44%", "16%", "66%", "84%", "56%", "12%"],
+      glow: "drop-shadow(0 0 18px rgba(245,158,11,0.55))",
+    },
+    {
+      name: "Ethereum",
+      img: "/coins/eth.png",
+      size: 68,
+      dur: 38,
+      leftPath: ["88%", "58%", "22%", "8%", "44%", "78%", "88%"],
+      topPath: ["16%", "48%", "24%", "72%", "86%", "52%", "16%"],
+      glow: "drop-shadow(0 0 18px rgba(148,163,184,0.55))",
+    },
+    {
+      name: "BNB",
+      img: "/coins/bnb.png",
+      size: 72,
+      dur: 36,
+      leftPath: ["8%", "42%", "78%", "90%", "54%", "18%", "8%"],
+      topPath: ["78%", "46%", "74%", "26%", "14%", "48%", "78%"],
+      glow: "drop-shadow(0 0 18px rgba(251,191,36,0.55))",
+    },
+    {
+      name: "Solana",
+      img: "/coins/sol.png",
+      size: 64,
+      dur: 40,
+      leftPath: ["16%", "50%", "84%", "62%", "24%", "6%", "16%"],
+      topPath: ["42%", "14%", "46%", "82%", "64%", "28%", "42%"],
+      glow: "drop-shadow(0 0 18px rgba(56,189,248,0.55))",
+    },
+    {
+      name: "Shiba Inu",
+      img: "/coins/shib.png",
+      size: 64,
+      dur: 35,
+      leftPath: ["86%", "52%", "18%", "36%", "74%", "90%", "86%"],
+      topPath: ["80%", "54%", "82%", "32%", "16%", "48%", "80%"],
+      glow: "drop-shadow(0 0 18px rgba(251,146,60,0.55))",
+    },
+    {
+      name: "Dogecoin",
+      svgType: "doge",
+      size: 66,
+      dur: 39,
+      leftPath: ["46%", "82%", "64%", "26%", "10%", "38%", "46%"],
+      topPath: ["12%", "38%", "78%", "52%", "22%", "72%", "12%"],
+      glow: "drop-shadow(0 0 18px rgba(234,179,8,0.55))",
+    },
+    {
+      name: "Tether USDT",
+      svgType: "usdt",
+      size: 66,
+      dur: 37,
+      leftPath: ["72%", "36%", "10%", "48%", "84%", "58%", "72%"],
+      topPath: ["26%", "62%", "34%", "84%", "58%", "18%", "26%"],
+      glow: "drop-shadow(0 0 18px rgba(16,185,129,0.55))",
+    },
   ];
 
   return (
@@ -758,15 +823,15 @@ function SpaceCoinsBackdrop() {
         />
       ))}
 
-      {/* Floating 3D Metallic Crypto Coins in Space */}
-      {coins.map((c, idx) => (
+      {/* 7 Real Crypto Coins Zig-Zagging Across the Entire Page */}
+      {roamingCoins.map((c, idx) => (
         <motion.div
           key={c.name}
           animate={{
-            x: [0, c.dx, -c.dx * 0.6, 0],
-            y: [0, c.dy, -c.dy * 0.5, 0],
-            rotateY: [0, 28, -24, 0],
-            rotateZ: [0, idx % 2 === 0 ? 10 : -10, 0],
+            left: c.leftPath,
+            top: c.topPath,
+            rotateY: [0, 35, -30, 28, -22, 18, 0],
+            rotateZ: [0, idx % 2 === 0 ? 18 : -18, idx % 2 === 0 ? -12 : 12, 0],
           }}
           transition={{
             duration: c.dur,
@@ -774,37 +839,60 @@ function SpaceCoinsBackdrop() {
             ease: "easeInOut",
           }}
           style={{
-            top: c.top,
-            left: c.left,
             width: c.size,
             height: c.size,
-            perspective: 700,
+            filter: c.glow,
+            perspective: 800,
           }}
-          className="absolute opacity-35 sm:opacity-45"
+          className="absolute opacity-45 sm:opacity-55 will-change-transform"
         >
-          <svg viewBox="0 0 80 80" className="w-full h-full drop-shadow-[0_10px_22px_rgba(0,0,0,0.55)]">
-            <defs>
-              <radialGradient id={`coinFace-${idx}`} cx="32%" cy="28%" r="72%">
-                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.65" />
-                <stop offset="32%" stopColor={c.rim} />
-                <stop offset="100%" stopColor={c.face} />
-              </radialGradient>
-            </defs>
-            <circle cx="40" cy="40" r="37" fill={`url(#coinFace-${idx})`} stroke={c.rim} strokeWidth="2.5" />
-            <circle cx="40" cy="40" r="30" fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth="1.2" strokeDasharray="3 3" />
-            <circle cx="40" cy="40" r="24" fill="rgba(15,23,42,0.28)" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
-            <text
-              x="40"
-              y="46"
-              textAnchor="middle"
-              fill="#FFFFFF"
-              fontSize={c.symbol.length > 1 ? "15" : "24"}
-              fontWeight="800"
-              fontFamily="system-ui, sans-serif"
-            >
-              {c.symbol}
-            </text>
-          </svg>
+          {c.img ? (
+            <img
+              src={c.img}
+              alt={c.name}
+              className="w-full h-full object-contain rounded-full"
+            />
+          ) : c.svgType === "doge" ? (
+            <svg viewBox="0 0 100 100" className="w-full h-full">
+              <defs>
+                <radialGradient id="dogeGoldGrad" cx="32%" cy="28%" r="72%">
+                  <stop offset="0%" stopColor="#FEF08A" />
+                  <stop offset="40%" stopColor="#EAB308" />
+                  <stop offset="85%" stopColor="#A16207" />
+                  <stop offset="100%" stopColor="#713F12" />
+                </radialGradient>
+              </defs>
+              <circle cx="50" cy="50" r="46" fill="url(#dogeGoldGrad)" stroke="#FDE047" strokeWidth="3.5" />
+              <circle cx="50" cy="50" r="39" fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth="1.5" strokeDasharray="3 3" />
+              <circle cx="50" cy="50" r="32" fill="rgba(113,63,18,0.35)" stroke="#FACC15" strokeWidth="1.5" />
+              <text x="50" y="61" textAnchor="middle" fill="#FEF9C3" fontSize="38" fontWeight="900" fontFamily="Georgia, serif">
+                Ð
+              </text>
+              <text x="50" y="80" textAnchor="middle" fill="#FDE047" fontSize="9" fontWeight="800" letterSpacing="1.5">
+                DOGE
+              </text>
+            </svg>
+          ) : (
+            <svg viewBox="0 0 100 100" className="w-full h-full">
+              <defs>
+                <radialGradient id="usdtEmeraldGrad" cx="32%" cy="28%" r="72%">
+                  <stop offset="0%" stopColor="#6EE7B7" />
+                  <stop offset="40%" stopColor="#10B981" />
+                  <stop offset="85%" stopColor="#047857" />
+                  <stop offset="100%" stopColor="#064E3B" />
+                </radialGradient>
+              </defs>
+              <circle cx="50" cy="50" r="46" fill="url(#usdtEmeraldGrad)" stroke="#6EE7B7" strokeWidth="3.5" />
+              <circle cx="50" cy="50" r="39" fill="none" stroke="rgba(255,255,255,0.5)" strokeWidth="1.5" strokeDasharray="3 3" />
+              <circle cx="50" cy="50" r="32" fill="rgba(6,78,59,0.35)" stroke="#34D399" strokeWidth="1.5" />
+              <text x="50" y="61" textAnchor="middle" fill="#ECFDF5" fontSize="38" fontWeight="900" fontFamily="system-ui, sans-serif">
+                ₮
+              </text>
+              <text x="50" y="80" textAnchor="middle" fill="#A7F3D0" fontSize="9" fontWeight="800" letterSpacing="1.5">
+                USDT
+              </text>
+            </svg>
+          )}
         </motion.div>
       ))}
     </div>
