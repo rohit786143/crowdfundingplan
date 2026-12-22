@@ -118,6 +118,53 @@ html {
   color: transparent;
 }
 
+/* Moving Light Beam on ONE / QUEST / XPERIENCE Row Borders */
+@keyframes borderBeamSlide {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(360%);
+    opacity: 0;
+  }
+}
+
+.oqx-border-beam {
+  position: relative;
+  overflow: hidden;
+}
+
+.oqx-border-beam::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 34%;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, #ff3b6b, #fbbf24, #38bdf8, transparent);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.85), 0 0 8px rgba(255, 59, 107, 0.7);
+  animation: borderBeamSlide 3.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.oqx-border-beam-delay::after {
+  animation-delay: 1.7s;
+  background: linear-gradient(90deg, transparent, #00ffa3, #38bdf8, #fbbf24, transparent);
+}
+
+/* Crisp Glowing Letter Stroke Sheen */
+.oqx-letter-glow {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
+}
+
 /* 3-Line Hero Textured Multi-Color Gradients */
 .oqx-line-mix {
   background: linear-gradient(

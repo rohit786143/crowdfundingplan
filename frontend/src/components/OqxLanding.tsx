@@ -1253,57 +1253,71 @@ export function OqxLanding({
                   <span className="relative z-10 w-2.5 h-2.5 rounded-full bg-[#00FFA3] ring-4 ring-emerald-400/25" />
                 </div>
 
-                {/* 3 Equal-Width Justified Stacked Brand Rows (O-Q-X vertical highlight) */}
+                {/* 3 Kinetic Stacked Brand Rows (ONE & QUEST smoothly breathe closer & wider within max XPERIENCE width + moving border lights) */}
                 <h1
                   aria-label="One Quest Xperience"
-                  className="flex-1 font-display font-black uppercase leading-none select-none drop-shadow-[0_6px_22px_rgba(7,10,26,0.92)]"
+                  className="flex-1 min-w-0 font-display font-black uppercase leading-none select-none drop-shadow-[0_6px_22px_rgba(7,10,26,0.92)]"
                 >
-                  {/* Row 1: O N E */}
-                  <span className="flex items-center justify-between w-full text-[34px] sm:text-[50px] lg:text-[58px] pb-2 border-b border-white/10">
-                    {"ONE".split("").map((ch, i) => (
-                      <span
-                        key={i}
-                        className={
-                          i === 0
-                            ? "bg-gradient-to-b from-[#ff5c8a] to-[#ff2e63] bg-clip-text text-transparent drop-shadow-[0_0_16px_rgba(255,46,99,0.55)]"
-                            : "t-primary"
-                        }
-                      >
-                        {ch}
-                      </span>
-                    ))}
+                  {/* Row 1: O N E (breathes smoothly between 44% and 100% width + moving light beam on border) */}
+                  <span className="block relative w-full pb-2.5 border-b border-white/10 oqx-border-beam">
+                    <motion.span
+                      animate={{ width: ["100%", "44%", "100%"] }}
+                      transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut" }}
+                      className="flex items-center justify-between text-[34px] sm:text-[50px] lg:text-[58px]"
+                    >
+                      {"ONE".split("").map((ch, i) => (
+                        <span
+                          key={i}
+                          className={
+                            i === 0
+                              ? "oqx-letter-glow bg-gradient-to-b from-[#ff5c8a] to-[#ff2e63] bg-clip-text text-transparent drop-shadow-[0_0_18px_rgba(255,46,99,0.65)]"
+                              : "oqx-letter-glow t-primary drop-shadow-[0_0_12px_rgba(255,255,255,0.28)]"
+                          }
+                        >
+                          {ch}
+                        </span>
+                      ))}
+                    </motion.span>
                   </span>
 
-                  {/* Row 2: Q U E S T */}
-                  <span className="flex items-center justify-between w-full text-[34px] sm:text-[50px] lg:text-[58px] py-2 border-b border-white/10">
-                    {"QUEST".split("").map((ch, i) => (
-                      <span
-                        key={i}
-                        className={
-                          i === 0
-                            ? "bg-gradient-to-b from-amber-200 to-amber-500 bg-clip-text text-transparent drop-shadow-[0_0_16px_rgba(251,191,36,0.55)]"
-                            : "bg-gradient-to-b from-white via-sky-200 to-sky-400 bg-clip-text text-transparent"
-                        }
-                      >
-                        {ch}
-                      </span>
-                    ))}
+                  {/* Row 2: Q U E S T (counter-phase breathing between 62% and 100% width + moving light beam on border) */}
+                  <span className="block relative w-full py-2.5 border-b border-white/10 oqx-border-beam oqx-border-beam-delay">
+                    <motion.span
+                      animate={{ width: ["62%", "100%", "62%"] }}
+                      transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut" }}
+                      className="flex items-center justify-between text-[34px] sm:text-[50px] lg:text-[58px]"
+                    >
+                      {"QUEST".split("").map((ch, i) => (
+                        <span
+                          key={i}
+                          className={
+                            i === 0
+                              ? "oqx-letter-glow bg-gradient-to-b from-amber-200 to-amber-500 bg-clip-text text-transparent drop-shadow-[0_0_18px_rgba(251,191,36,0.65)]"
+                              : "oqx-letter-glow bg-gradient-to-b from-white via-sky-200 to-sky-400 bg-clip-text text-transparent drop-shadow-[0_0_12px_rgba(56,189,248,0.35)]"
+                          }
+                        >
+                          {ch}
+                        </span>
+                      ))}
+                    </motion.span>
                   </span>
 
-                  {/* Row 3: X P E R I E N C E */}
-                  <span className="flex items-center justify-between w-full text-[34px] sm:text-[50px] lg:text-[58px] pt-2">
-                    {"XPERIENCE".split("").map((ch, i) => (
-                      <span
-                        key={i}
-                        className={
-                          i === 0
-                            ? "bg-gradient-to-b from-[#6ee7b7] to-[#10b981] bg-clip-text text-transparent drop-shadow-[0_0_16px_rgba(16,185,129,0.6)]"
-                            : "oqx-line-emerald"
-                        }
-                      >
-                        {ch}
-                      </span>
-                    ))}
+                  {/* Row 3: X P E R I E N C E (full anchor width + glowing bottom light sweep) */}
+                  <span className="block relative w-full pt-2.5 pb-1.5 oqx-border-beam">
+                    <span className="flex items-center justify-between w-full text-[34px] sm:text-[50px] lg:text-[58px]">
+                      {"XPERIENCE".split("").map((ch, i) => (
+                        <span
+                          key={i}
+                          className={
+                            i === 0
+                              ? "oqx-letter-glow bg-gradient-to-b from-[#6ee7b7] to-[#10b981] bg-clip-text text-transparent drop-shadow-[0_0_18px_rgba(16,185,129,0.7)]"
+                              : "oqx-letter-glow oqx-line-emerald"
+                          }
+                        >
+                          {ch}
+                        </span>
+                      ))}
+                    </span>
                   </span>
                 </h1>
               </div>
