@@ -3,7 +3,7 @@
 import React, { useEffect, useState, useCallback, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useAccount, useWalletClient, useSwitchChain } from "wagmi";
+import { useAccount, useWalletClient, useSwitchChain, useDisconnect } from "wagmi";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { isAddress, type Address } from "viem";
 import { motion, AnimatePresence } from "framer-motion";
@@ -175,6 +175,7 @@ function UserAppInner() {
   const { address: connectedWallet, isConnected, chainId: connectedChainId } = useAccount();
   const { data: wagmiWalletClient } = useWalletClient();
   const { switchChainAsync } = useSwitchChain();
+  const { disconnect } = useDisconnect();
 
   const [sessionAddress, setSessionAddress] = useState<Address | null>(null);
   const [authTab, setAuthTab] = useState<"register" | "login">("register");
@@ -239,6 +240,7 @@ function UserAppInner() {
   const [oqxModalTab, setOqxModalTab] = useState<"register" | "connect">("register");
   const [justRegistered, setJustRegistered] = useState(false);
   const [connectedWalletUsdt, setConnectedWalletUsdt] = useState(0);
+  const [pendingWalletRoute, setPendingWalletRoute] = useState(false);
 
   // Always start every screen and tab switch cleanly at the top of the page
   useEffect(() => {
@@ -269,23 +271,39 @@ function UserAppInner() {
           if (info?.isRegistered) {
             setIsConnectedRegistered(true);
             setConnectedUserId(Number(info.id));
+            if (pendingWalletRoute) {
+              setPendingWalletRoute(false);
+              setOqxModalOpen(false);
+              setSessionAddress(connectedWallet);
+              setActiveTab("home");
+            }
           } else {
             setIsConnectedRegistered(false);
             setConnectedUserId(undefined);
             setNextFreshAddress(connectedWallet);
             setAuthTab("register");
+            if (pendingWalletRoute) {
+              setPendingWalletRoute(false);
+              setOqxModalTab("register");
+              setOqxModalOpen(true);
+            }
           }
         })
         .catch(() => {
           setIsConnectedRegistered(false);
           setConnectedUserId(undefined);
+          if (pendingWalletRoute) {
+            setPendingWalletRoute(false);
+            setOqxModalTab("register");
+            setOqxModalOpen(true);
+          }
         });
     } else {
       setIsConnectedRegistered(false);
       setConnectedUserId(undefined);
       setJustRegistered(false);
     }
-  }, [isConnected, connectedWallet]);
+  }, [isConnected, connectedWallet, pendingWalletRoute]);
 
   const refreshDirectory = useCallback(async () => {
     try {
@@ -1136,6 +1154,15 @@ function UserAppInner() {
           setModalOpen={setOqxModalOpen}
           modalTab={oqxModalTab}
           setModalTab={setOqxModalTab}
+          onRequestConnect={() => setPendingWalletRoute(true)}
+          onDisconnectWallet={() => {
+            disconnect();
+            setSessionAddress(null);
+            setUserInfo(null);
+            setPendingWalletRoute(false);
+            setJustRegistered(false);
+            setOqxModalOpen(false);
+          }}
         />
       ) : (
         /* ================================================================ */
@@ -1212,15 +1239,18 @@ function UserAppInner() {
 
                 <button
                   onClick={() => {
+                    disconnect();
                     setSessionAddress(null);
                     setUserInfo(null);
+                    setPendingWalletRoute(false);
+                    setJustRegistered(false);
                     refreshDirectory();
                   }}
                   className="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 border border-rose-500/30 text-xs font-bold flex items-center gap-1.5 transition"
-                  title="Switch / Logout"
+                  title="Disconnect Wallet & Logout"
                 >
                   <LogOut className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Switch</span>
+                  <span className="hidden sm:inline">Logout</span>
                 </button>
               </div>
             </div>

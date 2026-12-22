@@ -20,6 +20,7 @@ import {
   FileText,
   Sparkles,
   LogIn,
+  LogOut,
   Lock,
 } from "lucide-react";
 import {
@@ -67,6 +68,8 @@ interface OqxLandingProps {
   setModalOpen: (v: boolean) => void;
   modalTab: "register" | "connect";
   setModalTab: (t: "register" | "connect") => void;
+  onRequestConnect?: () => void;
+  onDisconnectWallet?: () => void;
 }
 
 type Lang = "en" | "hi";
@@ -837,6 +840,8 @@ export function OqxLanding({
   setModalOpen,
   modalTab,
   setModalTab,
+  onRequestConnect,
+  onDisconnectWallet,
 }: OqxLandingProps) {
   const { openConnectModal } = useConnectModal();
   const [lang, setLang] = useState<Lang>("en");
@@ -849,6 +854,7 @@ export function OqxLanding({
 
   const handlePrimaryConnectClick = () => {
     if (!isConnected) {
+      onRequestConnect?.();
       if (openConnectModal) {
         openConnectModal();
       } else {
@@ -866,6 +872,17 @@ export function OqxLanding({
   };
 
   const handleOpenRegister = () => {
+    if (!isConnected) {
+      onRequestConnect?.();
+      if (openConnectModal) {
+        openConnectModal();
+        return;
+      }
+    }
+    if (isConnected && isConnectedRegistered) {
+      onEnterDashboard();
+      return;
+    }
     setModalTab("register");
     setModalOpen(true);
   };
@@ -979,16 +996,7 @@ export function OqxLanding({
 
             <ThemeToggleButton />
 
-            {/* Secondary CTA: Register */}
-            <button
-              onClick={handleOpenRegister}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl inset-panel hover:border-amber-400/60 t-primary text-xs font-bold transition"
-            >
-              <UserPlus className="w-3.5 h-3.5 text-amber-400" />
-              {t.nav.register}
-            </button>
-
-            {/* Primary CTA: Connect Wallet / Enter Dashboard */}
+            {/* Single Primary CTA: Connect Wallet (Auto-routes to Dashboard if registered, else Register) */}
             <button
               onClick={handlePrimaryConnectClick}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 border border-sky-400/45 text-white font-bold text-xs shadow-[0_6px_18px_-6px_rgba(37,99,235,0.65)] transition"
@@ -997,9 +1005,19 @@ export function OqxLanding({
               {isConnected && isConnectedRegistered
                 ? `${t.nav.enterDashboard}${connectedUserId ? ` (${formatOqxId(connectedUserId)})` : ""}`
                 : isConnected
-                ? shortAddr(connectedAddress)
+                ? `Complete Register (${shortAddr(connectedAddress)})`
                 : t.nav.connect}
             </button>
+
+            {isConnected && onDisconnectWallet && (
+              <button
+                onClick={onDisconnectWallet}
+                className="p-2 rounded-xl inset-panel hover:border-rose-400/60 text-rose-400 transition"
+                title="Disconnect Wallet"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+              </button>
+            )}
 
             {/* Mobile Menu Toggle */}
             <button
@@ -1049,11 +1067,11 @@ export function OqxLanding({
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
-                    handleOpenRegister();
+                    handlePrimaryConnectClick();
                   }}
-                  className="flex-1 py-2 rounded-xl inset-panel text-xs font-bold t-primary"
+                  className="flex-1 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold"
                 >
-                  {t.nav.register}
+                  {isConnected ? (isConnectedRegistered ? t.nav.enterDashboard : "Complete Register") : t.nav.connect}
                 </button>
               </div>
             </motion.div>
