@@ -417,166 +417,130 @@ const COPY = {
    CUSTOM 3D-STYLE VECTOR VISUALS (OQX BLUEPRINT SECTION 11 — ZERO CASH/COINS)
    ============================================================================ */
 
-function OqxLogoMark({ size = 36 }: { size?: number }) {
+/** Exact Continuous-Wave OQX Brand Monogram (Reusable for Navbar, Footer, Modal & Giant Hero) */
+function OqxRibbonSvg({
+  className = "w-14 h-auto",
+  animated = false,
+  idPrefix = "oqx",
+}: {
+  className?: string;
+  animated?: boolean;
+  idPrefix?: string;
+}) {
+  // Exact 3-loop continuous infinity-wave geometry matching user's reference logo (r=42, centers x=64,154,244, y=64)
+  // Path A: Left O -> S-curve down into Middle bottom -> sharp vertical drop
+  const pathA =
+    "M 96 89 A 42 42 0 1 1 97 38 C 107 52, 113 76, 123 90 A 42 42 0 0 0 187 88 L 187 107";
+  // Path B: Middle upper arc -> S-curve down into Right C bottom
+  const pathB =
+    "M 124 37 A 42 42 0 0 1 187 38 C 197 52, 203 76, 213 90 A 42 42 0 0 0 276 89";
+  // Path C: Right C upper arc
+  const pathC = "M 214 37 A 42 42 0 0 1 276 39";
+
   return (
-    <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden="true">
+    <svg viewBox="10 10 280 108" className={className} fill="none" aria-label="OQX Logo">
       <defs>
-        <linearGradient id="oqxMarkGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#22D3EE" />
-          <stop offset="55%" stopColor="#0EA5E9" />
-          <stop offset="100%" stopColor="#F59E0B" />
+        <linearGradient id={`${idPrefix}-grad`} x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#FF2E63" />
+          <stop offset="35%" stopColor="#FBBF24" />
+          <stop offset="70%" stopColor="#38BDF8" />
+          <stop offset="100%" stopColor="#00FFA3" />
         </linearGradient>
+        <filter id={`${idPrefix}-glow`} x="-25%" y="-25%" width="150%" height="150%">
+          <feGaussianBlur stdDeviation="4" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
       </defs>
-      <polygon
-        points="20,2 36,11 36,29 20,38 4,29 4,11"
-        fill="rgba(11,14,20,0.9)"
-        stroke="url(#oqxMarkGrad)"
-        strokeWidth="2.2"
-      />
-      <polygon
-        points="20,9 29,14.5 29,25.5 20,31 11,25.5 11,14.5"
-        fill="url(#oqxMarkGrad)"
-        fillOpacity="0.18"
-        stroke="#22D3EE"
-        strokeWidth="1.2"
-      />
-      <circle cx="20" cy="20" r="4.5" fill="url(#oqxMarkGrad)" />
+
+      {/* Crisp Base Monogram (Pure White / High Contrast) */}
+      <g
+        stroke={animated ? "rgba(255,255,255,0.34)" : "#FFFFFF"}
+        strokeWidth="9.5"
+        strokeLinecap="butt"
+        strokeLinejoin="miter"
+      >
+        <path d={pathA} />
+        <path d={pathB} />
+        <path d={pathC} />
+      </g>
+
+      {animated && (
+        <>
+          {/* Glowing Neon Snake Beam Flowing Along the Exact Ribbon Curves */}
+          <g
+            stroke={`url(#${idPrefix}-grad)`}
+            strokeWidth="10"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            filter={`url(#${idPrefix}-glow)`}
+          >
+            <path d={pathA} className="oqx-snake-beam" />
+            <path d={pathB} className="oqx-snake-beam" style={{ animationDelay: "0.75s" }} />
+            <path d={pathC} className="oqx-snake-beam" style={{ animationDelay: "1.35s" }} />
+          </g>
+
+          {/* Bright White Specular Comet Head Racing Inside the Snake */}
+          <g
+            stroke="#FFFFFF"
+            strokeWidth="4"
+            strokeLinecap="round"
+            filter={`url(#${idPrefix}-glow)`}
+          >
+            <path d={pathA} className="oqx-snake-head" />
+            <path d={pathB} className="oqx-snake-head" style={{ animationDelay: "0.75s" }} />
+          </g>
+        </>
+      )}
     </svg>
   );
 }
 
-/** Giant Animated 3D Metallic OQX Emblem with Red × Blue × Gold Light Reflections */
+function OqxLogoMark({ size = 44 }: { size?: number }) {
+  const width = Math.round(size * 1.65);
+  return (
+    <div style={{ width }} className="shrink-0 flex items-center">
+      <OqxRibbonSvg className="w-full h-auto" animated={false} idPrefix="nav" />
+    </div>
+  );
+}
+
+/** Giant Frameless Animated OQX Ribbon Monogram (No Circle — Large & Clean) */
 function OqxHeroCoreVisual({
-  totalParticipants,
-  onOpenRegister,
-  bscContractUrl,
+  totalParticipants: _totalParticipants,
+  onOpenRegister: _onOpenRegister,
+  bscContractUrl: _bscContractUrl,
 }: {
   totalParticipants: number;
   onOpenRegister: () => void;
   bscContractUrl: string;
 }) {
   return (
-    <div className="relative w-full max-w-[440px] mx-auto py-4 sm:py-6 flex flex-col items-center justify-center select-none">
-      {/* Bright Multi-Color Red / Blue / Gold Light-Reflection Aura */}
+    <div className="relative w-full max-w-[520px] mx-auto py-6 sm:py-10 flex flex-col items-center justify-center select-none">
+      {/* Subtle Ambient Violet / Rose / Sky Glow Behind the Giant Frameless Logo */}
       <motion.div
-        animate={{ scale: [1, 1.08, 1], opacity: [0.55, 0.78, 0.55] }}
+        animate={{ scale: [1, 1.06, 1], opacity: [0.42, 0.65, 0.42] }}
         transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
         className="absolute inset-0 rounded-full blur-3xl pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle at 30% 35%, rgba(255,46,99,0.52), rgba(37,99,235,0.48) 52%, rgba(251,191,36,0.28) 80%, transparent 92%)",
+            "radial-gradient(ellipse at 50% 50%, rgba(168,85,247,0.42), rgba(255,46,99,0.22) 48%, rgba(56,189,248,0.18) 72%, transparent 90%)",
         }}
       />
 
-      {/* Counter-Rotating Light-Reflection Orbital Rings */}
-      <div className="relative w-56 h-56 sm:w-80 sm:h-80 flex items-center justify-center">
-        {/* Outer Prismatic Ring */}
-        <div
-          className="absolute inset-0 rounded-full p-[2px] animate-spin-slow opacity-90"
-          style={{
-            background:
-              "conic-gradient(from 0deg, #ff2e63, #fbbf24, #38bdf8, #3b82f6, transparent 70%, #ff2e63)",
-          }}
-        >
-          <div className="w-full h-full rounded-full bg-[var(--bg-page)]/90 backdrop-blur-xl" />
+      {/* Giant Frameless Animated Snake-Light Logo */}
+      <motion.div
+        animate={{ y: [0, -8, 0] }}
+        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+        className="relative z-10 w-full flex flex-col items-center justify-center px-2"
+      >
+        <OqxRibbonSvg className="w-[300px] sm:w-[420px] lg:w-[460px] h-auto overflow-visible" animated={true} idPrefix="hero" />
+        <div className="mt-5 text-[11px] sm:text-xs font-sans font-semibold tracking-[0.34em] uppercase text-slate-200/85">
+          ONE QUEST XPERIENCE
         </div>
-
-        {/* Inner Reverse-Spinning Light Ring */}
-        <div
-          className="absolute inset-4 rounded-full p-[1.5px] animate-spin-reverse opacity-85"
-          style={{
-            background:
-              "conic-gradient(from 180deg, #38bdf8, transparent 35%, #ff3b6b, #fbbf24, transparent 80%, #38bdf8)",
-          }}
-        >
-          <div className="w-full h-full rounded-full bg-gradient-to-br from-[#1d2d5c]/80 via-[#151e3d]/85 to-[#2b173c]/80 backdrop-blur-xl" />
-        </div>
-
-        {/* Orbiting Specular Light Nodes */}
-        <div className="absolute inset-0 animate-spin-slow pointer-events-none">
-          <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#ff3b6b] shadow-[0_0_18px_4px_rgba(255,59,107,0.85)]" />
-          <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#38bdf8] shadow-[0_0_18px_4px_rgba(56,189,248,0.85)]" />
-        </div>
-        <div className="absolute inset-4 animate-spin-reverse pointer-events-none">
-          <span className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-3 h-3 rounded-full bg-amber-300 shadow-[0_0_16px_4px_rgba(251,191,36,0.9)]" />
-        </div>
-
-        {/* CONTINUOUS RIBBON OQX MONOGRAM WITH SNAKE-LIKE MOVING NEON LIGHT */}
-        <motion.div
-          animate={{ y: [0, -5, 0] }}
-          transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
-          className="relative z-10 flex flex-col items-center justify-center text-center px-3 w-full"
-        >
-          <svg
-            viewBox="0 0 320 124"
-            className="w-[185px] sm:w-[255px] h-auto overflow-visible"
-            fill="none"
-            aria-label="OQX Animated Ribbon Logo"
-          >
-            <defs>
-              <linearGradient id="oqxSnakeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#FF2E63" />
-                <stop offset="32%" stopColor="#FBBF24" />
-                <stop offset="66%" stopColor="#38BDF8" />
-                <stop offset="100%" stopColor="#00FFA3" />
-              </linearGradient>
-              <filter id="oqxSnakeGlow" x="-30%" y="-30%" width="160%" height="160%">
-                <feGaussianBlur stdDeviation="4.5" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-
-            {/* Base Crisp White Metallic O-Q-X Continuous Ribbon Path */}
-            <path
-              d="M 88 78 A 34 34 0 1 1 88 46 C 98 62, 114 96, 146 96 A 34 34 0 1 0 120 42 C 138 24, 174 26, 186 58 L 210 92 C 224 106, 256 102, 274 82 M 214 42 C 230 24, 260 24, 276 44 M 182 78 L 194 98"
-              stroke="rgba(255,255,255,0.28)"
-              strokeWidth="10"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-
-            {/* Main Continuous Infinity-Wave Snake Path (O -> Q -> X) */}
-            <path
-              d="M 88 78 A 34 34 0 1 1 88 46 C 98 62, 114 96, 146 96 A 34 34 0 1 0 120 42 C 138 24, 174 26, 186 58 L 210 92 C 224 106, 256 102, 274 82"
-              stroke="url(#oqxSnakeGrad)"
-              strokeWidth="10.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              filter="url(#oqxSnakeGlow)"
-              className="oqx-snake-beam"
-            />
-
-            {/* Bright White Specular Snake Head Racing Inside the Ribbon */}
-            <path
-              d="M 88 78 A 34 34 0 1 1 88 46 C 98 62, 114 96, 146 96 A 34 34 0 1 0 120 42 C 138 24, 174 26, 186 58 L 210 92 C 224 106, 256 102, 274 82"
-              stroke="#FFFFFF"
-              strokeWidth="4.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              filter="url(#oqxSnakeGlow)"
-              className="oqx-snake-head"
-            />
-
-            {/* Q-Tail & X Upper Arc Highlight */}
-            <path
-              d="M 182 78 L 194 98 M 214 42 C 230 24, 260 24, 276 44"
-              stroke="url(#oqxSnakeGrad)"
-              strokeWidth="10"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              filter="url(#oqxSnakeGlow)"
-              opacity="0.92"
-            />
-          </svg>
-
-          <div className="mt-2.5 text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.24em] uppercase text-slate-200/90">
-            ONE QUEST XPERIENCE
-          </div>
-        </motion.div>
-      </div>
+      </motion.div>
     </div>
   );
 }
