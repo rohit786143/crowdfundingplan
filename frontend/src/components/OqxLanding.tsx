@@ -501,17 +501,78 @@ function OqxHeroCoreVisual({
           <span className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-3 h-3 rounded-full bg-amber-300 shadow-[0_0_16px_4px_rgba(251,191,36,0.9)]" />
         </div>
 
-        {/* CLEAN SINGLE-LAYER ANIMATED 3D OQX WORDMARK */}
+        {/* CONTINUOUS RIBBON OQX MONOGRAM WITH SNAKE-LIKE MOVING NEON LIGHT */}
         <motion.div
           animate={{ y: [0, -5, 0] }}
           transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
-          className="relative z-10 flex flex-col items-center justify-center text-center px-4"
+          className="relative z-10 flex flex-col items-center justify-center text-center px-3 w-full"
         >
-          <div className="font-sans font-extrabold text-[62px] sm:text-[90px] leading-none tracking-[-0.03em] oqx-monument-text">
-            OQX
-          </div>
+          <svg
+            viewBox="0 0 320 124"
+            className="w-[185px] sm:w-[255px] h-auto overflow-visible"
+            fill="none"
+            aria-label="OQX Animated Ribbon Logo"
+          >
+            <defs>
+              <linearGradient id="oqxSnakeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#FF2E63" />
+                <stop offset="32%" stopColor="#FBBF24" />
+                <stop offset="66%" stopColor="#38BDF8" />
+                <stop offset="100%" stopColor="#00FFA3" />
+              </linearGradient>
+              <filter id="oqxSnakeGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="4.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
 
-          <div className="mt-3 text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.22em] uppercase text-slate-200/90">
+            {/* Base Crisp White Metallic O-Q-X Continuous Ribbon Path */}
+            <path
+              d="M 88 78 A 34 34 0 1 1 88 46 C 98 62, 114 96, 146 96 A 34 34 0 1 0 120 42 C 138 24, 174 26, 186 58 L 210 92 C 224 106, 256 102, 274 82 M 214 42 C 230 24, 260 24, 276 44 M 182 78 L 194 98"
+              stroke="rgba(255,255,255,0.28)"
+              strokeWidth="10"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+
+            {/* Main Continuous Infinity-Wave Snake Path (O -> Q -> X) */}
+            <path
+              d="M 88 78 A 34 34 0 1 1 88 46 C 98 62, 114 96, 146 96 A 34 34 0 1 0 120 42 C 138 24, 174 26, 186 58 L 210 92 C 224 106, 256 102, 274 82"
+              stroke="url(#oqxSnakeGrad)"
+              strokeWidth="10.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              filter="url(#oqxSnakeGlow)"
+              className="oqx-snake-beam"
+            />
+
+            {/* Bright White Specular Snake Head Racing Inside the Ribbon */}
+            <path
+              d="M 88 78 A 34 34 0 1 1 88 46 C 98 62, 114 96, 146 96 A 34 34 0 1 0 120 42 C 138 24, 174 26, 186 58 L 210 92 C 224 106, 256 102, 274 82"
+              stroke="#FFFFFF"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              filter="url(#oqxSnakeGlow)"
+              className="oqx-snake-head"
+            />
+
+            {/* Q-Tail & X Upper Arc Highlight */}
+            <path
+              d="M 182 78 L 194 98 M 214 42 C 230 24, 260 24, 276 44"
+              stroke="url(#oqxSnakeGrad)"
+              strokeWidth="10"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              filter="url(#oqxSnakeGlow)"
+              opacity="0.92"
+            />
+          </svg>
+
+          <div className="mt-2.5 text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.24em] uppercase text-slate-200/90">
             ONE QUEST XPERIENCE
           </div>
         </motion.div>
