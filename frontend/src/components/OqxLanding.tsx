@@ -789,21 +789,6 @@ export function OqxLanding({
 
   return (
     <div className="min-h-screen relative t-primary bg-dotted-mesh">
-      {/* Bright Vibrant Red × Electric Blue × Gold Light-Reflection Beams */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div
-          className="absolute -top-36 -left-24 w-[620px] h-[520px] rounded-full blur-3xl opacity-45"
-          style={{ background: "radial-gradient(circle, rgba(255,46,99,0.52), transparent 68%)" }}
-        />
-        <div
-          className="absolute -top-24 right-[-6%] w-[640px] h-[560px] rounded-full blur-3xl opacity-50"
-          style={{ background: "radial-gradient(circle, rgba(37,99,235,0.62), transparent 70%)" }}
-        />
-        <div
-          className="absolute top-[44%] left-[28%] w-[560px] h-[440px] rounded-full blur-3xl opacity-30"
-          style={{ background: "radial-gradient(circle, rgba(251,191,36,0.38), rgba(56,189,248,0.3) 55%, transparent 75%)" }}
-        />
-      </div>
 
       {/* =====================================================================
           0. BTITAN-STYLE LIVE ON-CHAIN ACTIVITY TICKER (TOP STRIP)
@@ -1002,7 +987,7 @@ export function OqxLanding({
                 )}
               </h1>
 
-              <p className="font-editorial italic text-lg sm:text-xl lg:text-[22px] font-medium tracking-wide leading-relaxed max-w-2xl pl-4 border-l-2 border-amber-400/80 t-secondary">
+              <p className="font-editorial italic text-lg sm:text-xl lg:text-[22px] font-semibold tracking-wide leading-relaxed max-w-2xl pl-4 border-l-2 border-amber-400/90 oqx-subtitle drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)]">
                 {t.hero.subtitle}
               </p>
 

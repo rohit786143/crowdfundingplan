@@ -53,6 +53,25 @@ html {
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 
+  [data-theme="dark"] body {
+    background-image:
+      radial-gradient(ellipse 70% 55% at 88% 8%, rgba(37, 99, 235, 0.34) 0%, rgba(37, 99, 235, 0) 70%),
+      radial-gradient(ellipse 55% 45% at 8% 4%, rgba(255, 46, 99, 0.16) 0%, rgba(255, 46, 99, 0) 68%),
+      radial-gradient(ellipse 65% 55% at 50% 95%, rgba(56, 189, 248, 0.14) 0%, rgba(56, 189, 248, 0) 72%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+  }
+
+  [data-theme="light"] body {
+    background-image:
+      radial-gradient(ellipse 70% 55% at 88% 8%, rgba(37, 99, 235, 0.10) 0%, rgba(37, 99, 235, 0) 70%),
+      radial-gradient(ellipse 55% 45% at 8% 4%, rgba(255, 46, 99, 0.06) 0%, rgba(255, 46, 99, 0) 68%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+  }
+
   h1,
   h2,
   h3,
@@ -63,7 +82,17 @@ html {
 
   .font-editorial {
     font-family: var(--font-accent), Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
+}
+
+.oqx-subtitle {
+  color: #f8fafc;
+}
+
+[data-theme="light"] .oqx-subtitle {
+  color: #1e293b;
 }
 
 /* Vibrant Bold Red × Electric Blue × Gold Light-Reflection Gradients */
