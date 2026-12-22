@@ -451,7 +451,7 @@ function OqxHeroCoreVisual() {
   ];
 
   return (
-    <div className="relative w-full max-w-[430px] mx-auto aspect-square flex items-center justify-center">
+    <div className="relative w-full max-w-[340px] sm:max-w-[370px] mx-auto aspect-square flex items-center justify-center">
       {/* Ambient Obsidian Cyan/Gold Glow */}
       <div
         className="absolute inset-8 rounded-full blur-3xl opacity-40 pointer-events-none"
@@ -1018,8 +1018,8 @@ export function OqxLanding({
         {/* =====================================================================
             2. HERO SECTION (ABOVE THE FOLD) + TRUST STRIP
             ===================================================================== */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-20 lg:pb-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-10 sm:pt-6 sm:pb-12 lg:pt-8 lg:pb-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start lg:items-center">
             {/* Left Copy */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
