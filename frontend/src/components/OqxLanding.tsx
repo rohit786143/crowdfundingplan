@@ -87,7 +87,7 @@ const COPY = {
       badge: "LIVE ON BNB SMART CHAIN (BEP20) • DECENTRALIZED ARCHITECTURE",
       title: "Own Your Ecosystem. Verified Entirely On-Chain.",
       subtitle:
-        "OQX is a non-custodial, smart-contract-driven Web3 community ecosystem designed for transparent participation, automated execution, and zero centralized fund custody.",
+        "Non-custodial BNB Smart Chain protocol. Automated smart-contract execution. Zero centralized custody.",
       primaryCta: "Get Started ($25 Entry)",
       secondaryCta: "View Live Contract",
       trust: {
@@ -103,76 +103,74 @@ const COPY = {
     arch: {
       eyebrow: "CORE ARCHITECTURE",
       title: "The OQX Unique Edge",
-      subtitle:
-        "Engineered around self-custody, immutable on-chain logic, and open verification — built for an international Web3 community.",
+      subtitle: "Self-custody, immutable code, and instant on-chain verification.",
       items: [
         {
-          title: "100% Non-Custodial Flow",
-          desc: "Assets remain in personal self-custody wallets (SafePal or Trust Wallet). OQX never operates as a central bank or custodial holding vault.",
+          title: "100% Non-Custodial",
+          desc: "Assets stay in your SafePal or Trust Wallet — never held by OQX.",
         },
         {
-          title: "Immutable Smart-Contract Execution",
-          desc: "Core protocol rules are deployed directly on-chain, removing admin backdoors, manual approvals, and discretionary rule changes.",
+          title: "Immutable Contracts",
+          desc: "Locked on-chain rules with zero admin backdoors or manual overrides.",
         },
         {
-          title: "Instant & Automated Settlement",
-          desc: "Eligible on-chain interactions execute autonomously within the same transaction flow, eliminating withdrawal queues and manual delays.",
+          title: "Instant Settlement",
+          desc: "Autonomous smart-contract execution with zero withdrawal queues.",
         },
         {
-          title: "Open-Source Transparency",
-          desc: "Every registration, placement event, and ecosystem milestone can be independently inspected on public block explorers.",
+          title: "Open Transparency",
+          desc: "Every registration and milestone is publicly verifiable on BscScan.",
         },
       ],
     },
     how: {
-      eyebrow: "3-STEP USER FLOW",
+      eyebrow: "3-STEP PROTOCOL FLOW",
       title: "How It Works",
-      subtitle: "Wallet-native onboarding with zero email, zero password, and zero centralized KYC custody.",
+      subtitle: "Wallet-native onboarding — no email, no password, no KYC.",
       steps: [
         {
           step: "Step 01",
-          title: "Connect a Self-Custody Wallet",
-          desc: "Link a compatible BEP20 wallet (SafePal or Trust Wallet) through a verified referral link. No email, password, or centralized KYC vault is required to interact with the protocol interface.",
+          title: "Connect Wallet",
+          desc: "Link SafePal or Trust Wallet via a verified referral link.",
         },
         {
           step: "Step 02",
-          title: "Activate Your On-Chain Entry",
-          desc: "Complete a one-time entry activation starting at $25 directly via the smart contract. Position and referral attribution are permanently recorded on-chain.",
+          title: "Activate $25 Entry",
+          desc: "Complete one-time on-chain activation directly via smart contract.",
         },
         {
           step: "Step 03",
-          title: "Expand & Unlock Ecosystem Layers",
-          desc: "Track your community ecosystem in real time inside your decentralized dashboard and unlock advanced ecosystem tiers and NFT-linked recognition as your community grows.",
+          title: "Unlock Ecosystem",
+          desc: "Track live tiers and NFT-linked milestones inside your dashboard.",
         },
       ],
     },
     layers: {
-      eyebrow: "CONCEPTUAL OVERVIEW",
+      eyebrow: "STRUCTURAL OVERVIEW",
       title: "Ecosystem Layers",
-      subtitle:
-        "This matrix explains the structural layers of OQX without exposing internal percentages, claim splits, or binary formulas on the public website.",
+      subtitle: "Four modular protocol layers built for transparent on-chain growth.",
       colLayer: "Layer",
       colRole: "Role in the OQX Ecosystem",
       colVis: "Visibility",
       rows: [
         {
           name: "Entry & Onboarding Layer",
-          role: "Wallet-native registration that anchors your permanent referral link and on-chain identity.",
+          role: "Wallet-native registration anchoring your permanent on-chain identity.",
           visibility: "Public Flow",
         },
         {
           name: "Placement & Structure Layer",
-          role: "Automated structural placement separating who invited you from where you sit for continuous community flow.",
+          role: "Automated structural placement for continuous community flow.",
           visibility: "Dashboard Only",
         },
         {
           name: "Generation & Continuity Layer",
-          role: "Long-term ecosystem progression rewards designed to support active community leaders and team building.",
+          role: "Long-term ecosystem progression supporting active leaders.",
           visibility: "Member Docs",
         },
         {
           name: "NFT Royalty & Recognition Layer",
-          role: "On-chain digital collectibles and milestone badges tied to ecosystem participation and community tiers.",
+          role: "On-chain digital collectibles and milestone tier badges.",
           visibility: "Post-Connect",
         },
       ],
@@ -253,8 +251,7 @@ const COPY = {
     hero: {
       badge: "BNB SMART CHAIN (BEP20) पर लाइव • विकेंद्रीकृत आर्किटेक्चर",
       title: "अपना इकोसिस्टम खुद संभालें। पूरी तरह ऑन-चेन सत्यापित।",
-      subtitle:
-        "OQX एक नॉन-कस्टोडियल, स्मार्ट-कॉन्ट्रैक्ट आधारित Web3 कम्युनिटी इकोसिस्टम है जिसे पारदर्शी भागीदारी, स्वचालित निष्पादन और शून्य केंद्रीकृत फंड कस्टडी के लिए डिज़ाइन किया गया है।",
+      subtitle: "नॉन-कस्टोडियल BNB Smart Chain प्रोटोकॉल। स्वचालित स्मार्ट कॉन्ट्रैक्ट। शून्य केंद्रीकृत कस्टडी।",
       primaryCta: "शुरू करें ($25 एंट्री)",
       secondaryCta: "लाइव कॉन्ट्रैक्ट देखें",
       trust: {
@@ -270,75 +267,74 @@ const COPY = {
     arch: {
       eyebrow: "कोर आर्किटेक्चर",
       title: "OQX की विशिष्ट खूबियाँ",
-      subtitle: "सेल्फ-कस्टडी, अपरिवर्तनीय स्मार्ट कॉन्ट्रैक्ट और खुली ब्लॉकचेन पारदर्शिता पर आधारित।",
+      subtitle: "सेल्फ-कस्टडी, अपरिवर्तनीय कोड और खुली ऑन-चेन पारदर्शिता।",
       items: [
         {
-          title: "100% नॉन-कस्टोडियल फ्लो",
-          desc: "आपकी संपत्ति आपके निजी सेल्फ-कस्टडी वॉलेट (SafePal या Trust Wallet) में रहती है। OQX कभी किसी केंद्रीकृत बैंक या कस्टोडियल वॉल्ट की तरह काम नहीं करता।",
+          title: "100% नॉन-कस्टोडियल",
+          desc: "संपत्ति हमेशा आपके SafePal या Trust Wallet में सुरक्षित रहती है।",
         },
         {
-          title: "अपरिवर्तनीय स्मार्ट-कॉन्ट्रैक्ट निष्पादन",
-          desc: "प्रोटोकॉल के मुख्य नियम सीधे ब्लॉकचेन पर डिप्लॉय किए जाते हैं, जिससे एडमिन बैकडोर या मैनुअल बदलाव की संभावना खत्म हो जाती है।",
+          title: "अपरिवर्तनीय कॉन्ट्रैक्ट",
+          desc: "सीधे ब्लॉकचेन पर लॉक नियम — कोई एडमिन बैकडोर या बदलाव नहीं।",
         },
         {
-          title: "तत्काल और स्वचालित सेटलमेंट",
-          desc: "पात्र ऑन-चेन इंटरैक्शन उसी ट्रांज़ैक्शन फ्लो में अपने आप निष्पादित होते हैं, बिना किसी मैनुअल देरी या कतार के।",
+          title: "तत्काल सेटलमेंट",
+          desc: "बिना किसी कतार या मैनुअल देरी के स्वचालित ऑन-चेन निष्पादन।",
         },
         {
-          title: "ओपन-सोर्स पारदर्शिता",
-          desc: "हर रजिस्ट्रेशन, प्लेसमेंट इवेंट और इकोसिस्टम माइलस्टोन को पब्लिक ब्लॉक एक्सप्लोरर पर स्वतंत्र रूप से जाँचा जा सकता है।",
+          title: "ओपन पारदर्शिता",
+          desc: "हर रजिस्ट्रेशन और माइलस्टोन BscScan पर सार्वजनिक रूप से सत्यापित।",
         },
       ],
     },
     how: {
-      eyebrow: "3-स्टेप यूज़र फ्लो",
+      eyebrow: "3-स्टेप प्रोटोकॉल फ्लो",
       title: "यह कैसे काम करता है",
-      subtitle: "बिना ईमेल, बिना पासवर्ड और बिना किसी केंद्रीकृत KYC के सीधा वॉलेट-आधारित ऑनबोर्डिंग।",
+      subtitle: "सीधा वॉलेट ऑनबोर्डिंग — बिना ईमेल, बिना पासवर्ड, बिना KYC।",
       steps: [
         {
           step: "स्टेप 01",
-          title: "सेल्फ-कस्टडी वॉलेट कनेक्ट करें",
-          desc: "सत्यापित रेफरल लिंक के माध्यम से BEP20 वॉलेट (SafePal या Trust Wallet) कनेक्ट करें। इसके लिए किसी ईमेल या पासवर्ड की आवश्यकता नहीं है।",
+          title: "वॉलेट कनेक्ट करें",
+          desc: "सत्यापित रेफरल लिंक से SafePal या Trust Wallet कनेक्ट करें।",
         },
         {
           step: "स्टेप 02",
-          title: "अपनी ऑन-चेन एंट्री एक्टिवेट करें",
-          desc: "सीधे स्मार्ट कॉन्ट्रैक्ट के माध्यम से $25 से शुरू होने वाली वन-टाइम एंट्री एक्टिवेट करें। आपकी पोज़िशन और रेफरल स्थायी रूप से ऑन-चेन दर्ज हो जाते हैं।",
+          title: "$25 एंट्री एक्टिवेट करें",
+          desc: "सीधे स्मार्ट कॉन्ट्रैक्ट के माध्यम से वन-टाइम ऑन-चेन एंट्री पूरी करें।",
         },
         {
           step: "स्टेप 03",
-          title: "इकोसिस्टम लेयर्स को एक्सप्लोर करें",
-          desc: "अपने विकेंद्रीकृत डैशबोर्ड के अंदर रियल-टाइम में अपने कम्युनिटी इकोसिस्टम को ट्रैक करें और उन्नत टियर व NFT-आधारित पहचान अनलॉक करें।",
+          title: "इकोसिस्टम अनलॉक करें",
+          desc: "अपने डैशबोर्ड में लाइव टियर और NFT-आधारित माइलस्टोन ट्रैक करें।",
         },
       ],
     },
     layers: {
-      eyebrow: "अवधारणात्मक अवलोकन",
+      eyebrow: "संरचनात्मक अवलोकन",
       title: "इकोसिस्टम लेयर्स",
-      subtitle:
-        "यह मैट्रिक्स पब्लिक वेबसाइट पर किसी भी आंतरिक प्रतिशत या फॉर्मूले को दिखाए बिना OQX की संरचनात्मक लेयर्स को समझाता है।",
+      subtitle: "पारदर्शी ऑन-चेन विकास के लिए निर्मित चार मॉड्यूलर लेयर्स।",
       colLayer: "लेयर",
       colRole: "OQX इकोसिस्टम में भूमिका",
       colVis: "विज़िबिलिटी",
       rows: [
         {
           name: "एंट्री और ऑनबोर्डिंग लेयर",
-          role: "वॉलेट-नेटिव रजिस्ट्रेशन जो आपके स्थायी रेफरल लिंक और ऑन-चेन पहचान को सुरक्षित करता है।",
+          role: "वॉलेट-नेटिव रजिस्ट्रेशन जो आपकी स्थायी ऑन-चेन पहचान बनाता है।",
           visibility: "Public Flow",
         },
         {
           name: "प्लेसमेंट और स्ट्रक्चर लेयर",
-          role: "स्वचालित संरचनात्मक प्लेसमेंट जो निरंतर कम्युनिटी फ्लो को व्यवस्थित करता है।",
+          role: "निरंतर कम्युनिटी फ्लो के लिए स्वचालित संरचनात्मक प्लेसमेंट।",
           visibility: "Dashboard Only",
         },
         {
           name: "जनरेशन और कंटिन्यूटी लेयर",
-          role: "सक्रिय कम्युनिटी लीडर्स और टीम निर्माण का समर्थन करने के लिए दीर्घकालिक प्रगति संरचना।",
+          role: "सक्रिय कम्युनिटी लीडर्स के लिए दीर्घकालिक प्रगति संरचना।",
           visibility: "Member Docs",
         },
         {
           name: "NFT रॉयल्टी और रिकग्निशन लेयर",
-          role: "इकोसिस्टम भागीदारी और कम्युनिटी टियर से जुड़े ऑन-चेन डिजिटल बैज और माइलस्टोन।",
+          role: "ऑन-चेन डिजिटल बैज और कम्युनिटी टियर माइलस्टोन।",
           visibility: "Post-Connect",
         },
       ],
@@ -1159,58 +1155,64 @@ export function OqxLanding({
         {/* =====================================================================
             3. CORE ARCHITECTURE (THE OQX UNIQUE EDGE)
             ===================================================================== */}
-        <section id="architecture" className="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-t border-[var(--border-card)]">
-          <div className="max-w-2xl mb-10 space-y-2">
-            <div className="text-xs font-mono font-bold tracking-widest uppercase text-cyan-400">
+        <section id="architecture" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-14 border-t border-[var(--border-card)]">
+          <div className="max-w-2xl mb-8 space-y-1.5">
+            <div className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase oqx-grad-gold inline-block">
               {t.arch.eyebrow}
             </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold t-primary">{t.arch.title}</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold oqx-grad-hero">{t.arch.title}</h2>
             <p className="text-sm sm:text-base t-secondary">{t.arch.subtitle}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {t.arch.items.map((item, idx) => (
-              <motion.div
-                key={idx}
-                whileHover={{ y: -4 }}
-                className="smart-card rounded-2xl p-6 space-y-4 flex flex-col justify-between"
-              >
-                <div className="space-y-4">
-                  <div className="w-14 h-14 rounded-2xl inset-panel flex items-center justify-center">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {t.arch.items.map((item, idx) => {
+              const topBorders = [
+                "border-t-2 border-t-amber-400/80",
+                "border-t-2 border-t-cyan-400/80",
+                "border-t-2 border-t-emerald-400/80",
+                "border-t-2 border-t-violet-400/80",
+              ];
+              return (
+                <motion.div
+                  key={idx}
+                  whileHover={{ y: -4 }}
+                  className={`smart-card rounded-2xl p-5 space-y-3.5 ${topBorders[idx % 4]}`}
+                >
+                  <div className="w-12 h-12 rounded-xl inset-panel flex items-center justify-center">
                     <ArchitectureIcon index={idx} />
                   </div>
-                  <h3 className="text-base font-extrabold t-primary">{item.title}</h3>
+                  <h3 className="text-base font-bold t-primary">{item.title}</h3>
                   <p className="text-xs sm:text-sm t-secondary leading-relaxed">{item.desc}</p>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              );
+            })}
           </div>
         </section>
 
         {/* =====================================================================
             4. HOW IT WORKS (3-STEP USER FLOW)
             ===================================================================== */}
-        <section id="how-it-works" className="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-t border-[var(--border-card)]">
-          <div className="max-w-2xl mb-10 space-y-2">
-            <div className="text-xs font-mono font-bold tracking-widest uppercase text-amber-400">
+        <section id="how-it-works" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-14 border-t border-[var(--border-card)]">
+          <div className="max-w-2xl mb-8 space-y-1.5">
+            <div className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase oqx-grad-cyber inline-block">
               {t.how.eyebrow}
             </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold t-primary">{t.how.title}</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold oqx-grad-hero">{t.how.title}</h2>
             <p className="text-sm sm:text-base t-secondary">{t.how.subtitle}</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {t.how.steps.map((s, idx) => (
               <motion.div
                 key={idx}
                 whileHover={{ y: -4 }}
-                className="smart-card rounded-2xl p-6 space-y-4"
+                className="smart-card rounded-2xl p-5 space-y-3.5 border-t-2 border-t-cyan-400/60"
               >
                 <StepVisual index={idx} />
-                <div className="inline-block text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+                <div className="inline-block text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500/20 to-cyan-500/20 text-amber-300 border border-amber-400/35">
                   {s.step}
                 </div>
-                <h3 className="text-lg font-extrabold t-primary">{s.title}</h3>
+                <h3 className="text-lg font-bold t-primary">{s.title}</h3>
                 <p className="text-xs sm:text-sm t-secondary leading-relaxed">{s.desc}</p>
               </motion.div>
             ))}
@@ -1218,45 +1220,44 @@ export function OqxLanding({
         </section>
 
         {/* =====================================================================
-            5. ECOSYSTEM LAYERS (CONCEPTUAL OVERVIEW ONLY)
+            5. ECOSYSTEM LAYERS (LUXURY 2×2 BENTO GRID — CONCEPTUAL ONLY)
             ===================================================================== */}
-        <section id="ecosystem" className="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-t border-[var(--border-card)]">
-          <div className="max-w-3xl mb-10 space-y-2">
-            <div className="text-xs font-mono font-bold tracking-widest uppercase text-cyan-400">
+        <section id="ecosystem" className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-14 border-t border-[var(--border-card)]">
+          <div className="max-w-3xl mb-8 space-y-1.5">
+            <div className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase oqx-grad-gold inline-block">
               {t.layers.eyebrow}
             </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold t-primary">{t.layers.title}</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold oqx-grad-hero">{t.layers.title}</h2>
             <p className="text-sm sm:text-base t-secondary">{t.layers.subtitle}</p>
           </div>
 
-          <div className="smart-card rounded-2xl overflow-hidden">
-            <div className="hidden md:grid grid-cols-12 gap-4 px-6 py-3.5 border-b border-[var(--border-card)] text-[11px] font-mono font-bold uppercase tracking-wider t-muted inset-panel">
-              <div className="col-span-4">{t.layers.colLayer}</div>
-              <div className="col-span-6">{t.layers.colRole}</div>
-              <div className="col-span-2 text-right">{t.layers.colVis}</div>
-            </div>
-
-            <div className="divide-y divide-[var(--border-card)]">
-              {t.layers.rows.map((row, idx) => (
-                <div
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {t.layers.rows.map((row, idx) => {
+              const accents = [
+                "border-l-4 border-l-cyan-400",
+                "border-l-4 border-l-amber-400",
+                "border-l-4 border-l-emerald-400",
+                "border-l-4 border-l-violet-400",
+              ];
+              return (
+                <motion.div
                   key={idx}
-                  className="grid grid-cols-1 md:grid-cols-12 gap-4 px-6 py-5 items-center hover:bg-cyan-500/5 transition"
+                  whileHover={{ y: -3 }}
+                  className={`smart-card rounded-2xl p-5 flex items-start gap-4 ${accents[idx % 4]}`}
                 >
-                  <div className="md:col-span-4 flex items-center gap-3.5">
-                    <LayerVisual index={idx} />
-                    <span className="font-extrabold text-sm sm:text-base t-primary">{row.name}</span>
+                  <LayerVisual index={idx} />
+                  <div className="flex-1 min-w-0 space-y-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="font-bold text-base t-primary">{row.name}</h3>
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-500/12 text-cyan-300 border border-cyan-400/30">
+                        {row.visibility}
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm t-secondary leading-relaxed">{row.role}</p>
                   </div>
-                  <div className="md:col-span-6 text-xs sm:text-sm t-secondary leading-relaxed">
-                    {row.role}
-                  </div>
-                  <div className="md:col-span-2 md:text-right">
-                    <span className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-mono font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
-                      {row.visibility}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
+                </motion.div>
+              );
+            })}
           </div>
         </section>
 
