@@ -833,10 +833,36 @@ export function OqxLanding({
       </div>
 
       {/* =====================================================================
-          1. NAVIGATION BAR (HEADER)
+          0. BTITAN-STYLE LIVE ON-CHAIN ACTIVITY TICKER (TOP STRIP)
           ===================================================================== */}
-      <header className="sticky top-0 z-40 app-header">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div className="relative z-40 w-full bg-[#0c1228]/95 border-b border-white/10 py-2 overflow-hidden text-[11px] font-mono tracking-[0.14em] uppercase text-slate-300">
+        <div className="animate-marquee flex items-center gap-10 px-4">
+          {[
+            `◆ OQX NETWORK LIVE ON BNB SMART CHAIN (BEP-20)`,
+            `◆ GENESIS ID OQX123456 VERIFIED ON-CHAIN`,
+            `◆ ${totalParticipants} ACTIVE ON-CHAIN PARTICIPANTS`,
+            `◆ CONTRACT ${shortAddr(PROTOCOL_ADDRESS)} VERIFIED`,
+            `◆ 100% NON-CUSTODIAL SMART PROTOCOL`,
+            ...(activityFeed.slice(0, 4).map(
+              (ev) => `◆ ${shortAddr(ev.wallet)} • ${ev.eventLabel.toUpperCase()}`
+            )),
+            `◆ OQX NETWORK LIVE ON BNB SMART CHAIN (BEP-20)`,
+            `◆ GENESIS ID OQX123456 VERIFIED ON-CHAIN`,
+            `◆ ${totalParticipants} ACTIVE ON-CHAIN PARTICIPANTS`,
+            `◆ CONTRACT ${shortAddr(PROTOCOL_ADDRESS)} VERIFIED`,
+          ].map((item, idx) => (
+            <span key={idx} className="whitespace-nowrap text-sky-200/90 font-semibold">
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* =====================================================================
+          1. BTITAN-STYLE FLOATING PILL NAVIGATION BAR (BELOW TOP TICKER)
+          ===================================================================== */}
+      <header className="sticky top-3 z-40 px-3 sm:px-6 pt-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 rounded-full app-header border border-sky-300/25 shadow-[0_14px_38px_-12px_rgba(7,13,34,0.75)] flex items-center justify-between gap-3">
           {/* Brand Logo: OQX */}
           <a href="#top" className="flex items-center gap-2.5 shrink-0">
             <OqxLogoMark size={36} />
@@ -1008,22 +1034,9 @@ export function OqxLanding({
                 )}
               </h1>
 
-              <p className="text-sm sm:text-base lg:text-lg t-secondary leading-relaxed max-w-2xl">
+              <p className="font-editorial italic text-lg sm:text-xl lg:text-[22px] font-medium tracking-wide leading-relaxed max-w-2xl pl-4 border-l-2 border-amber-400/80 t-secondary">
                 {t.hero.subtitle}
               </p>
-
-              {/* Quick Feature Pills */}
-              <div className="flex flex-wrap gap-2 text-[11px] font-mono font-bold">
-                <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
-                  ✓ 100% Non-Custodial
-                </span>
-                <span className="px-3 py-1 rounded-full bg-white/5 border border-white/15 t-primary">
-                  ✓ Instant Smart-Contract Settlement
-                </span>
-                <span className="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300">
-                  ✓ Zero Central Custody
-                </span>
-              </div>
 
               {/* Hero CTAs */}
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">

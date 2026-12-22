@@ -60,6 +60,10 @@ html {
     font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
     letter-spacing: -0.03em;
   }
+
+  .font-editorial {
+    font-family: var(--font-accent), Georgia, serif;
+  }
 }
 
 /* Vibrant Bold Red × Electric Blue × Gold Light-Reflection Gradients */
