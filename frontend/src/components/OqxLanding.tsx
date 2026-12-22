@@ -918,7 +918,7 @@ export function OqxLanding({
           1. FLOATING PILL NAVIGATION BAR (TIGHT GAP BELOW TOP TICKER)
           ===================================================================== */}
       <header className="sticky top-1.5 z-40 px-3 sm:px-6 pt-1.5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 rounded-full app-header border border-sky-300/25 shadow-[0_14px_38px_-12px_rgba(7,13,34,0.75)] flex items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 rounded-full oqx-nav-pill flex items-center justify-between gap-3">
           {/* Brand Logo: OQX */}
           <a href="#top" className="flex items-center gap-2.5 shrink-0">
             <OqxLogoMark size={36} />
