@@ -462,7 +462,7 @@ function OqxHeroCoreVisual({
       />
 
       {/* Counter-Rotating Light-Reflection Orbital Rings */}
-      <div className="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
+      <div className="relative w-56 h-56 sm:w-80 sm:h-80 flex items-center justify-center">
         {/* Outer Prismatic Ring */}
         <div
           className="absolute inset-0 rounded-full p-[2px] animate-spin-slow opacity-90"
@@ -500,7 +500,7 @@ function OqxHeroCoreVisual({
           transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
           className="relative z-10 flex flex-col items-center justify-center text-center px-4"
         >
-          <div className="font-sans font-extrabold text-[72px] sm:text-[90px] leading-none tracking-[-0.03em] oqx-monument-text">
+          <div className="font-sans font-extrabold text-[62px] sm:text-[90px] leading-none tracking-[-0.03em] oqx-monument-text">
             OQX
           </div>
 
@@ -1053,7 +1053,7 @@ export function OqxLanding({
     : `https://testnet.bscscan.com/address/${PROTOCOL_ADDRESS}`;
 
   return (
-    <div className="min-h-screen relative t-primary bg-dotted-mesh">
+    <div className="min-h-screen w-full max-w-[100vw] overflow-x-clip relative t-primary bg-dotted-mesh">
       <SpaceCoinsBackdrop />
 
       {/* =====================================================================
@@ -1085,20 +1085,20 @@ export function OqxLanding({
       {/* =====================================================================
           1. FLOATING PILL NAVIGATION BAR (TIGHT GAP BELOW TOP TICKER)
           ===================================================================== */}
-      <header className="sticky top-1.5 z-40 px-3 sm:px-6 pt-1.5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 rounded-full oqx-nav-pill flex items-center justify-between gap-3">
+      <header className="sticky top-1.5 z-40 px-2.5 sm:px-6 pt-1.5 w-full">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-2.5 rounded-full oqx-nav-pill flex items-center justify-between gap-2 min-w-0">
           {/* Brand Logo: OQX */}
-          <a href="#top" className="flex items-center gap-2.5 shrink-0">
-            <OqxLogoMark size={36} />
+          <a href="#top" className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <OqxLogoMark size={32} />
             <div className="leading-tight">
-              <div className="text-lg font-extrabold tracking-wider t-primary flex items-center gap-1.5">
+              <div className="text-base sm:text-lg font-extrabold tracking-wider t-primary flex items-center gap-1.5">
                 OQX
                 <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-[#00FFA3] border border-emerald-500/30">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#00FFA3] animate-pulse" />
                   BEP-20 Live
                 </span>
               </div>
-              <div className="text-[10px] font-semibold tracking-widest uppercase t-muted">
+              <div className="hidden sm:block text-[10px] font-semibold tracking-widest uppercase t-muted">
                 One Quest Xperience
               </div>
             </div>
@@ -1124,7 +1124,7 @@ export function OqxLanding({
           </nav>
 
           {/* Right-Side Actions + EN/HI + Theme Toggle */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {/* Language Switcher EN / HI */}
             <div className="hidden sm:flex items-center rounded-xl inset-panel p-0.5 text-xs font-bold">
               <button
@@ -1150,13 +1150,13 @@ export function OqxLanding({
             {/* Single Primary CTA: Connect Wallet (Auto-routes to Dashboard if registered, else Register) */}
             <button
               onClick={handlePrimaryConnectClick}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 border border-sky-400/45 text-white font-bold text-xs shadow-[0_6px_18px_-6px_rgba(37,99,235,0.65)] transition"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-blue-600 hover:bg-blue-500 border border-sky-400/45 text-white font-bold text-[11px] sm:text-xs whitespace-nowrap shadow-[0_6px_18px_-6px_rgba(37,99,235,0.65)] transition"
             >
-              <Wallet className="w-3.5 h-3.5" />
+              <Wallet className="w-3.5 h-3.5 shrink-0" />
               {isConnected && isConnectedRegistered
                 ? `${t.nav.enterDashboard}${connectedUserId ? ` (${formatOqxId(connectedUserId)})` : ""}`
                 : isConnected
-                ? `Complete Register (${shortAddr(connectedAddress)})`
+                ? shortAddr(connectedAddress)
                 : t.nav.connect}
             </button>
 
@@ -1243,12 +1243,12 @@ export function OqxLanding({
               transition={{ duration: 0.4 }}
               className="lg:col-span-7 space-y-5 pt-2 sm:pt-4"
             >
-              <h1 className="relative z-10 text-[30px] sm:text-[42px] lg:text-[50px] xl:text-[56px] font-extrabold tracking-tight leading-[1.12] drop-shadow-[0_4px_20px_rgba(7,10,26,0.95)]">
+              <h1 className="relative z-10 text-[25px] sm:text-[42px] lg:text-[50px] xl:text-[56px] font-extrabold tracking-tight leading-[1.14] drop-shadow-[0_4px_20px_rgba(7,10,26,0.95)]">
                 {lang === "en" ? (
                   <>
-                    <span className="block sm:whitespace-nowrap t-primary">Own Your Ecosystem.</span>
-                    <span className="block sm:whitespace-nowrap oqx-line-mix">Verified On-Chain.</span>
-                    <span className="block sm:whitespace-nowrap oqx-line-emerald">Built For Global Freedom.</span>
+                    <span className="block whitespace-nowrap t-primary">Own Your Ecosystem.</span>
+                    <span className="block whitespace-nowrap oqx-line-mix">Verified On-Chain.</span>
+                    <span className="block whitespace-nowrap oqx-line-emerald">Built For Global Freedom.</span>
                   </>
                 ) : (
                   <>
