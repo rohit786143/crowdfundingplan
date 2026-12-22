@@ -1053,13 +1053,13 @@ export function OqxLanding({
     : `https://testnet.bscscan.com/address/${PROTOCOL_ADDRESS}`;
 
   return (
-    <div className="min-h-screen w-full max-w-[100vw] overflow-x-clip relative t-primary bg-dotted-mesh">
+    <div className="min-h-screen w-full max-w-[100vw] overflow-x-clip relative t-primary">
       <SpaceCoinsBackdrop />
 
       {/* =====================================================================
           0. BTITAN-STYLE LIVE ON-CHAIN ACTIVITY TICKER (TOP STRIP)
           ===================================================================== */}
-      <div className="relative z-40 w-full bg-[#0c1228]/95 border-b border-white/10 py-2 overflow-hidden text-[11px] font-mono tracking-[0.14em] uppercase text-slate-300">
+      <div className="relative z-40 w-full bg-[#05020a]/95 border-b border-purple-400/15 py-2 overflow-hidden text-[11px] font-mono tracking-[0.14em] uppercase text-purple-200/80">
         <div className="animate-marquee flex items-center gap-10 px-4">
           {[
             `◆ OQX NETWORK LIVE ON BNB SMART CHAIN (BEP-20)`,
