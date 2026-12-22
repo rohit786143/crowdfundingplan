@@ -1243,28 +1243,70 @@ export function OqxLanding({
               transition={{ duration: 0.4 }}
               className="lg:col-span-7 space-y-5 pt-2 sm:pt-4"
             >
-              {/* Clean Bold Outfit Display Hero Headline (Perfect Proportions, Zero Clipping) */}
-              <h1 className="relative z-10 font-display font-extrabold tracking-tight leading-[1.08] drop-shadow-[0_6px_22px_rgba(7,10,26,0.92)]">
-                {lang === "en" ? (
-                  <>
-                    <span className="block text-[34px] sm:text-[50px] lg:text-[58px] xl:text-[64px] t-primary">
-                      Own Your Ecosystem.
-                    </span>
-                    <span className="block text-[34px] sm:text-[50px] lg:text-[58px] xl:text-[64px] oqx-line-emerald">
-                      Verified On-Chain.
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <span className="block text-[32px] sm:text-[48px] lg:text-[56px] t-primary">
-                      अपना इकोसिस्टम।
-                    </span>
-                    <span className="block text-[32px] sm:text-[48px] lg:text-[56px] oqx-line-emerald">
-                      100% ऑन-चेन सत्यापित।
-                    </span>
-                  </>
-                )}
-              </h1>
+              {/* Signature Equal-Width Vertical Brand Graphic: O-N-E / Q-U-E-S-T / X-P-E-R-I-E-N-C-E */}
+              <div className="relative z-10 w-full max-w-[470px] flex items-stretch gap-3.5 sm:gap-5 py-1">
+                {/* Left Vertical Glowing Accent Pillar with 3 O-Q-X Nodes */}
+                <div className="relative flex flex-col items-center justify-between py-3 shrink-0" aria-hidden="true">
+                  <div className="absolute inset-y-2 w-[3px] rounded-full bg-gradient-to-b from-[#ff2e63] via-amber-400 to-[#00FFA3] shadow-[0_0_14px_rgba(56,189,248,0.6)]" />
+                  <span className="relative z-10 w-2.5 h-2.5 rounded-full bg-[#ff3b6b] ring-4 ring-[#ff3b6b]/25" />
+                  <span className="relative z-10 w-2.5 h-2.5 rounded-full bg-amber-400 ring-4 ring-amber-400/25" />
+                  <span className="relative z-10 w-2.5 h-2.5 rounded-full bg-[#00FFA3] ring-4 ring-emerald-400/25" />
+                </div>
+
+                {/* 3 Equal-Width Justified Stacked Brand Rows (O-Q-X vertical highlight) */}
+                <h1
+                  aria-label="One Quest Xperience"
+                  className="flex-1 font-display font-black uppercase leading-none select-none drop-shadow-[0_6px_22px_rgba(7,10,26,0.92)]"
+                >
+                  {/* Row 1: O N E */}
+                  <span className="flex items-center justify-between w-full text-[34px] sm:text-[50px] lg:text-[58px] pb-2 border-b border-white/10">
+                    {"ONE".split("").map((ch, i) => (
+                      <span
+                        key={i}
+                        className={
+                          i === 0
+                            ? "bg-gradient-to-b from-[#ff5c8a] to-[#ff2e63] bg-clip-text text-transparent drop-shadow-[0_0_16px_rgba(255,46,99,0.55)]"
+                            : "t-primary"
+                        }
+                      >
+                        {ch}
+                      </span>
+                    ))}
+                  </span>
+
+                  {/* Row 2: Q U E S T */}
+                  <span className="flex items-center justify-between w-full text-[34px] sm:text-[50px] lg:text-[58px] py-2 border-b border-white/10">
+                    {"QUEST".split("").map((ch, i) => (
+                      <span
+                        key={i}
+                        className={
+                          i === 0
+                            ? "bg-gradient-to-b from-amber-200 to-amber-500 bg-clip-text text-transparent drop-shadow-[0_0_16px_rgba(251,191,36,0.55)]"
+                            : "bg-gradient-to-b from-white via-sky-200 to-sky-400 bg-clip-text text-transparent"
+                        }
+                      >
+                        {ch}
+                      </span>
+                    ))}
+                  </span>
+
+                  {/* Row 3: X P E R I E N C E */}
+                  <span className="flex items-center justify-between w-full text-[34px] sm:text-[50px] lg:text-[58px] pt-2">
+                    {"XPERIENCE".split("").map((ch, i) => (
+                      <span
+                        key={i}
+                        className={
+                          i === 0
+                            ? "bg-gradient-to-b from-[#6ee7b7] to-[#10b981] bg-clip-text text-transparent drop-shadow-[0_0_16px_rgba(16,185,129,0.6)]"
+                            : "oqx-line-emerald"
+                        }
+                      >
+                        {ch}
+                      </span>
+                    ))}
+                  </span>
+                </h1>
+              </div>
 
               {/* Short Crisp 1-Line Subtitle */}
               <p className="relative z-10 font-sans text-base sm:text-lg lg:text-xl font-medium leading-relaxed max-w-xl t-secondary">
