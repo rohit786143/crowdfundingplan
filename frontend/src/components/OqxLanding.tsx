@@ -451,16 +451,26 @@ function OqxHeroCoreVisual() {
   ];
 
   return (
-    <div className="relative w-full max-w-[340px] sm:max-w-[370px] mx-auto aspect-square flex items-center justify-center">
-      {/* Ambient Obsidian Cyan/Gold Glow */}
+    <div className="relative w-full max-w-[400px] mx-auto smart-card rounded-3xl p-4 sm:p-5 border border-cyan-400/35 overflow-hidden shadow-[0_20px_60px_-20px_rgba(34,211,238,0.35)]">
+      {/* Top Telemetry Bar inside Hero Core Card */}
+      <div className="relative z-10 flex items-center justify-between text-[10px] font-mono font-bold pb-2 mb-1 border-b border-cyan-400/20">
+        <span className="inline-flex items-center gap-1.5 text-[#00FFA3]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#00FFA3] animate-pulse" />
+          ON-CHAIN CORE ACTIVE
+        </span>
+        <span className="text-cyan-300">BEP-20 • 0% CUSTODY</span>
+      </div>
+
+      {/* Ambient Cyan/Gold Glow */}
       <div
-        className="absolute inset-8 rounded-full blur-3xl opacity-40 pointer-events-none"
+        className="absolute inset-6 rounded-full blur-3xl opacity-45 pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle at 35% 35%, rgba(34,211,238,0.45), rgba(245,158,11,0.22) 55%, transparent 75%)",
+            "radial-gradient(circle at 40% 40%, rgba(34,211,238,0.5), rgba(251,191,36,0.28) 55%, transparent 75%)",
         }}
       />
 
+      <div className="relative w-full aspect-square max-h-[305px] mx-auto flex items-center justify-center">
       <svg viewBox="0 0 400 400" className="w-full h-full relative z-10 overflow-visible">
         <defs>
           <linearGradient id="fiberCyan" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -578,6 +588,14 @@ function OqxHeroCoreVisual() {
           </text>
         </g>
       </svg>
+      </div>
+
+      {/* Bottom Live Protocol Tags */}
+      <div className="relative z-10 grid grid-cols-3 gap-1.5 pt-2 mt-1 border-t border-cyan-400/20 text-center text-[10px] font-mono font-bold">
+        <div className="py-1 rounded-lg bg-cyan-500/12 text-cyan-300">Immutable</div>
+        <div className="py-1 rounded-lg bg-emerald-500/12 text-[#00FFA3]">Verified</div>
+        <div className="py-1 rounded-lg bg-amber-500/12 text-amber-300">Non-Custodial</div>
+      </div>
     </div>
   );
 }
@@ -1018,27 +1036,49 @@ export function OqxLanding({
         {/* =====================================================================
             2. HERO SECTION (ABOVE THE FOLD) + TRUST STRIP
             ===================================================================== */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-10 sm:pt-6 sm:pb-12 lg:pt-8 lg:pb-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start lg:items-center">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-3 pb-10 sm:pt-4 sm:pb-12 lg:pt-5 lg:pb-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {/* Left Copy */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="lg:col-span-7 space-y-6"
+              transition={{ duration: 0.4 }}
+              className="lg:col-span-7 space-y-4 sm:space-y-5 pt-1"
             >
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full inset-panel border border-cyan-500/30 text-[11px] font-mono font-bold tracking-wide text-cyan-400">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full inset-panel border border-cyan-400/40 text-[11px] font-mono font-bold tracking-wide text-cyan-300 shadow-[0_0_18px_rgba(34,211,238,0.18)]">
                 <span className="w-2 h-2 rounded-full bg-[#00FFA3] animate-pulse" />
                 {t.hero.badge}
               </div>
 
               <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.08] t-primary">
-                {t.hero.title}
+                {lang === "en" ? (
+                  <>
+                    Own Your Ecosystem.{" "}
+                    <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-amber-300 bg-clip-text text-transparent">
+                      Verified Entirely On-Chain.
+                    </span>
+                  </>
+                ) : (
+                  t.hero.title
+                )}
               </h1>
 
-              <p className="text-base sm:text-lg t-secondary leading-relaxed max-w-2xl">
+              <p className="text-sm sm:text-base lg:text-lg t-secondary leading-relaxed max-w-2xl">
                 {t.hero.subtitle}
               </p>
+
+              {/* Quick Feature Pills */}
+              <div className="flex flex-wrap gap-2 text-[11px] font-mono font-bold">
+                <span className="px-3 py-1 rounded-full bg-cyan-500/12 border border-cyan-400/30 text-cyan-300">
+                  ✓ 100% Non-Custodial
+                </span>
+                <span className="px-3 py-1 rounded-full bg-emerald-500/12 border border-emerald-400/30 text-[#00FFA3]">
+                  ✓ Instant Smart-Contract Settlement
+                </span>
+                <span className="px-3 py-1 rounded-full bg-amber-500/12 border border-amber-400/30 text-amber-300">
+                  ✓ Zero Central Custody
+                </span>
+              </div>
 
               {/* Hero CTAs */}
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
@@ -1090,7 +1130,7 @@ export function OqxLanding({
           </div>
 
           {/* Trust Strip (Live On-Chain Indicators — No Payout Promises) */}
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div className="mt-7 lg:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div className="smart-card rounded-2xl p-4">
               <div className="text-[11px] font-bold uppercase tracking-wider t-muted">
                 {t.hero.trust.blockchainLabel}
