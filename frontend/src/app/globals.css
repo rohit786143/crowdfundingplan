@@ -76,10 +76,13 @@ html {
 
   h1,
   h2,
-  h3,
   .font-display {
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  h3 {
     font-family: var(--font-sans), system-ui, sans-serif;
-    letter-spacing: -0.025em;
   }
 }
 
