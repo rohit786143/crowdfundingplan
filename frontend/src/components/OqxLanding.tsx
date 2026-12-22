@@ -1332,49 +1332,123 @@ export function OqxLanding({
         </section>
 
         {/* =====================================================================
-            8. FREQUENTLY ASKED QUESTIONS (FRONT-END SAFE)
+            8. FREQUENTLY ASKED QUESTIONS (MODERN 2-COLUMN SPLIT LAYOUT)
             ===================================================================== */}
-        <section id="faq" className="max-w-4xl mx-auto px-4 sm:px-6 py-16 border-t border-[var(--border-card)]">
-          <div className="text-center mb-10 space-y-2">
-            <div className="text-xs font-mono font-bold tracking-widest uppercase text-cyan-400">
-              {t.faq.eyebrow}
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold t-primary">{t.faq.title}</h2>
-          </div>
-
-          <div className="space-y-3">
-            {t.faq.items.map((item, idx) => {
-              const isOpen = openFaq === idx;
-              return (
-                <div key={idx} className="smart-card rounded-2xl overflow-hidden">
-                  <button
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full px-6 py-4 text-left flex items-center justify-between gap-4"
-                  >
-                    <span className="font-bold text-sm sm:text-base t-primary">{item.q}</span>
-                    <ChevronDown
-                      className={`w-4 h-4 text-cyan-400 shrink-0 transition-transform ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="px-6 pb-5 text-xs sm:text-sm t-secondary leading-relaxed border-t border-[var(--border-card)] pt-3.5">
-                          {item.a}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+        <section id="faq" className="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16 border-t border-[var(--border-card)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* Left Sticky Header & Quick-Verify Card */}
+            <div className="lg:col-span-4 space-y-5 lg:sticky lg:top-28">
+              <div className="space-y-2">
+                <div className="text-[11px] font-mono font-bold tracking-[0.2em] uppercase oqx-grad-gold inline-block">
+                  {t.faq.eyebrow}
                 </div>
-              );
-            })}
+                <h2 className="text-2xl sm:text-4xl font-extrabold leading-tight oqx-grad-hero">
+                  {t.faq.title}
+                </h2>
+                <p className="text-xs sm:text-sm t-secondary leading-relaxed">
+                  {lang === "hi"
+                    ? "कनेक्ट करने से पहले OQX स्मार्ट कॉन्ट्रैक्ट, वॉलेट सुरक्षा और पारदर्शिता के बारे में सब कुछ जानें।"
+                    : "Clear, direct answers about self-custody, wallet support, and on-chain verification before you connect."}
+                </p>
+              </div>
+
+              <div className="smart-card rounded-2xl p-5 border-t-2 border-t-[#ff3b6b]/80 space-y-3.5">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff2e63]/25 to-[#2563eb]/25 border border-sky-400/35 flex items-center justify-center">
+                    <ShieldCheck className="w-4 h-4 text-sky-300" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-extrabold t-primary">Verify Everything On-Chain</div>
+                    <div className="text-[11px] font-mono t-muted">{shortAddr(PROTOCOL_ADDRESS)}</div>
+                  </div>
+                </div>
+                <div className="flex flex-col sm:flex-row lg:flex-col gap-2">
+                  <button
+                    onClick={handleOpenRegister}
+                    className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#ff2e63] via-[#f59e0b] to-[#2563eb] hover:brightness-110 text-white font-extrabold text-xs shadow-md transition flex items-center justify-center gap-1.5"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    {t.hero.primaryCta}
+                  </button>
+                  <a
+                    href={bscContractUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-full py-2.5 px-4 rounded-xl inset-panel hover:border-sky-400/60 t-primary font-bold text-xs transition flex items-center justify-center gap-1.5"
+                  >
+                    {t.hero.secondaryCta} <ArrowUpRight className="w-3.5 h-3.5 text-sky-400" />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Interactive Numbered Accordion Cards */}
+            <div className="lg:col-span-8 space-y-3.5">
+              {t.faq.items.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                const num = String(idx + 1).padStart(2, "0");
+                return (
+                  <motion.div
+                    key={idx}
+                    whileHover={{ y: -2 }}
+                    className={`smart-card rounded-2xl overflow-hidden transition-all ${
+                      isOpen
+                        ? "border-l-4 border-l-[#ff3b6b] ring-1 ring-sky-400/35 shadow-[0_18px_42px_-16px_rgba(37,99,235,0.45)]"
+                        : "border-l-4 border-l-transparent hover:border-l-sky-400/60"
+                    }`}
+                  >
+                    <button
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      className="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4"
+                    >
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <span
+                          className={`w-8 h-8 rounded-xl font-mono text-xs font-extrabold flex items-center justify-center shrink-0 transition ${
+                            isOpen
+                              ? "bg-gradient-to-br from-[#ff2e63] to-[#2563eb] text-white shadow-md"
+                              : "inset-panel text-sky-300"
+                          }`}
+                        >
+                          {num}
+                        </span>
+                        <span className="font-bold text-sm sm:text-base t-primary leading-snug">
+                          {item.q}
+                        </span>
+                      </div>
+
+                      <span
+                        className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition ${
+                          isOpen
+                            ? "bg-sky-500/20 text-sky-300 border border-sky-400/40"
+                            : "inset-panel t-secondary"
+                        }`}
+                      >
+                        <ChevronDown
+                          className={`w-4 h-4 transition-transform duration-300 ${
+                            isOpen ? "rotate-180" : ""
+                          }`}
+                        />
+                      </span>
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.22 }}
+                          className="overflow-hidden"
+                        >
+                          <div className="px-5 sm:px-6 pb-5 pt-1 pl-16 sm:pl-[4.25rem] text-xs sm:text-sm t-secondary leading-relaxed">
+                            {item.a}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
+                );
+              })}
+            </div>
           </div>
         </section>
 
