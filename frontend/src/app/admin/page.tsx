@@ -536,10 +536,10 @@ export default function AdminPanelPage() {
               </Link>
               <div>
                 <h1 className="font-extrabold text-base flex items-center gap-2">
-                  <ShieldCheck className="w-5 h-5 text-blue-500" />
-                  <span className="t-primary">Protocol Admin Command Center</span>
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <ShieldCheck className="w-5 h-5 text-cyan-400" />
+                  <span className="t-primary">OQX Admin Command Center</span>
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-[#00FFA3] border border-emerald-500/30">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#00FFA3] animate-pulse" />
                     {NETWORK_LABEL}
                   </span>
                 </h1>

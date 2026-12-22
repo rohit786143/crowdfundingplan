@@ -16,15 +16,15 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "BSC Protocol (BEP-20 Live) | $25 USDT Crowdfunding",
+  title: "OQX — One Quest Xperience | Decentralized Web3 Ecosystem on BNB Smart Chain",
   description:
-    "100% Decentralized Web3 Crypto Crowdfunding Protocol on BNB Smart Chain (BEP-20 USDT).",
+    "OQX (One Quest Xperience) is a non-custodial, smart-contract-driven Web3 community ecosystem on BNB Smart Chain (BEP20) designed for transparent participation and automated execution.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-theme="dark" className={`${outfit.variable} ${jetbrains.variable}`}>
-      <body className="min-h-screen font-sans antialiased selection:bg-blue-500/20 selection:text-blue-400 overflow-x-hidden">
+      <body className="min-h-screen font-sans antialiased selection:bg-cyan-500/20 selection:text-cyan-400 overflow-x-hidden">
         <Providers>{children}</Providers>
       </body>
     </html>

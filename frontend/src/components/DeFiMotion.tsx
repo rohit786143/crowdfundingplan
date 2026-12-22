@@ -207,7 +207,7 @@ export function AmbientBackground() {
  */
 export function CryptoTickerBar() {
   const items = [
-    { icon: Flame, text: "BSC BEP-20 SMART CONTRACT LIVE", color: "text-amber-400" },
+    { icon: Flame, text: "OQX NETWORK (ONE QUEST XPERIENCE) • BEP-20 SMART CONTRACT LIVE", color: "text-amber-400" },
     { icon: Coins, text: "$25 USDT ENTRY • $5 DIRECT + $10 7-GEN + $10 2×2 MATRIX", color: "text-emerald-400" },
     { icon: Zap, text: "CLAIM 5% MONO-LINE: 5 UP + 5 DOWN (0 DIRECTS REQUIRED)", color: "text-blue-400" },
     { icon: Globe, text: "2×2 MATRIX POTENTIAL: $6,594,360 NET PROFIT", color: "text-violet-400" },

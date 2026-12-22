@@ -58,11 +58,11 @@ import {
   AnimatedCounter,
   AmbientBackground,
   CryptoTickerBar,
-  CrowdfundingOrbitCore,
   RankEmblem3D,
   MatrixFlowVisual,
   ThemeToggleButton,
 } from "@/components/DeFiMotion";
+import { OqxLanding, type PublicActivityRow } from "@/components/OqxLanding";
 
 interface UserInfo {
   id: bigint;
@@ -228,6 +228,13 @@ function UserAppInner() {
   const [upgradeStepMsg, setUpgradeStepMsg] = useState<string>("");
   const [toast, setToast] = useState<{ type: "success" | "error" | "info"; msg: string } | null>(null);
   const [copied, setCopied] = useState(false);
+  const [totalParticipants, setTotalParticipants] = useState(0);
+  const [publicActivityFeed, setPublicActivityFeed] = useState<PublicActivityRow[]>([]);
+  const [isConnectedRegistered, setIsConnectedRegistered] = useState(false);
+  const [connectedUserId, setConnectedUserId] = useState<number | undefined>(undefined);
+  const [oqxModalOpen, setOqxModalOpen] = useState(false);
+  const [oqxModalTab, setOqxModalTab] = useState<"register" | "connect">("register");
+  const [justRegistered, setJustRegistered] = useState(false);
 
   // Always start every screen and tab switch cleanly at the top of the page
   useEffect(() => {
@@ -241,6 +248,7 @@ function UserAppInner() {
     if (ref && ref.trim()) {
       setSponsorInput(ref.trim());
       setAuthTab("register");
+      setOqxModalTab("register");
     }
   }, [searchParams]);
 
@@ -255,13 +263,23 @@ function UserAppInner() {
         })
         .then((info: any) => {
           if (info?.isRegistered) {
-            setSessionAddress(connectedWallet);
+            setIsConnectedRegistered(true);
+            setConnectedUserId(Number(info.id));
           } else {
+            setIsConnectedRegistered(false);
+            setConnectedUserId(undefined);
             setNextFreshAddress(connectedWallet);
             setAuthTab("register");
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          setIsConnectedRegistered(false);
+          setConnectedUserId(undefined);
+        });
+    } else {
+      setIsConnectedRegistered(false);
+      setConnectedUserId(undefined);
+      setJustRegistered(false);
     }
   }, [isConnected, connectedWallet]);
 
@@ -275,8 +293,46 @@ function UserAppInner() {
       const d = Number(dec);
       setDecimals(d);
       const total = Number(totalUsersRaw);
+      setTotalParticipants(total);
       const st = statsRaw as bigint[];
       setGlobalVolume(st[1] || 0n);
+
+      // Load public Live Activity Feed (OQX Blueprint Section 6 — zero payout figures)
+      fetchAllProtocolEvents()
+        .then((rawLogs) => {
+          const rows: PublicActivityRow[] = [];
+          for (const log of rawLogs as any[]) {
+            const ev = log.eventName;
+            const args = log.args || {};
+            if (ev === "UserRegistered") {
+              rows.push({
+                timestampUtc: `Block #${Number(log.blockNumber)}`,
+                wallet: String(args.user || "0x0000000000000000000000000000000000000000"),
+                eventLabel: "New Registration",
+                txHash: log.transactionHash,
+                blockNumber: log.blockNumber,
+              });
+            } else if (ev === "RankUpgraded") {
+              rows.push({
+                timestampUtc: `Block #${Number(log.blockNumber)}`,
+                wallet: String(args.user || "0x0000000000000000000000000000000000000000"),
+                eventLabel: "Tier Activation",
+                txHash: log.transactionHash,
+                blockNumber: log.blockNumber,
+              });
+            } else if (ev === "RoyaltyDistributed") {
+              rows.push({
+                timestampUtc: `Block #${Number(log.blockNumber)}`,
+                wallet: PROTOCOL_ADDRESS,
+                eventLabel: "NFT Milestone Unlocked",
+                txHash: log.transactionHash,
+                blockNumber: log.blockNumber,
+              });
+            }
+          }
+          setPublicActivityFeed(rows.reverse().slice(0, 10));
+        })
+        .catch(() => {});
 
       const list: RegisteredAccount[] = [];
       for (let i = 0; i < Math.min(total, 20); i++) {
@@ -786,14 +842,82 @@ function UserAppInner() {
 
   const handleRegister = async () => {
     const targetAddr = isConnected && connectedWallet ? connectedWallet : nextFreshAddress;
-    if (!targetAddr || !verifiedSponsor) return;
-    const ok = await sendTx(targetAddr, "Step 2: Registering $25 Plan", PROTOCOL_ADDRESS, PROTOCOL_ABI, "register", [
-      verifiedSponsor.address,
-    ]);
+    if (!targetAddr) {
+      setToast({ type: "error", msg: "Please connect your wallet (SafePal / Trust Wallet / MetaMask) first." });
+      return;
+    }
+    if (!verifiedSponsor) {
+      setToast({ type: "error", msg: "Please enter a valid Sponsor ID (e.g. 1001)." });
+      return;
+    }
+
+    // Auto-check allowance and approve 25 USDT seamlessly if needed
+    const entryWei = parseUsdt(25, decimals);
+    try {
+      const [bal, allow] = (await Promise.all([
+        publicClient.readContract({
+          address: USDT_ADDRESS,
+          abi: USDT_ABI,
+          functionName: "balanceOf",
+          args: [targetAddr],
+        }),
+        publicClient.readContract({
+          address: USDT_ADDRESS,
+          abi: USDT_ABI,
+          functionName: "allowance",
+          args: [targetAddr, PROTOCOL_ADDRESS],
+        }),
+      ])) as [bigint, bigint];
+
+      if (bal < entryWei) {
+        setToast({
+          type: "error",
+          msg: `Insufficient USDT balance ($${fmtUsdt(bal, decimals)}). Need $25.00 USDT to activate.`,
+        });
+        return;
+      }
+
+      if (allow < entryWei) {
+        const approved = await sendTx(
+          targetAddr,
+          "Step 1/2: Approving 25 USDT",
+          USDT_ADDRESS,
+          USDT_ABI,
+          "approve",
+          [PROTOCOL_ADDRESS, entryWei],
+          100_000n
+        );
+        if (!approved) return;
+        setFreshApproved(true);
+      }
+    } catch {
+      // Fallback: proceed to approve if read failed
+    }
+
+    const ok = await sendTx(
+      targetAddr,
+      "Step 2/2: Activating $25 On-Chain Entry",
+      PROTOCOL_ADDRESS,
+      PROTOCOL_ABI,
+      "register",
+      [verifiedSponsor.address],
+      650_000n
+    );
     if (ok) {
+      setJustRegistered(true);
+      setIsConnectedRegistered(true);
+      try {
+        const info: any = await publicClient.readContract({
+          address: PROTOCOL_ADDRESS,
+          abi: PROTOCOL_ABI,
+          functionName: "getUserInfo",
+          args: [targetAddr],
+        });
+        if (info?.id) setConnectedUserId(Number(info.id));
+      } catch {
+        // ignore
+      }
       await refreshDirectory();
-      setSessionAddress(targetAddr);
-      setActiveTab("home");
     }
   };
 
@@ -953,273 +1077,48 @@ function UserAppInner() {
 
   return (
     <div className="min-h-screen relative t-primary">
-      <AmbientBackground />
-      <CryptoTickerBar />
+      {sessionAddress && <AmbientBackground />}
+      {sessionAddress && <CryptoTickerBar />}
 
       {/* ================================================================ */}
-      {/*    SCREEN 1: CLEAN FORSAGE-STYLE INTERNATIONAL WEB3 PORTAL       */}
+      {/*    SCREEN 1: OQX PUBLIC LANDING PAGE (ZERO PAYOUT MATH)          */}
       {/* ================================================================ */}
       {!sessionAddress ? (
-        <div className="relative z-10">
-          <header className="sticky top-0 z-40 app-header">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white font-black text-sm shadow-md">
-                  $25
-                </div>
-                <div>
-                  <div className="font-extrabold text-sm sm:text-base flex items-center gap-2 t-primary">
-                    <span>BSC Protocol</span>
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                      {NETWORK_LABEL}
-                    </span>
-                  </div>
-                  <div className="text-[11px] t-secondary font-medium">100% Decentralized Smart Contract Protocol</div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <ThemeToggleButton />
-                <Link
-                  href="/admin"
-                  className="flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl inset-panel hover:border-blue-500 t-primary transition"
-                >
-                  <ShieldCheck className="w-3.5 h-3.5 text-blue-500" /> Admin
-                </Link>
-                <ConnectButton showBalance={false} chainStatus="icon" label="Connect Wallet" />
-              </div>
-            </div>
-          </header>
-
-          <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-            <AnimatePresence>
-              {toast && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  className={`px-4 py-3 rounded-xl border text-sm font-semibold flex items-center justify-between shadow-sm ${
-                    toast.type === "error"
-                      ? "bg-rose-500/15 border-rose-500/40 text-rose-400"
-                      : toast.type === "success"
-                      ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-400"
-                      : "bg-blue-500/15 border-blue-500/40 text-blue-400"
-                  }`}
-                >
-                  <span className="flex items-center gap-2">
-                    {toast.type === "error" ? <AlertCircle className="w-4 h-4 shrink-0" /> : <CheckCircle2 className="w-4 h-4 shrink-0" />}
-                    {toast.msg}
-                  </span>
-                  <button onClick={() => setToast(null)} className="text-xs underline ml-3">Dismiss</button>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="smart-card grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden"
-            >
-              <div className="lg:col-span-5 bg-gradient-to-br from-[#0F172A] via-[#131F3A] to-[#172554] p-7 sm:p-8 text-white flex flex-col justify-between space-y-6 border-b lg:border-b-0 lg:border-r border-slate-700/60">
-                <div className="space-y-4">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/35 text-blue-300">
-                    <Flame className="w-3.5 h-3.5 text-amber-400" /> Decentralized Web3 Protocol
-                  </span>
-                  <h1 className="text-2xl sm:text-3xl font-extrabold leading-tight text-white">
-                    Smart $25 USDT Decentralized Engine
-                  </h1>
-                  <CrowdfundingOrbitCore />
-                </div>
-
-                <div className="grid grid-cols-3 gap-2.5 text-center">
-                  <div className="p-2.5 rounded-xl bg-white/5 border border-slate-700/70">
-                    <div className="text-[10px] font-mono text-slate-400 uppercase">Volume</div>
-                    <div className="text-sm font-extrabold mt-0.5 text-white">
-                      <AnimatedCounter value={globalVolNum} prefix="$" decimals={0} />
-                    </div>
-                  </div>
-                  <div className="p-2.5 rounded-xl bg-white/5 border border-slate-700/70">
-                    <div className="text-[10px] font-mono text-slate-400 uppercase">Members</div>
-                    <div className="text-sm font-extrabold mt-0.5 text-emerald-400">
-                      <AnimatedCounter value={registeredList.length} decimals={0} />
-                    </div>
-                  </div>
-                  <div className="p-2.5 rounded-xl bg-white/5 border border-slate-700/70">
-                    <div className="text-[10px] font-mono text-slate-400 uppercase">Max Profit</div>
-                    <div className="text-sm font-extrabold font-mono mt-0.5 text-amber-400">$6.59M</div>
-                  </div>
-                </div>
-
-                <div className="space-y-2 pt-3 border-t border-slate-700/70">
-                  <div className="flex items-center justify-between text-[11px] text-slate-300">
-                    <span className="font-semibold">Registered IDs on Chain:</span>
-                    <button onClick={refreshDirectory} className="underline hover:text-white flex items-center gap-1">
-                      <RefreshCw className="w-3 h-3" /> Sync
-                    </button>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {registeredList.map((u) => (
-                      <button
-                        key={u.id}
-                        onClick={() => {
-                          setSessionAddress(u.address);
-                          setActiveTab("home");
-                        }}
-                        className="text-xs px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-blue-600 border border-slate-700 text-slate-100 font-mono transition"
-                      >
-                        #{u.id} ({RANK_TABLE[u.rank]?.name})
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="lg:col-span-7 p-7 sm:p-9 space-y-6">
-                <div className="inline-flex inset-panel p-1 rounded-xl w-full">
-                  <button
-                    onClick={() => setAuthTab("register")}
-                    className={`flex-1 py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition ${
-                      authTab === "register"
-                        ? "bg-blue-600 text-white shadow-sm"
-                        : "t-secondary hover:t-primary"
-                    }`}
-                  >
-                    <UserPlus className="w-4 h-4" /> Register ($25)
-                  </button>
-                  <button
-                    onClick={() => setAuthTab("login")}
-                    className={`flex-1 py-2.5 rounded-lg text-sm font-bold flex items-center justify-center gap-2 transition ${
-                      authTab === "login"
-                        ? "bg-blue-600 text-white shadow-sm"
-                        : "t-secondary hover:t-primary"
-                    }`}
-                  >
-                    <LogIn className="w-4 h-4" /> Login by ID
-                  </button>
-                </div>
-
-                {authTab === "register" ? (
-                  <div className="space-y-5">
-                    <div className="inset-panel rounded-xl p-4 text-xs space-y-2">
-                      <div className="flex flex-wrap items-center justify-between gap-2 t-secondary font-semibold">
-                        <span>{IS_LOCAL ? "Assigned Local Test Wallet" : "Connected BSC Wallet"}</span>
-                        {IS_LOCAL ? (
-                          <span className="text-emerald-500 font-mono font-bold">$50,000.00 USDT Ready</span>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={handleMintTestUsdt}
-                            disabled={loading || !isConnected}
-                            className="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-500 border border-emerald-500/35 font-mono font-bold text-[11px] disabled:opacity-45 transition"
-                          >
-                            + Mint $25,000 Test USDT
-                          </button>
-                        )}
-                      </div>
-                      <div className="font-mono font-bold t-primary break-all">
-                        {isConnected && connectedWallet
-                          ? `${connectedWallet} (Connected Wallet)`
-                          : IS_LOCAL
-                          ? nextFreshAddress || "No unused test wallets remaining"
-                          : "Click 'Connect Wallet' (top right) on BSC Testnet"}
-                      </div>
-                    </div>
-
-                    <div>
-                      <div className="flex items-center justify-between mb-1.5">
-                        <label className="text-xs font-bold t-primary">Sponsor ID or Wallet Address</label>
-                        <button onClick={() => setSponsorInput("1001")} className="text-xs font-bold text-blue-500 hover:underline">
-                          Use Root (#1001)
-                        </button>
-                      </div>
-                      <input
-                        value={sponsorInput}
-                        onChange={(e) => setSponsorInput(e.target.value)}
-                        placeholder="e.g. 1001 or 0x..."
-                        className="w-full inset-panel rounded-xl px-4 py-3 text-sm font-mono t-primary focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500"
-                      />
-                      {verifiedSponsor ? (
-                        <div className="mt-2 text-xs text-emerald-500 bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 flex items-center gap-1.5 font-semibold">
-                          <CheckCircle2 className="w-4 h-4 shrink-0" />
-                          Verified Sponsor: <b className="font-mono">ID #{verifiedSponsor.id}</b> ({shortAddr(verifiedSponsor.address)}) •{" "}
-                          {RANK_TABLE[verifiedSponsor.rank]?.name} • {verifiedSponsor.directs} Directs
-                        </div>
-                      ) : (
-                        <div className="mt-2 text-xs text-rose-500 font-semibold">Enter a valid Sponsor ID (default: 1001).</div>
-                      )}
-                    </div>
-
-                    <div className="grid grid-cols-3 gap-2.5 text-center text-xs">
-                      <div className="p-2.5 rounded-xl inset-panel border-emerald-500/35 font-semibold">
-                        <div className="font-mono font-extrabold text-sm text-emerald-500">$5</div>
-                        <div className="t-secondary">Direct</div>
-                      </div>
-                      <div className="p-2.5 rounded-xl inset-panel border-blue-500/35 font-semibold">
-                        <div className="font-mono font-extrabold text-sm text-blue-500">$10</div>
-                        <div className="t-secondary">7-Gen</div>
-                      </div>
-                      <div className="p-2.5 rounded-xl inset-panel border-amber-500/35 font-semibold">
-                        <div className="font-mono font-extrabold text-sm text-amber-500">$10</div>
-                        <div className="t-secondary">2×2 Matrix</div>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                      <motion.button
-                        whileTap={{ scale: 0.97 }}
-                        onClick={handleApprove25}
-                        disabled={loading || freshApproved || (!nextFreshAddress && !isConnected)}
-                        className={`py-3.5 px-4 rounded-xl text-sm font-bold flex items-center justify-center gap-2 transition ${
-                          freshApproved
-                            ? "bg-emerald-500/15 text-emerald-500 border border-emerald-500/40"
-                            : "bg-blue-600 hover:bg-blue-500 text-white shadow-md"
-                        }`}
-                      >
-                        {freshApproved ? <Check className="w-4 h-4" /> : "1."}
-                        {freshApproved ? "25 USDT Approved" : "Approve 25 USDT"}
-                      </motion.button>
-
-                      <motion.button
-                        whileTap={{ scale: 0.97 }}
-                        onClick={handleRegister}
-                        disabled={loading || !freshApproved || !verifiedSponsor}
-                        className="relative overflow-hidden shimmer-overlay py-3.5 px-4 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white disabled:opacity-40 flex items-center justify-center gap-2 shadow-md transition"
-                      >
-                        2. Activate ($25) <ArrowRight className="w-4 h-4" />
-                      </motion.button>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-5">
-                    <div>
-                      <label className="text-xs font-bold t-primary block mb-1.5">User ID or Wallet Address</label>
-                      <input
-                        value={loginInput}
-                        onChange={(e) => setLoginInput(e.target.value)}
-                        placeholder="e.g. 1001, 1002, or 0x..."
-                        className="w-full inset-panel rounded-xl px-4 py-3 text-sm font-mono t-primary focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500"
-                      />
-                    </div>
-                    <motion.button
-                      whileTap={{ scale: 0.98 }}
-                      onClick={handleLogin}
-                      className="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md transition"
-                    >
-                      <LogIn className="w-4 h-4" /> Open Dashboard
-                    </motion.button>
-                    <p className="text-xs t-secondary text-center">
-                      Enter <b className="font-mono text-blue-500">1001</b> for Genesis Root or click any live ID on the left panel.
-                    </p>
-                  </div>
-                )}
-              </div>
-            </motion.div>
-          </main>
-        </div>
+        <OqxLanding
+          totalParticipants={totalParticipants || registeredList.length}
+          activityFeed={publicActivityFeed}
+          isConnected={Boolean(isConnected)}
+          connectedAddress={connectedWallet}
+          isConnectedRegistered={isConnectedRegistered}
+          connectedUserId={connectedUserId}
+          sponsorInput={sponsorInput}
+          setSponsorInput={setSponsorInput}
+          loginIdInput={loginInput}
+          setLoginIdInput={setLoginInput}
+          loading={loading}
+          toast={toast}
+          setToast={setToast}
+          justRegistered={justRegistered}
+          onEnterDashboard={() => {
+            if (connectedWallet) {
+              setSessionAddress(connectedWallet);
+              setActiveTab("home");
+            }
+          }}
+          onRegister={handleRegister}
+          onLoginById={async () => {
+            await handleLogin();
+            setOqxModalOpen(false);
+          }}
+          onMintTestUsdt={handleMintTestUsdt}
+          modalOpen={oqxModalOpen}
+          setModalOpen={setOqxModalOpen}
+          modalTab={oqxModalTab}
+          setModalTab={setOqxModalTab}
+        />
       ) : (
         /* ================================================================ */
-        /*   SCREEN 2: FORSAGE-INSPIRED INTERNATIONAL WEB3 DASHBOARD        */
+        /*   SCREEN 2: OQX GATED MEMBER DASHBOARD                           */
         /* ================================================================ */
         <div className="relative z-10 pb-20">
           {/* Clean Institutional Sticky Top Header */}
@@ -1229,15 +1128,15 @@ function UserAppInner() {
               <div className="flex items-center gap-3">
                 <motion.div
                   whileHover={{ scale: 1.05 }}
-                  className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white font-black text-xs shadow-md"
+                  className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 via-sky-500 to-amber-500 flex items-center justify-center text-slate-950 font-black text-xs shadow-md"
                 >
-                  $25
+                  OQX
                 </motion.div>
                 <div>
                   <div className="font-extrabold text-sm sm:text-base tracking-tight flex items-center gap-2 t-primary">
-                    <span>BSC Protocol</span>
-                    <span className="inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span>OQX Network</span>
+                    <span className="inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-[#00FFA3] border border-emerald-500/30">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#00FFA3] animate-pulse" />
                       {NETWORK_LABEL}
                     </span>
                   </div>
@@ -2162,7 +2061,7 @@ export default function HomePage() {
     <Suspense
       fallback={
         <div className="min-h-screen flex items-center justify-center t-primary font-semibold">
-          Loading BSC Protocol...
+          Loading OQX Network...
         </div>
       }
     >
