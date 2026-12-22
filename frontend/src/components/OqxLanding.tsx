@@ -844,7 +844,7 @@ function SpaceCoinsBackdrop() {
             filter: c.glow,
             perspective: 800,
           }}
-          className="absolute opacity-45 sm:opacity-55 will-change-transform"
+          className="absolute opacity-[0.22] sm:opacity-[0.28] will-change-transform"
         >
           {c.img ? (
             <img
@@ -1180,12 +1180,12 @@ export function OqxLanding({
               transition={{ duration: 0.4 }}
               className="lg:col-span-7 space-y-5 pt-2 sm:pt-4"
             >
-              <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-extrabold tracking-tight leading-[1.08] t-primary">
+              <h1 className="relative z-10 text-[30px] sm:text-[42px] lg:text-[50px] xl:text-[56px] font-extrabold tracking-tight leading-[1.12] drop-shadow-[0_4px_20px_rgba(7,10,26,0.95)]">
                 {lang === "en" ? (
                   <>
-                    <span className="block t-primary">Own Your Ecosystem.</span>
-                    <span className="block oqx-line-mix">Verified On-Chain.</span>
-                    <span className="block oqx-line-emerald">Built For Global Freedom.</span>
+                    <span className="block sm:whitespace-nowrap t-primary">Own Your Ecosystem.</span>
+                    <span className="block sm:whitespace-nowrap oqx-line-mix">Verified On-Chain.</span>
+                    <span className="block sm:whitespace-nowrap oqx-line-emerald">Built For Global Freedom.</span>
                   </>
                 ) : (
                   <>
@@ -1196,7 +1196,7 @@ export function OqxLanding({
                 )}
               </h1>
 
-              <p className="font-sans text-lg sm:text-xl lg:text-[22px] font-medium leading-relaxed max-w-2xl t-secondary">
+              <p className="relative z-10 font-sans text-base sm:text-lg lg:text-xl font-medium leading-relaxed max-w-2xl oqx-subtitle drop-shadow-[0_2px_12px_rgba(7,10,26,0.95)]">
                 {t.hero.subtitle}
               </p>
 
