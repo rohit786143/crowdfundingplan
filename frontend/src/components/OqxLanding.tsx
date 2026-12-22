@@ -1329,25 +1329,41 @@ export function OqxLanding({
                   : "नॉन-कस्टोडियल BNB Smart Chain प्रोटोकॉल। शून्य केंद्रीकृत कस्टडी।"}
               </p>
 
-              {/* Hero CTAs */}
-              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
-                <button
+              {/* Modern Luxury Pill CTAs */}
+              <div className="relative z-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 pt-2">
+                <motion.button
+                  whileHover={{ y: -2, scale: 1.01 }}
+                  whileTap={{ scale: 0.98 }}
                   onClick={handleOpenRegister}
-                  className="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 border border-sky-400/50 text-white font-bold text-sm shadow-[0_10px_28px_-8px_rgba(37,99,235,0.7)] transition flex items-center justify-center gap-2"
+                  className="group relative overflow-hidden shimmer-overlay pl-6 pr-3 py-3 rounded-full bg-gradient-to-b from-[#3B82F6] via-[#2563EB] to-[#1D4ED8] text-white font-bold text-sm border border-sky-300/60 shadow-[0_12px_32px_-8px_rgba(37,99,235,0.85),inset_0_1px_1px_rgba(255,255,255,0.45)] transition flex items-center justify-between sm:justify-center gap-3.5"
                 >
-                  <Sparkles className="w-4 h-4" />
-                  {t.hero.primaryCta}
-                </button>
+                  <span className="inline-flex items-center gap-2 tracking-wide">
+                    <Sparkles className="w-4 h-4 text-amber-300" />
+                    {t.hero.primaryCta}
+                  </span>
+                  <span className="w-7 h-7 rounded-full bg-white/15 border border-white/25 flex items-center justify-center group-hover:translate-x-0.5 transition-transform">
+                    <ArrowUpRight className="w-3.5 h-3.5 text-white rotate-45" />
+                  </span>
+                </motion.button>
 
-                <a
+                <motion.a
+                  whileHover={{ y: -2, scale: 1.01 }}
+                  whileTap={{ scale: 0.98 }}
                   href={bscContractUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-5 py-3.5 rounded-xl bg-transparent hover:bg-white/5 border border-white/25 hover:border-white/50 t-primary font-medium text-sm transition flex items-center justify-center gap-2"
+                  className="group relative p-[1.5px] rounded-full bg-gradient-to-r from-[#ff3b6b]/70 via-amber-400/65 to-sky-400/80 shadow-[0_10px_28px_-12px_rgba(56,189,248,0.45)] transition"
                 >
-                  {t.hero.secondaryCta}
-                  <ArrowUpRight className="w-4 h-4 text-sky-400" />
-                </a>
+                  <span className="flex items-center justify-between sm:justify-center gap-3 pl-5 pr-3.5 py-2.5 rounded-full bg-[var(--bg-inset)]/95 group-hover:bg-[var(--bg-card)] backdrop-blur-xl t-primary font-semibold text-sm transition">
+                    <span className="inline-flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-[#00FFA3] animate-pulse" />
+                      {t.hero.secondaryCta}
+                    </span>
+                    <span className="w-7 h-7 rounded-full bg-white/5 border border-white/15 flex items-center justify-center group-hover:border-sky-400/60 transition">
+                      <ArrowUpRight className="w-3.5 h-3.5 text-sky-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </span>
+                  </span>
+                </motion.a>
               </div>
 
               {/* Connected Status Quick Banner (if already connected & registered) */}
