@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Syne, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Outfit, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 
-const syne = Syne({
+const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["700", "800"],
+  weight: ["600", "700", "800", "900"],
 });
 
 const jakarta = Plus_Jakarta_Sans({
@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       data-theme="dark"
-      className={`${syne.variable} ${jakarta.variable} ${jetbrains.variable}`}
+      className={`${outfit.variable} ${jakarta.variable} ${jetbrains.variable}`}
     >
       <body className="min-h-screen font-sans antialiased selection:bg-amber-400/25 selection:text-amber-300 overflow-x-hidden">
         <Providers>{children}</Providers>

@@ -1243,18 +1243,15 @@ export function OqxLanding({
               transition={{ duration: 0.4 }}
               className="lg:col-span-7 space-y-5 pt-2 sm:pt-4"
             >
-              {/* Bold Massive Syne Display Hero Headline (Minimal Words, Maximum Impact) */}
-              <h1 className="relative z-10 font-display font-extrabold uppercase tracking-tight leading-[1.02] drop-shadow-[0_6px_24px_rgba(7,10,26,0.95)]">
+              {/* Clean Bold Outfit Display Hero Headline (Perfect Proportions, Zero Clipping) */}
+              <h1 className="relative z-10 font-display font-extrabold tracking-tight leading-[1.08] drop-shadow-[0_6px_22px_rgba(7,10,26,0.92)]">
                 {lang === "en" ? (
                   <>
-                    <span className="block text-[38px] sm:text-[58px] lg:text-[68px] xl:text-[74px] t-primary">
-                      OWN YOUR
+                    <span className="block text-[34px] sm:text-[50px] lg:text-[58px] xl:text-[64px] t-primary">
+                      Own Your Ecosystem.
                     </span>
-                    <span className="block text-[38px] sm:text-[58px] lg:text-[68px] xl:text-[74px] oqx-line-mix">
-                      ECOSYSTEM.
-                    </span>
-                    <span className="block mt-1.5 text-[20px] sm:text-[30px] lg:text-[34px] tracking-[0.04em] oqx-line-emerald">
-                      100% VERIFIED ON-CHAIN.
+                    <span className="block text-[34px] sm:text-[50px] lg:text-[58px] xl:text-[64px] oqx-line-emerald">
+                      Verified On-Chain.
                     </span>
                   </>
                 ) : (
@@ -1262,15 +1259,15 @@ export function OqxLanding({
                     <span className="block text-[32px] sm:text-[48px] lg:text-[56px] t-primary">
                       अपना इकोसिस्टम।
                     </span>
-                    <span className="block text-[32px] sm:text-[48px] lg:text-[56px] oqx-line-mix">
-                      100% ऑन-चेन।
+                    <span className="block text-[32px] sm:text-[48px] lg:text-[56px] oqx-line-emerald">
+                      100% ऑन-चेन सत्यापित।
                     </span>
                   </>
                 )}
               </h1>
 
               {/* Short Crisp 1-Line Subtitle */}
-              <p className="relative z-10 font-sans text-base sm:text-lg font-medium leading-relaxed max-w-xl t-secondary">
+              <p className="relative z-10 font-sans text-base sm:text-lg lg:text-xl font-medium leading-relaxed max-w-xl t-secondary">
                 {lang === "en"
                   ? "Non-custodial BNB Smart Chain protocol. Zero central custody."
                   : "नॉन-कस्टोडियल BNB Smart Chain प्रोटोकॉल। शून्य केंद्रीकृत कस्टडी।"}
