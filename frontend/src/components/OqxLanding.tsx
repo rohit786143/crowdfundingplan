@@ -21,8 +21,6 @@ import {
   Sparkles,
   LogIn,
   Lock,
-  Copy,
-  Check,
 } from "lucide-react";
 import {
   PROTOCOL_ADDRESS,
@@ -409,22 +407,35 @@ const COPY = {
    CUSTOM 3D-STYLE VECTOR VISUALS (OQX BLUEPRINT SECTION 11 — ZERO CASH/COINS)
    ============================================================================ */
 
-function OqxLogoMark({ size = 34 }: { size?: number }) {
+function OqxLogoMark({ size = 36 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden="true">
-      <circle cx="20" cy="20" r="17.5" stroke="rgba(255,255,255,0.16)" strokeWidth="1" />
+      <defs>
+        <linearGradient id="oqxMarkGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#22D3EE" />
+          <stop offset="55%" stopColor="#0EA5E9" />
+          <stop offset="100%" stopColor="#F59E0B" />
+        </linearGradient>
+      </defs>
       <polygon
-        points="20,6 32,13 32,27 20,34 8,27 8,13"
-        fill="rgba(16,185,129,0.08)"
-        stroke="#10B981"
-        strokeWidth="1.6"
+        points="20,2 36,11 36,29 20,38 4,29 4,11"
+        fill="rgba(11,14,20,0.9)"
+        stroke="url(#oqxMarkGrad)"
+        strokeWidth="2.2"
       />
-      <circle cx="20" cy="20" r="3.5" fill="#10B981" />
+      <polygon
+        points="20,9 29,14.5 29,25.5 20,31 11,25.5 11,14.5"
+        fill="url(#oqxMarkGrad)"
+        fillOpacity="0.18"
+        stroke="#22D3EE"
+        strokeWidth="1.2"
+      />
+      <circle cx="20" cy="20" r="4.5" fill="url(#oqxMarkGrad)" />
     </svg>
   );
 }
 
-/** Institutional Protocol Telemetry Card (Hero Right Side — Live Proof) */
+/** Giant Animated 3D Metallic OQX Emblem with Red × Blue × Gold Light Reflections */
 function OqxHeroCoreVisual({
   totalParticipants,
   onOpenRegister,
@@ -434,103 +445,67 @@ function OqxHeroCoreVisual({
   onOpenRegister: () => void;
   bscContractUrl: string;
 }) {
-  const [copiedAddr, setCopiedAddr] = useState(false);
-
-  const handleCopyContract = () => {
-    if (typeof navigator !== "undefined") {
-      navigator.clipboard.writeText(PROTOCOL_ADDRESS);
-      setCopiedAddr(true);
-      setTimeout(() => setCopiedAddr(false), 1800);
-    }
-  };
-
   return (
-    <div className="w-full max-w-[440px] mx-auto smart-card rounded-2xl p-5 sm:p-6 space-y-5">
-      {/* Header: Minimal Hairline Orbital Mark + BEP-20 Chain Badge */}
-      <div className="flex items-center justify-between pb-4 border-b border-[var(--border-card)]">
-        <div className="flex items-center gap-3">
-          <div className="relative w-10 h-10 flex items-center justify-center">
-            <span className="absolute inset-0 rounded-full border border-dashed border-emerald-500/40 animate-spin-slow" />
-            <OqxLogoMark size={30} />
+    <div className="relative w-full max-w-[440px] mx-auto py-4 sm:py-6 flex flex-col items-center justify-center select-none">
+      {/* Bright Multi-Color Red / Blue / Gold Light-Reflection Aura */}
+      <motion.div
+        animate={{ scale: [1, 1.08, 1], opacity: [0.55, 0.78, 0.55] }}
+        transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute inset-0 rounded-full blur-3xl pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(circle at 30% 35%, rgba(255,46,99,0.52), rgba(37,99,235,0.48) 52%, rgba(251,191,36,0.28) 80%, transparent 92%)",
+        }}
+      />
+
+      {/* Counter-Rotating Light-Reflection Orbital Rings */}
+      <div className="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
+        {/* Outer Prismatic Ring */}
+        <div
+          className="absolute inset-0 rounded-full p-[2px] animate-spin-slow opacity-90"
+          style={{
+            background:
+              "conic-gradient(from 0deg, #ff2e63, #fbbf24, #38bdf8, #3b82f6, transparent 70%, #ff2e63)",
+          }}
+        >
+          <div className="w-full h-full rounded-full bg-[var(--bg-page)]/90 backdrop-blur-xl" />
+        </div>
+
+        {/* Inner Reverse-Spinning Light Ring */}
+        <div
+          className="absolute inset-4 rounded-full p-[1.5px] animate-spin-reverse opacity-85"
+          style={{
+            background:
+              "conic-gradient(from 180deg, #38bdf8, transparent 35%, #ff3b6b, #fbbf24, transparent 80%, #38bdf8)",
+          }}
+        >
+          <div className="w-full h-full rounded-full bg-gradient-to-br from-[#1d2d5c]/80 via-[#151e3d]/85 to-[#2b173c]/80 backdrop-blur-xl" />
+        </div>
+
+        {/* Orbiting Specular Light Nodes */}
+        <div className="absolute inset-0 animate-spin-slow pointer-events-none">
+          <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#ff3b6b] shadow-[0_0_18px_4px_rgba(255,59,107,0.85)]" />
+          <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#38bdf8] shadow-[0_0_18px_4px_rgba(56,189,248,0.85)]" />
+        </div>
+        <div className="absolute inset-4 animate-spin-reverse pointer-events-none">
+          <span className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-3 h-3 rounded-full bg-amber-300 shadow-[0_0_16px_4px_rgba(251,191,36,0.9)]" />
+        </div>
+
+        {/* CLEAN SINGLE-LAYER ANIMATED 3D OQX WORDMARK */}
+        <motion.div
+          animate={{ y: [0, -5, 0] }}
+          transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
+          className="relative z-10 flex flex-col items-center justify-center text-center px-4"
+        >
+          <div className="font-sans font-extrabold text-[72px] sm:text-[90px] leading-none tracking-[-0.03em] oqx-monument-text">
+            OQX
           </div>
-          <div>
-            <div className="text-sm font-bold t-primary tracking-tight">Protocol Telemetry</div>
-            <div className="text-xs t-muted">One Quest Xperience</div>
+
+          <div className="mt-3 text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.22em] uppercase text-slate-200/90">
+            ONE QUEST XPERIENCE
           </div>
-        </div>
-
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-medium text-emerald-400">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          BEP-20
-        </span>
+        </motion.div>
       </div>
-
-      {/* Verified Contract Address + 1-Click Copy */}
-      <div className="inset-panel rounded-xl p-3.5 space-y-2">
-        <div className="flex items-center justify-between text-xs">
-          <span className="t-muted font-medium">Smart Contract</span>
-          <a
-            href={`${bscContractUrl}#code`}
-            target="_blank"
-            rel="noreferrer"
-            className="text-emerald-400 hover:underline font-medium inline-flex items-center gap-1"
-          >
-            Source / Audit <ArrowUpRight className="w-3 h-3" />
-          </a>
-        </div>
-        <div className="flex items-center justify-between gap-2">
-          <span className="font-mono text-xs sm:text-sm font-semibold t-primary truncate">
-            {shortAddr(PROTOCOL_ADDRESS)}
-          </span>
-          <button
-            type="button"
-            onClick={handleCopyContract}
-            className="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-[var(--border-card)] text-[11px] font-medium t-primary inline-flex items-center gap-1 transition shrink-0"
-          >
-            {copiedAddr ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3 t-secondary" />}
-            {copiedAddr ? "Copied" : "Copy"}
-          </button>
-        </div>
-      </div>
-
-      {/* 1-Click Entry Preview Metrics */}
-      <div className="grid grid-cols-2 gap-3">
-        <div className="inset-panel rounded-xl p-3.5">
-          <div className="text-[11px] t-muted font-medium">Entry Activation</div>
-          <div className="font-mono text-base font-bold t-primary mt-1 tabular-nums">$25 USDT</div>
-        </div>
-        <div className="inset-panel rounded-xl p-3.5">
-          <div className="text-[11px] t-muted font-medium">On-Chain Members</div>
-          <div className="font-mono text-base font-bold text-emerald-400 mt-1 tabular-nums">
-            <AnimatedCounter value={totalParticipants} decimals={0} />
-          </div>
-        </div>
-      </div>
-
-      {/* Protocol Specs List */}
-      <div className="space-y-2 text-xs pt-1">
-        <div className="flex items-center justify-between py-1.5 border-b border-[var(--border-card)]">
-          <span className="t-muted">Custody Model</span>
-          <span className="font-medium t-primary">100% Non-Custodial</span>
-        </div>
-        <div className="flex items-center justify-between py-1.5 border-b border-[var(--border-card)]">
-          <span className="t-muted">Identity Standard</span>
-          <span className="font-mono font-semibold text-emerald-400">OQXxxxxxx</span>
-        </div>
-        <div className="flex items-center justify-between py-1.5">
-          <span className="t-muted">Settlement</span>
-          <span className="font-medium t-primary">Autonomous BEP-20</span>
-        </div>
-      </div>
-
-      {/* 1-Click Entry Action */}
-      <button
-        type="button"
-        onClick={onOpenRegister}
-        className="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#04110B] font-bold text-sm transition flex items-center justify-center gap-2"
-      >
-        Preview &amp; Activate ($25) <ArrowUpRight className="w-4 h-4" />
-      </button>
     </div>
   );
 }
@@ -726,6 +701,114 @@ contract CommunityProtocol is ReentrancyGuard {
 }
 
 /* ============================================================================
+   ANIMATED SPACE STARFIELD & FLOATING METALLIC CRYPTO COINS BACKDROP
+   ============================================================================ */
+function SpaceCoinsBackdrop() {
+  const stars = [
+    { top: "6%", left: "12%", size: 2, delay: 0 },
+    { top: "14%", left: "28%", size: 2.5, delay: 0.7 },
+    { top: "9%", left: "46%", size: 2, delay: 1.4 },
+    { top: "18%", left: "67%", size: 3, delay: 0.3 },
+    { top: "11%", left: "84%", size: 2, delay: 1.9 },
+    { top: "27%", left: "7%", size: 2.5, delay: 1.1 },
+    { top: "32%", left: "38%", size: 2, delay: 2.2 },
+    { top: "24%", left: "92%", size: 3, delay: 0.5 },
+    { top: "45%", left: "16%", size: 2, delay: 1.7 },
+    { top: "49%", left: "54%", size: 2.5, delay: 0.9 },
+    { top: "42%", left: "79%", size: 2, delay: 2.5 },
+    { top: "61%", left: "8%", size: 3, delay: 0.4 },
+    { top: "66%", left: "33%", size: 2, delay: 1.5 },
+    { top: "58%", left: "63%", size: 2.5, delay: 2.0 },
+    { top: "69%", left: "89%", size: 2, delay: 0.8 },
+    { top: "78%", left: "21%", size: 2.5, delay: 1.3 },
+    { top: "84%", left: "48%", size: 2, delay: 0.2 },
+    { top: "81%", left: "74%", size: 3, delay: 1.8 },
+    { top: "91%", left: "14%", size: 2, delay: 2.3 },
+    { top: "93%", left: "61%", size: 2.5, delay: 0.6 },
+    { top: "88%", left: "94%", size: 2, delay: 1.6 },
+    { top: "36%", left: "87%", size: 2, delay: 1.0 },
+    { top: "53%", left: "24%", size: 2.5, delay: 2.1 },
+    { top: "73%", left: "41%", size: 2, delay: 0.9 },
+  ];
+
+  const coins = [
+    { symbol: "₿", name: "BTC", top: "12%", left: "4%", size: 68, rim: "#F59E0B", face: "#B45309", dur: 15, dx: 26, dy: -22 },
+    { symbol: "Ξ", name: "ETH", top: "18%", left: "88%", size: 64, rim: "#94A3B8", face: "#334155", dur: 18, dx: -24, dy: 20 },
+    { symbol: "₮", name: "USDT", top: "48%", left: "3%", size: 62, rim: "#10B981", face: "#047857", dur: 16, dx: 22, dy: 24 },
+    { symbol: "◆", name: "BNB", top: "54%", left: "90%", size: 70, rim: "#FBBF24", face: "#92400E", dur: 19, dx: -28, dy: -18 },
+    { symbol: "◎", name: "SOL", top: "78%", left: "6%", size: 58, rim: "#38BDF8", face: "#1D4ED8", dur: 17, dx: 24, dy: -20 },
+    { symbol: "Ð", name: "DOGE", top: "80%", left: "86%", size: 60, rim: "#F59E0B", face: "#A16207", dur: 20, dx: -22, dy: 22 },
+    { symbol: "⬡", name: "POL", top: "33%", left: "48%", size: 50, rim: "#A78BFA", face: "#5B21B6", dur: 22, dx: 18, dy: -16 },
+    { symbol: "OQX", name: "OQX", top: "68%", left: "46%", size: 56, rim: "#38BDF8", face: "#0F172A", dur: 21, dx: -20, dy: 16 },
+  ];
+
+  return (
+    <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden select-none">
+      {/* Twinkling Deep-Space Stars */}
+      {stars.map((s, i) => (
+        <motion.span
+          key={i}
+          animate={{ opacity: [0.2, 0.95, 0.2], scale: [0.85, 1.25, 0.85] }}
+          transition={{ duration: 2.8 + (i % 4) * 0.7, repeat: Infinity, delay: s.delay, ease: "easeInOut" }}
+          style={{ top: s.top, left: s.left, width: s.size, height: s.size }}
+          className="absolute rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.85)]"
+        />
+      ))}
+
+      {/* Floating 3D Metallic Crypto Coins in Space */}
+      {coins.map((c, idx) => (
+        <motion.div
+          key={c.name}
+          animate={{
+            x: [0, c.dx, -c.dx * 0.6, 0],
+            y: [0, c.dy, -c.dy * 0.5, 0],
+            rotateY: [0, 28, -24, 0],
+            rotateZ: [0, idx % 2 === 0 ? 10 : -10, 0],
+          }}
+          transition={{
+            duration: c.dur,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          style={{
+            top: c.top,
+            left: c.left,
+            width: c.size,
+            height: c.size,
+            perspective: 700,
+          }}
+          className="absolute opacity-35 sm:opacity-45"
+        >
+          <svg viewBox="0 0 80 80" className="w-full h-full drop-shadow-[0_10px_22px_rgba(0,0,0,0.55)]">
+            <defs>
+              <radialGradient id={`coinFace-${idx}`} cx="32%" cy="28%" r="72%">
+                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.65" />
+                <stop offset="32%" stopColor={c.rim} />
+                <stop offset="100%" stopColor={c.face} />
+              </radialGradient>
+            </defs>
+            <circle cx="40" cy="40" r="37" fill={`url(#coinFace-${idx})`} stroke={c.rim} strokeWidth="2.5" />
+            <circle cx="40" cy="40" r="30" fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth="1.2" strokeDasharray="3 3" />
+            <circle cx="40" cy="40" r="24" fill="rgba(15,23,42,0.28)" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
+            <text
+              x="40"
+              y="46"
+              textAnchor="middle"
+              fill="#FFFFFF"
+              fontSize={c.symbol.length > 1 ? "15" : "24"}
+              fontWeight="800"
+              fontFamily="system-ui, sans-serif"
+            >
+              {c.symbol}
+            </text>
+          </svg>
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
+/* ============================================================================
    MAIN OQX PUBLIC LANDING PAGE COMPONENT
    ============================================================================ */
 export function OqxLanding({
@@ -803,28 +886,28 @@ export function OqxLanding({
 
   return (
     <div className="min-h-screen relative t-primary bg-dotted-mesh">
+      <SpaceCoinsBackdrop />
 
       {/* =====================================================================
-          0. HAIRLINE TOP TICKER (EXPLICIT TESTNET MODE WHEN ON TESTNET)
+          0. BTITAN-STYLE LIVE ON-CHAIN ACTIVITY TICKER (TOP STRIP)
           ===================================================================== */}
-      <div className="relative z-40 w-full bg-[#05070B] border-b border-white/[0.07] py-1.5 overflow-hidden text-[11px] text-slate-400">
+      <div className="relative z-40 w-full bg-[#0c1228]/95 border-b border-white/10 py-2 overflow-hidden text-[11px] font-mono tracking-[0.14em] uppercase text-slate-300">
         <div className="animate-marquee flex items-center gap-10 px-4">
           {[
-            IS_TESTNET
-              ? "TESTNET MODE • BNB SMART CHAIN TESTNET (CHAIN ID 97)"
-              : "MAINNET LIVE • BNB SMART CHAIN (BEP-20)",
-            `CONTRACT ${shortAddr(PROTOCOL_ADDRESS)}`,
-            `GENESIS ID OQX123456`,
-            `${totalParticipants} VERIFIED PARTICIPANTS`,
-            "100% NON-CUSTODIAL SMART PROTOCOL",
-            IS_TESTNET
-              ? "TESTNET MODE • BNB SMART CHAIN TESTNET (CHAIN ID 97)"
-              : "MAINNET LIVE • BNB SMART CHAIN (BEP-20)",
-            `CONTRACT ${shortAddr(PROTOCOL_ADDRESS)}`,
-            `GENESIS ID OQX123456`,
+            `◆ OQX NETWORK LIVE ON BNB SMART CHAIN (BEP-20)`,
+            `◆ GENESIS ID OQX123456 VERIFIED ON-CHAIN`,
+            `◆ ${totalParticipants} ACTIVE ON-CHAIN PARTICIPANTS`,
+            `◆ CONTRACT ${shortAddr(PROTOCOL_ADDRESS)} VERIFIED`,
+            `◆ 100% NON-CUSTODIAL SMART PROTOCOL`,
+            ...(activityFeed.slice(0, 4).map(
+              (ev) => `◆ ${shortAddr(ev.wallet)} • ${ev.eventLabel.toUpperCase()}`
+            )),
+            `◆ OQX NETWORK LIVE ON BNB SMART CHAIN (BEP-20)`,
+            `◆ GENESIS ID OQX123456 VERIFIED ON-CHAIN`,
+            `◆ ${totalParticipants} ACTIVE ON-CHAIN PARTICIPANTS`,
+            `◆ CONTRACT ${shortAddr(PROTOCOL_ADDRESS)} VERIFIED`,
           ].map((item, idx) => (
-            <span key={idx} className="whitespace-nowrap inline-flex items-center gap-2 font-mono text-[10.5px] tracking-wider">
-              <span className="w-1 h-1 rounded-full bg-emerald-400" />
+            <span key={idx} className="whitespace-nowrap text-sky-200/90 font-semibold">
               {item}
             </span>
           ))}
@@ -832,78 +915,96 @@ export function OqxLanding({
       </div>
 
       {/* =====================================================================
-          1. TRIMMED INSTITUTIONAL NAVBAR (4 LINKS + EN/HI + WALLET CHIP)
+          1. FLOATING PILL NAVIGATION BAR (TIGHT GAP BELOW TOP TICKER)
           ===================================================================== */}
-      <header className="sticky top-0 z-40 app-header">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <header className="sticky top-1.5 z-40 px-3 sm:px-6 pt-1.5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 rounded-full app-header border border-sky-300/25 shadow-[0_14px_38px_-12px_rgba(7,13,34,0.75)] flex items-center justify-between gap-3">
           {/* Brand Logo: OQX */}
           <a href="#top" className="flex items-center gap-2.5 shrink-0">
-            <OqxLogoMark size={32} />
+            <OqxLogoMark size={36} />
             <div className="leading-tight">
-              <div className="text-base font-bold tracking-tight t-primary">OQX</div>
-              <div className="text-[10px] font-medium tracking-widest uppercase t-muted">
+              <div className="text-lg font-extrabold tracking-wider t-primary flex items-center gap-1.5">
+                OQX
+                <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-[#00FFA3] border border-emerald-500/30">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#00FFA3] animate-pulse" />
+                  BEP-20 Live
+                </span>
+              </div>
+              <div className="text-[10px] font-semibold tracking-widest uppercase t-muted">
                 One Quest Xperience
               </div>
             </div>
           </a>
 
-          {/* Trimmed 4 Primary Menu Links */}
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium t-secondary">
-            <a href="#architecture" className="hover:text-emerald-400 transition">
+          {/* Primary Menu Links */}
+          <nav className="hidden lg:flex items-center gap-6 text-sm font-semibold t-secondary">
+            <a href="#architecture" className="hover:text-cyan-400 transition">
               {t.nav.architecture}
             </a>
-            <a href="#ecosystem" className="hover:text-emerald-400 transition">
+            <a href="#ecosystem" className="hover:text-cyan-400 transition">
               {t.nav.ecosystem}
             </a>
-            <a href="#how-it-works" className="hover:text-emerald-400 transition">
+            <a href="#how-it-works" className="hover:text-cyan-400 transition">
               {t.nav.howItWorks}
             </a>
-            <a href="#faq" className="hover:text-emerald-400 transition">
+            <a href="#transparency" className="hover:text-cyan-400 transition">
+              {t.nav.transparency}
+            </a>
+            <a href="#faq" className="hover:text-cyan-400 transition">
               {t.nav.faq}
             </a>
           </nav>
 
-          {/* Right-Side Actions: EN/HI + Wallet Chip (Light Toggle moved to Footer) */}
-          <div className="flex items-center gap-2.5">
+          {/* Right-Side Actions + EN/HI + Theme Toggle */}
+          <div className="flex items-center gap-2">
             {/* Language Switcher EN / HI */}
-            <div className="hidden sm:flex items-center rounded-lg inset-panel p-0.5 text-xs font-semibold">
+            <div className="hidden sm:flex items-center rounded-xl inset-panel p-0.5 text-xs font-bold">
               <button
                 onClick={() => setLang("en")}
-                className={`px-2.5 py-1 rounded-md transition ${
-                  lang === "en" ? "bg-emerald-500 text-[#04110B]" : "t-secondary hover:t-primary"
+                className={`px-2.5 py-1 rounded-lg transition ${
+                  lang === "en" ? "bg-cyan-500 text-slate-950" : "t-secondary hover:t-primary"
                 }`}
               >
                 EN
               </button>
               <button
                 onClick={() => setLang("hi")}
-                className={`px-2.5 py-1 rounded-md transition ${
-                  lang === "hi" ? "bg-emerald-500 text-[#04110B]" : "t-secondary hover:t-primary"
+                className={`px-2.5 py-1 rounded-lg transition ${
+                  lang === "hi" ? "bg-cyan-500 text-slate-950" : "t-secondary hover:t-primary"
                 }`}
               >
                 HI
               </button>
             </div>
 
-            {/* Primary Wallet Chip */}
+            <ThemeToggleButton />
+
+            {/* Secondary CTA: Register */}
+            <button
+              onClick={handleOpenRegister}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl inset-panel hover:border-amber-400/60 t-primary text-xs font-bold transition"
+            >
+              <UserPlus className="w-3.5 h-3.5 text-amber-400" />
+              {t.nav.register}
+            </button>
+
+            {/* Primary CTA: Connect Wallet / Enter Dashboard */}
             <button
               onClick={handlePrimaryConnectClick}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#04110B] font-bold text-xs transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 border border-sky-400/45 text-white font-bold text-xs shadow-[0_6px_18px_-6px_rgba(37,99,235,0.65)] transition"
             >
               <Wallet className="w-3.5 h-3.5" />
-              <span className={isConnected ? "font-mono" : ""}>
-                {isConnected && isConnectedRegistered
-                  ? `${t.nav.enterDashboard}${connectedUserId ? ` (${formatOqxId(connectedUserId)})` : ""}`
-                  : isConnected
-                  ? shortAddr(connectedAddress)
-                  : t.nav.connect}
-              </span>
+              {isConnected && isConnectedRegistered
+                ? `${t.nav.enterDashboard}${connectedUserId ? ` (${formatOqxId(connectedUserId)})` : ""}`
+                : isConnected
+                ? shortAddr(connectedAddress)
+                : t.nav.connect}
             </button>
 
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg inset-panel t-primary"
+              className="lg:hidden p-2 rounded-xl inset-panel t-primary"
               aria-label="Toggle Menu"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -973,19 +1074,18 @@ export function OqxLanding({
               transition={{ duration: 0.4 }}
               className="lg:col-span-7 space-y-5 pt-2 sm:pt-4"
             >
-              <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-bold tracking-tight leading-[1.08] t-primary">
+              <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-extrabold tracking-tight leading-[1.04] t-primary">
                 {lang === "en" ? (
                   <>
-                    Verifiable{" "}
-                    <span className="whitespace-nowrap text-emerald-400">On-Chain</span>{" "}
-                    Crowdfunding.
+                    Own Your Ecosystem.{" "}
+                    <span className="oqx-grad-cyber">Verified Entirely On-Chain.</span>
                   </>
                 ) : (
                   t.hero.title
                 )}
               </h1>
 
-              <p className="font-sans text-base sm:text-lg font-normal leading-relaxed max-w-xl t-secondary">
+              <p className="font-sans text-lg sm:text-xl lg:text-[22px] font-medium leading-relaxed max-w-2xl t-secondary">
                 {t.hero.subtitle}
               </p>
 
@@ -993,7 +1093,7 @@ export function OqxLanding({
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
                 <button
                   onClick={handleOpenRegister}
-                  className="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 border border-emerald-400/40 text-[#04110B] font-bold text-sm transition flex items-center justify-center gap-2"
+                  className="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 border border-sky-400/50 text-white font-bold text-sm shadow-[0_10px_28px_-8px_rgba(37,99,235,0.7)] transition flex items-center justify-center gap-2"
                 >
                   <Sparkles className="w-4 h-4" />
                   {t.hero.primaryCta}
@@ -1003,10 +1103,10 @@ export function OqxLanding({
                   href={bscContractUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-5 py-3.5 rounded-xl bg-transparent hover:bg-white/[0.04] border border-white/20 hover:border-emerald-500/50 t-primary font-medium text-sm transition flex items-center justify-center gap-2"
+                  className="px-5 py-3.5 rounded-xl bg-transparent hover:bg-white/5 border border-white/25 hover:border-white/50 t-primary font-medium text-sm transition flex items-center justify-center gap-2"
                 >
                   {t.hero.secondaryCta}
-                  <ArrowUpRight className="w-4 h-4 text-emerald-400" />
+                  <ArrowUpRight className="w-4 h-4 text-sky-400" />
                 </a>
               </div>
 
@@ -1058,25 +1158,47 @@ export function OqxLanding({
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {t.arch.items.map((item, idx) => {
               const archVisuals = [
-                { src: "/images/oqx-arch1-custody.jpg", tag: "Self-Custody" },
-                { src: "/images/oqx-arch2-immutable.jpg", tag: "Locked Code" },
-                { src: "/images/oqx-arch3-settlement.jpg", tag: "Instant BEP-20" },
-                { src: "/images/oqx-arch4-transparency.jpg", tag: "Open Ledger" },
+                {
+                  src: "/images/oqx-arch1-custody.jpg",
+                  tag: "SELF-CUSTODY",
+                  topBorder: "border-t-2 border-t-amber-400/90",
+                  tagColor: "text-amber-300 border-amber-400/40",
+                },
+                {
+                  src: "/images/oqx-arch2-immutable.jpg",
+                  tag: "LOCKED CODE",
+                  topBorder: "border-t-2 border-t-[#ff3b6b]/90",
+                  tagColor: "text-rose-300 border-rose-400/40",
+                },
+                {
+                  src: "/images/oqx-arch3-settlement.jpg",
+                  tag: "INSTANT BEP-20",
+                  topBorder: "border-t-2 border-t-sky-400/90",
+                  tagColor: "text-sky-300 border-sky-400/40",
+                },
+                {
+                  src: "/images/oqx-arch4-transparency.jpg",
+                  tag: "OPEN LEDGER",
+                  topBorder: "border-t-2 border-t-emerald-400/90",
+                  tagColor: "text-emerald-300 border-emerald-400/40",
+                },
               ][idx % 4];
               return (
                 <motion.div
                   key={idx}
-                  whileHover={{ y: -3 }}
-                  className="group/arch smart-card rounded-2xl p-4 space-y-3.5"
+                  whileHover={{ y: -5 }}
+                  className={`group/arch smart-card rounded-2xl p-4 space-y-3.5 ${archVisuals.topBorder}`}
                 >
-                  <div className="relative h-36 sm:h-40 rounded-xl overflow-hidden border border-white/[0.08] bg-[#090C13]">
+                  <div className="relative h-36 sm:h-40 rounded-xl overflow-hidden border border-white/15 bg-[#18244A]">
                     <img
                       src={archVisuals.src}
                       alt={item.title}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover/arch:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#070A10]/85 via-transparent to-transparent pointer-events-none" />
-                    <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-[#070A10]/85 backdrop-blur-md border border-emerald-500/30 text-[10px] font-medium text-emerald-400">
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#151E3D]/80 via-transparent to-transparent pointer-events-none" />
+                    <span
+                      className={`absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-[#0F172A]/80 backdrop-blur-md border text-[9.5px] font-mono font-bold tracking-wider ${archVisuals.tagColor}`}
+                    >
                       {archVisuals.tag}
                     </span>
                   </div>
@@ -1313,20 +1435,20 @@ export function OqxLanding({
                 </p>
               </div>
 
-              <div className="smart-card rounded-2xl p-5 space-y-3.5">
+              <div className="smart-card rounded-2xl p-5 border-t-2 border-t-[#ff3b6b]/80 space-y-3.5">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center">
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff2e63]/25 to-[#2563eb]/25 border border-sky-400/35 flex items-center justify-center">
+                    <ShieldCheck className="w-4 h-4 text-sky-300" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold t-primary">Verify Everything On-Chain</div>
+                    <div className="text-xs font-extrabold t-primary">Verify Everything On-Chain</div>
                     <div className="text-[11px] font-mono t-muted">{shortAddr(PROTOCOL_ADDRESS)}</div>
                   </div>
                 </div>
                 <div className="flex flex-col sm:flex-row lg:flex-col gap-2">
                   <button
                     onClick={handleOpenRegister}
-                    className="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#04110B] font-bold text-xs transition flex items-center justify-center gap-1.5"
+                    className="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 border border-sky-400/50 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-1.5"
                   >
                     <Sparkles className="w-3.5 h-3.5" />
                     {t.hero.primaryCta}
@@ -1335,24 +1457,27 @@ export function OqxLanding({
                     href={bscContractUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-full py-2.5 px-4 rounded-xl bg-transparent hover:bg-white/[0.04] border border-white/20 hover:border-emerald-500/50 t-primary font-medium text-xs transition flex items-center justify-center gap-1.5"
+                    className="w-full py-2.5 px-4 rounded-xl bg-transparent hover:bg-white/5 border border-white/25 hover:border-white/50 t-primary font-medium text-xs transition flex items-center justify-center gap-1.5"
                   >
-                    {t.hero.secondaryCta} <ArrowUpRight className="w-3.5 h-3.5 text-emerald-400" />
+                    {t.hero.secondaryCta} <ArrowUpRight className="w-3.5 h-3.5 text-sky-400" />
                   </a>
                 </div>
               </div>
             </div>
 
             {/* Right Interactive Numbered Accordion Cards */}
-            <div className="lg:col-span-8 space-y-3">
+            <div className="lg:col-span-8 space-y-3.5">
               {t.faq.items.map((item, idx) => {
                 const isOpen = openFaq === idx;
                 const num = String(idx + 1).padStart(2, "0");
                 return (
                   <motion.div
                     key={idx}
+                    whileHover={{ y: -2 }}
                     className={`smart-card rounded-2xl overflow-hidden transition-all ${
-                      isOpen ? "border-emerald-500/45" : ""
+                      isOpen
+                        ? "border-l-4 border-l-[#ff3b6b] ring-1 ring-sky-400/35 shadow-[0_18px_42px_-16px_rgba(37,99,235,0.45)]"
+                        : "border-l-4 border-l-transparent hover:border-l-sky-400/60"
                     }`}
                   >
                     <button
@@ -1361,10 +1486,10 @@ export function OqxLanding({
                     >
                       <div className="flex items-center gap-3.5 min-w-0">
                         <span
-                          className={`w-8 h-8 rounded-lg font-mono text-xs font-bold flex items-center justify-center shrink-0 transition ${
+                          className={`w-8 h-8 rounded-xl font-mono text-xs font-extrabold flex items-center justify-center shrink-0 transition ${
                             isOpen
-                              ? "bg-emerald-500 text-[#04110B]"
-                              : "inset-panel text-emerald-400"
+                              ? "bg-gradient-to-br from-[#ff2e63] to-[#2563eb] text-white shadow-md"
+                              : "inset-panel text-sky-300"
                           }`}
                         >
                           {num}
@@ -1377,7 +1502,7 @@ export function OqxLanding({
                       <span
                         className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition ${
                           isOpen
-                            ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
+                            ? "bg-sky-500/20 text-sky-300 border border-sky-400/40"
                             : "inset-panel t-secondary"
                         }`}
                       >
@@ -1500,12 +1625,9 @@ export function OqxLanding({
               {t.footer.disclaimerText}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 text-xs t-muted pt-3 border-t border-[var(--border-card)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs t-muted pt-2 border-t border-[var(--border-card)]">
               <span>{t.footer.copyright}</span>
-              <div className="flex items-center gap-3">
-                <span className="font-mono">BEP-20 • {shortAddr(PROTOCOL_ADDRESS)}</span>
-                <ThemeToggleButton />
-              </div>
+              <span className="font-mono">BNB Smart Chain (BEP-20) • {shortAddr(PROTOCOL_ADDRESS)}</span>
             </div>
           </div>
         </footer>
