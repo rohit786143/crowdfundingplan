@@ -49,9 +49,12 @@ import {
   TEST_POOL_ADDRESSES,
   RANK_TABLE,
   GEN_TABLE,
+  GENESIS_ID,
   fmtUsdt,
   parseUsdt,
   shortAddr,
+  formatOqxId,
+  parseOqxId,
   getNextRoyaltyCountdown,
 } from "@/lib/protocol";
 import {
@@ -177,8 +180,8 @@ function UserAppInner() {
   const [authTab, setAuthTab] = useState<"register" | "login">("register");
   const [activeTab, setActiveTab] = useState<TopTab>("home");
 
-  const [loginInput, setLoginInput] = useState("1001");
-  const [sponsorInput, setSponsorInput] = useState("1001");
+  const [loginInput, setLoginInput] = useState("OQX123456");
+  const [sponsorInput, setSponsorInput] = useState("OQX123456");
   const [verifiedSponsor, setVerifiedSponsor] = useState<{
     address: Address;
     id: number;
@@ -337,12 +340,11 @@ function UserAppInner() {
 
       const list: RegisteredAccount[] = [];
       for (let i = 0; i < Math.min(total, 20); i++) {
-        const id = 1001 + i;
         const addr = (await publicClient.readContract({
           address: PROTOCOL_ADDRESS,
           abi: PROTOCOL_ABI,
-          functionName: "idToAddress",
-          args: [BigInt(id)],
+          functionName: "userList",
+          args: [BigInt(i)],
         })) as Address;
         if (addr && addr !== "0x0000000000000000000000000000000000000000") {
           const info = (await publicClient.readContract({
@@ -352,7 +354,7 @@ function UserAppInner() {
             args: [addr],
           })) as UserInfo;
           list.push({
-            id,
+            id: Number(info.id),
             address: addr,
             rank: Number(info.currentRank),
             directs: Number(info.directCount),
@@ -410,14 +412,17 @@ function UserAppInner() {
         let addr: Address | null = null;
         if (isAddress(raw)) {
           addr = raw as Address;
-        } else if (/^\d+$/.test(raw)) {
-          const resolved = (await publicClient.readContract({
-            address: PROTOCOL_ADDRESS,
-            abi: PROTOCOL_ABI,
-            functionName: "idToAddress",
-            args: [BigInt(raw)],
-          })) as Address;
-          if (resolved && resolved !== "0x0000000000000000000000000000000000000000") addr = resolved;
+        } else {
+          const parsedId = parseOqxId(raw);
+          if (parsedId !== null) {
+            const resolved = (await publicClient.readContract({
+              address: PROTOCOL_ADDRESS,
+              abi: PROTOCOL_ABI,
+              functionName: "idToAddress",
+              args: [parsedId],
+            })) as Address;
+            if (resolved && resolved !== "0x0000000000000000000000000000000000000000") addr = resolved;
+          }
         }
         if (!addr) {
           if (!cancelled) setVerifiedSponsor(null);
@@ -539,7 +544,7 @@ function UserAppInner() {
       const idLabel = (addr?: string) => {
         if (!addr) return "Protocol";
         const found = addrToId.get(addr.toLowerCase());
-        return found ? `ID #${found} (${shortAddr(addr)})` : shortAddr(addr);
+        return found ? `${formatOqxId(found)} (${shortAddr(addr)})` : shortAddr(addr);
       };
 
       // Build personal per-stream income ledger for logged-in user
@@ -857,7 +862,7 @@ function UserAppInner() {
       return;
     }
     if (!verifiedSponsor) {
-      setToast({ type: "error", msg: "Please enter a valid Sponsor ID (e.g. 1001)." });
+      setToast({ type: "error", msg: "Please enter a valid Sponsor ID (e.g. OQX123456)." });
       return;
     }
 
@@ -937,17 +942,20 @@ function UserAppInner() {
     let addr: Address | null = null;
     if (isAddress(raw)) {
       addr = raw as Address;
-    } else if (/^\d+$/.test(raw)) {
-      const resolved = (await publicClient.readContract({
-        address: PROTOCOL_ADDRESS,
-        abi: PROTOCOL_ABI,
-        functionName: "idToAddress",
-        args: [BigInt(raw)],
-      })) as Address;
-      if (resolved && resolved !== "0x0000000000000000000000000000000000000000") addr = resolved;
+    } else {
+      const parsedId = parseOqxId(raw);
+      if (parsedId !== null) {
+        const resolved = (await publicClient.readContract({
+          address: PROTOCOL_ADDRESS,
+          abi: PROTOCOL_ABI,
+          functionName: "idToAddress",
+          args: [parsedId],
+        })) as Address;
+        if (resolved && resolved !== "0x0000000000000000000000000000000000000000") addr = resolved;
+      }
     }
     if (!addr) {
-      setToast({ type: "error", msg: "Account not found. Try 1001 (Genesis Root) or register a new user first." });
+      setToast({ type: "error", msg: "Account not found. Try OQX123456 (Genesis Root) or register a new user first." });
       return;
     }
     const info = (await publicClient.readContract({
@@ -1072,7 +1080,7 @@ function UserAppInner() {
   };
 
   const origin = typeof window !== "undefined" ? window.location.origin : "http://localhost:3000";
-  const refLink = userInfo?.isRegistered ? `${origin}/?ref=${Number(userInfo.id)}` : "";
+  const refLink = userInfo?.isRegistered ? `${origin}/?ref=${formatOqxId(userInfo.id)}` : "";
   const availableNum = toNum(userInfo?.claimableBalance, decimals);
   const totalEarnedNum = toNum(userInfo?.totalEarned, decimals);
   const walletBalNum = toNum(usdtBalance, decimals);
@@ -1154,7 +1162,7 @@ function UserAppInner() {
                     </span>
                   </div>
                   <div className="text-[11px] font-mono font-semibold t-secondary">
-                    ID #{userInfo ? Number(userInfo.id) : "..."} • {shortAddr(sessionAddress)}
+                    {userInfo ? formatOqxId(userInfo.id) : "OQX..."} • {shortAddr(sessionAddress)}
                   </div>
                 </div>
               </div>
@@ -1340,7 +1348,7 @@ function UserAppInner() {
                         <AnimatedCounter value={availableNum} prefix="$" />
                       </div>
                       <div className="text-[11px] font-medium t-secondary mt-1">
-                        {userInfo && Number(userInfo.id) === 1001 ? "Genesis: 100% Direct Cash" : "Min $5 • 24×7 Instant BEP-20"}
+                        {userInfo && Number(userInfo.id) === GENESIS_ID ? "Genesis: 100% Direct Cash" : "Min $5 • 24×7 Instant BEP-20"}
                       </div>
                     </div>
 
@@ -1392,8 +1400,8 @@ function UserAppInner() {
                             OQX On-Chain Member Identity
                           </div>
                           <div className="flex flex-wrap items-baseline gap-2.5">
-                            <span className="text-3xl sm:text-4xl font-black tracking-tight font-mono text-white">
-                              ID #{userInfo ? Number(userInfo.id) : "..."}
+                            <span className="text-2xl sm:text-4xl font-black tracking-tight font-mono text-white">
+                              {userInfo ? formatOqxId(userInfo.id) : "OQX..."}
                             </span>
                             <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40">
                               Rank {currentRankName}
@@ -1625,9 +1633,9 @@ function UserAppInner() {
                         </div>
                       </div>
 
-                      {userInfo && Number(userInfo.id) === 1001 ? (
+                      {userInfo && Number(userInfo.id) === GENESIS_ID ? (
                         <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-xs font-mono font-bold text-emerald-500 text-center">
-                          Genesis Root #1001: 100% Direct Cash (+${previewClaim.toFixed(2)}) • 0% Deductions
+                          Genesis Root OQX123456: 100% Direct Cash (+${previewClaim.toFixed(2)}) • 0% Deductions
                         </div>
                       ) : (
                         <div className="space-y-2 text-xs">
@@ -1654,7 +1662,7 @@ function UserAppInner() {
                         disabled={loading || previewClaim < 5}
                         className="relative overflow-hidden shimmer-overlay w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-md disabled:opacity-45 transition"
                       >
-                        {userInfo && Number(userInfo.id) === 1001
+                        {userInfo && Number(userInfo.id) === GENESIS_ID
                           ? `Claim 100% Cash • $${previewClaim.toFixed(2)}`
                           : `Claim USDT (75/10/5/5/5) • $${previewClaim.toFixed(2)}`}
                       </motion.button>
@@ -2077,9 +2085,9 @@ function UserAppInner() {
                 >
                   <div className="flex items-center justify-between gap-3 border-b border-[var(--border-card)] pb-3.5">
                     <div>
-                      <h3 className="text-lg font-extrabold t-primary flex items-center gap-2">
-                        <Activity className="w-5 h-5 text-blue-500" />
-                        Personal Income Ledger — ID #{userInfo ? Number(userInfo.id) : "..."}
+                      <h3 className="text-base sm:text-lg font-extrabold t-primary flex items-center gap-2">
+                        <Activity className="w-5 h-5 text-cyan-400 shrink-0" />
+                        Personal Income Ledger — {userInfo ? formatOqxId(userInfo.id) : "OQX..."}
                       </h3>
                       <p className="text-xs font-medium t-secondary mt-0.5">
                         Exact on-chain breakdown showing which User ID &amp; stream sent each payout
@@ -2156,7 +2164,7 @@ function UserAppInner() {
                               <tr key={`${r.txHash}-${idx}`} className="hover:bg-blue-500/5 transition">
                                 <td className="py-3 px-3">
                                   <div className="font-bold text-amber-500 text-xs">
-                                    {r.fromId ? `ID #${r.fromId}` : "Protocol Pool"}
+                                    {r.fromId ? formatOqxId(r.fromId) : "Protocol Pool"}
                                   </div>
                                   {r.fromAddress && (
                                     <div className="text-[10px] t-muted">{shortAddr(r.fromAddress)}</div>

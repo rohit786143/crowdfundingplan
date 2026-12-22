@@ -40,6 +40,8 @@ import {
   RANK_TABLE,
   fmtUsdt,
   shortAddr,
+  formatOqxId,
+  parseOqxId,
 } from "@/lib/protocol";
 import { AmbientBackground, AnimatedCounter, CryptoTickerBar, ThemeToggleButton } from "@/components/DeFiMotion";
 
@@ -108,7 +110,7 @@ export default function AdminPanelPage() {
   const [userSearch, setUserSearch] = useState("");
 
   // Deep-Dive User Inspector
-  const [lookupInput, setLookupInput] = useState("1001");
+  const [lookupInput, setLookupInput] = useState("OQX123456");
   const [lookupResult, setLookupResult] = useState<{
     address: Address;
     info: any;
@@ -217,15 +219,15 @@ export default function AdminPanelPage() {
       );
       setCycleStatuses({ 10: Boolean(c10), 20: Boolean(c20), 30: Boolean(c30) });
 
-      // Load ALL registered users (up to 100) with full stats & exact UTC joining date
+      // Load ALL registered users (up to 100) via chronological userList[] (works with random 6-digit OQX IDs)
       const cap = Math.min(totalUsersCount, 100);
       const idAddrs = await Promise.all(
         Array.from({ length: cap }, (_, i) =>
           publicClient.readContract({
             address: PROTOCOL_ADDRESS,
             abi: PROTOCOL_ABI,
-            functionName: "idToAddress",
-            args: [BigInt(1001 + i)],
+            functionName: "userList",
+            args: [BigInt(i)],
           })
         )
       );
@@ -306,7 +308,7 @@ export default function AdminPanelPage() {
       if (selectedDate !== "ALL" && u.joinDate !== selectedDate) return false;
       if (selectedRankFilter !== "ALL" && String(u.currentRank) !== selectedRankFilter) return false;
       if (q) {
-        const hitId = String(u.id).includes(q);
+        const hitId = String(u.id).includes(q) || formatOqxId(u.id).toLowerCase().includes(q);
         const hitAddr = u.address.toLowerCase().includes(q);
         const hitSponsor = u.sponsor.toLowerCase().includes(q);
         if (!hitId && !hitAddr && !hitSponsor) return false;
@@ -337,7 +339,7 @@ export default function AdminPanelPage() {
       "Royalty Tier",
     ];
     const rows = filteredUsers.map((u) => [
-      u.id,
+      formatOqxId(u.id),
       u.globalIndex + 1,
       u.address,
       u.sponsor,
@@ -477,14 +479,17 @@ export default function AdminPanelPage() {
       let addr: Address | null = null;
       if (isAddress(raw)) {
         addr = raw as Address;
-      } else if (/^\d+$/.test(raw)) {
-        const res = (await publicClient.readContract({
-          address: PROTOCOL_ADDRESS,
-          abi: PROTOCOL_ABI,
-          functionName: "idToAddress",
-          args: [BigInt(raw)],
-        })) as Address;
-        if (res && res !== "0x0000000000000000000000000000000000000000") addr = res;
+      } else {
+        const parsedId = parseOqxId(raw);
+        if (parsedId !== null) {
+          const res = (await publicClient.readContract({
+            address: PROTOCOL_ADDRESS,
+            abi: PROTOCOL_ABI,
+            functionName: "idToAddress",
+            args: [parsedId],
+          })) as Address;
+          if (res && res !== "0x0000000000000000000000000000000000000000") addr = res;
+        }
       }
       if (!addr) {
         setToast({ type: "error", msg: "User ID or Address not found." });
@@ -873,7 +878,7 @@ export default function AdminPanelPage() {
                     <input
                       value={userSearch}
                       onChange={(e) => setUserSearch(e.target.value)}
-                      placeholder="Search by User ID (e.g. 1001), Wallet Address, or Sponsor Address..."
+                      placeholder="Search by User ID (e.g. OQX123456), Wallet Address, or Sponsor..."
                       className="w-full inset-panel rounded-xl pl-10 pr-4 py-2.5 text-sm font-mono font-semibold t-primary placeholder:opacity-60 focus:outline-none focus:border-blue-500"
                     />
                   </div>
@@ -921,7 +926,7 @@ export default function AdminPanelPage() {
                         filteredUsers.map((u) => (
                           <tr key={u.id} className="hover:bg-blue-500/5 transition">
                             <td className="py-3 px-3">
-                              <div className="font-bold text-amber-500 text-sm">#{u.id}</div>
+                              <div className="font-bold text-amber-500 text-sm">{formatOqxId(u.id)}</div>
                               <div className="text-[10px] t-muted">Pos #{u.globalIndex + 1}</div>
                             </td>
                             <td className="py-3 px-3">
@@ -1064,7 +1069,7 @@ export default function AdminPanelPage() {
                     <input
                       value={lookupInput}
                       onChange={(e) => setLookupInput(e.target.value)}
-                      placeholder="User ID (1001) or 0x..."
+                      placeholder="User ID (OQX123456) or 0x..."
                       className="flex-1 sm:w-64 inset-panel rounded-xl px-3.5 py-2 text-sm font-mono font-semibold t-primary placeholder:opacity-60 focus:outline-none focus:border-blue-500"
                     />
                     <button
@@ -1082,7 +1087,7 @@ export default function AdminPanelPage() {
                       <div className="p-3.5 rounded-xl inset-panel">
                         <div className="t-muted font-sans font-semibold">User ID / Rank</div>
                         <div className="text-sm font-bold text-amber-500 mt-1">
-                          #{Number(lookupResult.info.id)} • {RANK_TABLE[Number(lookupResult.info.currentRank)]?.name}
+                          {formatOqxId(lookupResult.info.id)} • {RANK_TABLE[Number(lookupResult.info.currentRank)]?.name}
                         </div>
                       </div>
                       <div className="p-3.5 rounded-xl inset-panel">

@@ -2,10 +2,10 @@
   "chainId": 97,
   "network": "bscTestnet",
   "rpcUrl": "https://data-seed-prebsc-1-s1.bnbchain.org:8545",
-  "deployBlock": 149149230,
+  "deployBlock": 149981818,
   "addresses": {
     "usdt": "0xc98c75AA46CF65f6Dc6A5D94E7ec5a08950C9f26",
-    "protocol": "0x03aD0E2E289Ab07379eEfeE262aBc840d5Ccfe6a",
+    "protocol": "0xf2d73Ea6977eCB47E5E70DB421517F7DD638E9d1",
     "root": "0x43E4E03d293BB46C4861a0a4dB3B0823a44e4cf5",
     "admin": "0x43E4E03d293BB46C4861a0a4dB3B0823a44e4cf5",
     "admin2": "0x43E4E03d293BB46C4861a0a4dB3B0823a44e4cf5",
@@ -1128,6 +1128,19 @@
       },
       {
         "inputs": [],
+        "name": "GENESIS_USER_ID",
+        "outputs": [
+          {
+            "internalType": "uint256",
+            "name": "",
+            "type": "uint256"
+          }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+      },
+      {
+        "inputs": [],
         "name": "INACTIVITY_PERIOD",
         "outputs": [
           {
@@ -1972,19 +1985,6 @@
             "internalType": "bool",
             "name": "",
             "type": "bool"
-          }
-        ],
-        "stateMutability": "view",
-        "type": "function"
-      },
-      {
-        "inputs": [],
-        "name": "nextUserId",
-        "outputs": [
-          {
-            "internalType": "uint256",
-            "name": "",
-            "type": "uint256"
           }
         ],
         "stateMutability": "view",

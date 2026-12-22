@@ -52,13 +52,18 @@ describe("CommunityProtocol ($25 BSC USDT Protocol: Direct + 7-Gen + 2x2 Matrix 
     const rootBalBefore = await usdt.balanceOf(root.address);
 
     await fundAndApprove(users[0], U(25));
-    await protocol.connect(users[0]).registerById(1001);
+    await protocol.connect(users[0]).registerById(123456);
 
     // $5 Direct Income credited to sponsor's claimableBalance (not direct wallet transfer)
     expect(await usdt.balanceOf(root.address)).to.equal(rootBalBefore);
 
+    const rootInfoCheck = await protocol.getUserInfo(root.address);
+    expect(rootInfoCheck.id).to.equal(123456n);
+
     const u0 = await protocol.getUserInfo(users[0].address);
-    expect(u0.id).to.equal(1002n);
+    expect(u0.id).to.be.gte(100000n);
+    expect(u0.id).to.be.lte(999999n);
+    expect(u0.id).to.not.equal(123456n);
     expect(u0.globalIndex).to.equal(1n);
 
     // Root earned: $5.00 Direct + $10.00 Part 1 ($3 Gen 1 + $7 unclaimed Gen 2..7 -> Root) + $10.00 Entry R. = $25.00 claimable!

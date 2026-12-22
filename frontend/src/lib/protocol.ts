@@ -214,6 +214,20 @@ export function parseUsdt(val: string | number, decimals = 18): bigint {
   return parseUnits(String(val), decimals);
 }
 
+export const GENESIS_ID = 123456;
+
+export function formatOqxId(id?: number | bigint | string | null): string {
+  if (id === undefined || id === null || id === "" || Number(id) === 0) return "OQX...";
+  const str = String(id).replace(/^oqx/i, "").replace(/^#/, "").trim();
+  return `OQX${str}`;
+}
+
+export function parseOqxId(raw: string): bigint | null {
+  const cleaned = raw.trim().replace(/^oqx/i, "").replace(/^#/, "").trim();
+  if (!/^\d+$/.test(cleaned)) return null;
+  return BigInt(cleaned);
+}
+
 export function shortAddr(addr?: string | null): string {
   if (!addr || addr === "0x0000000000000000000000000000000000000000") return "None";
   return `${addr.slice(0, 6)}...${addr.slice(-4)}`;

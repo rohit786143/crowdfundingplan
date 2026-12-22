@@ -90,7 +90,8 @@ contract CommunityProtocol is ReentrancyGuard, Ownable {
     //                            STATE VARIABLES
     // =========================================================================
 
-    uint256 public nextUserId = 1001;
+    uint256 public constant GENESIS_USER_ID = 123456; // Displayed as OQX123456
+    uint256 private _idNonce;
     uint256 public totalUsers;
     address[] public userList; // Chronological First-Come First-Served Global Mono-Line
 
@@ -302,8 +303,8 @@ contract CommunityProtocol is ReentrancyGuard, Ownable {
         creatorWallet = _admin1;
         lastActivityAt = block.timestamp;
 
-        // Seed Genesis Root User (ID #1001, globalIndex = 0, holds Entry R. .. R7 active)
-        uint256 rootId = nextUserId++;
+        // Seed Genesis Root User (ID OQX123456, globalIndex = 0, holds Entry R. .. R7 active)
+        uint256 rootId = GENESIS_USER_ID;
         totalUsers = 1;
         idToAddress[rootId] = _rootUser;
         userList.push(_rootUser);
@@ -362,8 +363,8 @@ contract CommunityProtocol is ReentrancyGuard, Ownable {
         // Place in 2x2 Sponsor-Subtree BFS Matrix
         (address parent, bool isRight) = _placeInMatrix(newUser, sponsor);
 
-        // Assign sequential ID (1002, ...) and First-Come First-Served Mono-Line index
-        uint256 newId = nextUserId++;
+        // Assign unique random 6-digit ID (100000..999999 -> OQXxxxxxx) and FCFS Mono-Line index
+        uint256 newId = _generateUniqueRandomId(newUser);
         uint256 newGlobalIndex = userList.length;
         totalUsers += 1;
         idToAddress[newId] = newUser;
@@ -415,6 +416,30 @@ contract CommunityProtocol is ReentrancyGuard, Ownable {
         // 3. Part 2 ($10) -> 2x2 Upgrade Matrix (Entry R.)
         totalPart2Flow += rankPrices[0];
         _distributeMatrixRank(newUser, 0, rankPrices[0], 0);
+    }
+
+    function _generateUniqueRandomId(address user) internal returns (uint256) {
+        uint256 nonce = ++_idNonce;
+        uint256 candidate = 100000 +
+            (uint256(
+                keccak256(
+                    abi.encodePacked(
+                        block.prevrandao,
+                        block.timestamp,
+                        block.number,
+                        user,
+                        totalUsers,
+                        nonce
+                    )
+                )
+            ) % 900000);
+
+        while (idToAddress[candidate] != address(0)) {
+            nonce = ++_idNonce;
+            candidate = 100000 +
+                (uint256(keccak256(abi.encodePacked(candidate, nonce, user))) % 900000);
+        }
+        return candidate;
     }
 
     // =========================================================================

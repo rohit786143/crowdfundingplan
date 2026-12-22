@@ -3,40 +3,40 @@
 @tailwind utilities;
 
 /* =========================================================================
-   OQX (ONE QUEST XPERIENCE) • DEEP OBSIDIAN (#0B0E14) & CRISP LIGHT THEME
+   OQX (ONE QUEST XPERIENCE) • BRIGHT SAPPHIRE DARK & CRISP PEARL LIGHT THEME
    ========================================================================= */
 :root,
 [data-theme="dark"] {
-  --bg-page: #0b0e14;
-  --bg-header: rgba(11, 14, 20, 0.88);
-  --bg-card: rgba(17, 22, 34, 0.90);
-  --bg-card-hover: rgba(22, 29, 45, 0.96);
-  --bg-inset: #0f1420;
-  --bg-ticker: #0f1420;
-  --border-card: rgba(148, 163, 184, 0.16);
-  --border-hover: rgba(34, 211, 238, 0.45);
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --shadow-card: 0 14px 36px -14px rgba(2, 6, 23, 0.78);
-  --grid-line: rgba(34, 211, 238, 0.045);
-  --dot-color: rgba(148, 163, 184, 0.16);
+  --bg-page: #131e36;
+  --bg-header: rgba(20, 31, 56, 0.90);
+  --bg-card: rgba(28, 43, 74, 0.92);
+  --bg-card-hover: rgba(34, 52, 88, 0.98);
+  --bg-inset: rgba(21, 33, 59, 0.92);
+  --bg-ticker: #0f192e;
+  --border-card: rgba(148, 163, 184, 0.24);
+  --border-hover: rgba(56, 189, 248, 0.65);
+  --text-primary: #ffffff;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --shadow-card: 0 14px 36px -12px rgba(7, 13, 28, 0.55);
+  --grid-line: rgba(56, 189, 248, 0.07);
+  --dot-color: rgba(148, 163, 184, 0.22);
 }
 
 [data-theme="light"] {
-  --bg-page: #f1f5f9;
-  --bg-header: rgba(255, 255, 255, 0.92);
+  --bg-page: #f4f7fb;
+  --bg-header: rgba(255, 255, 255, 0.94);
   --bg-card: #ffffff;
   --bg-card-hover: #ffffff;
-  --bg-inset: #f8fafc;
-  --bg-ticker: #0b0e14;
-  --border-card: #e2e8f0;
-  --border-hover: #0891b2;
+  --bg-inset: #f1f5f9;
+  --bg-ticker: #0f172a;
+  --border-card: #dbe4f0;
+  --border-hover: #0ea5e9;
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --text-muted: #64748b;
   --shadow-card: 0 10px 28px -10px rgba(15, 23, 42, 0.08);
-  --grid-line: rgba(15, 23, 42, 0.04);
+  --grid-line: rgba(15, 23, 42, 0.045);
   --dot-color: rgba(15, 23, 42, 0.12);
 }
 

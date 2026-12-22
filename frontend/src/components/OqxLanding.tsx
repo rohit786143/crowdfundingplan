@@ -29,6 +29,7 @@ import {
   IS_LOCAL,
   IS_TESTNET,
   shortAddr,
+  formatOqxId,
 } from "@/lib/protocol";
 import { AnimatedCounter, ThemeToggleButton } from "./DeFiMotion";
 
@@ -850,15 +851,19 @@ export function OqxLanding({
 
   return (
     <div className="min-h-screen relative t-primary bg-dotted-mesh">
-      {/* Subtle Drifting Ambient Cyan / Gold Particles */}
+      {/* Subtle Bright Drifting Cyan / Sky / Gold Particles */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div
-          className="absolute -top-40 -left-32 w-[520px] h-[520px] rounded-full blur-3xl opacity-25"
-          style={{ background: "radial-gradient(circle, rgba(34,211,238,0.4), transparent 70%)" }}
+          className="absolute -top-36 -left-24 w-[560px] h-[560px] rounded-full blur-3xl opacity-35"
+          style={{ background: "radial-gradient(circle, rgba(34,211,238,0.48), transparent 70%)" }}
         />
         <div
-          className="absolute top-[42%] -right-32 w-[480px] h-[480px] rounded-full blur-3xl opacity-20"
-          style={{ background: "radial-gradient(circle, rgba(245,158,11,0.32), transparent 70%)" }}
+          className="absolute top-[38%] -right-24 w-[520px] h-[520px] rounded-full blur-3xl opacity-30"
+          style={{ background: "radial-gradient(circle, rgba(251,191,36,0.34), transparent 70%)" }}
+        />
+        <div
+          className="absolute bottom-0 left-[25%] w-[480px] h-[480px] rounded-full blur-3xl opacity-25"
+          style={{ background: "radial-gradient(circle, rgba(56,189,248,0.35), transparent 70%)" }}
         />
       </div>
 
@@ -943,7 +948,7 @@ export function OqxLanding({
             >
               <Wallet className="w-3.5 h-3.5" />
               {isConnected && isConnectedRegistered
-                ? `${t.nav.enterDashboard}${connectedUserId ? ` (#${connectedUserId})` : ""}`
+                ? `${t.nav.enterDashboard}${connectedUserId ? ` (${formatOqxId(connectedUserId)})` : ""}`
                 : isConnected
                 ? shortAddr(connectedAddress)
                 : t.nav.connect}
@@ -1013,7 +1018,7 @@ export function OqxLanding({
         {/* =====================================================================
             2. HERO SECTION (ABOVE THE FOLD) + TRUST STRIP
             ===================================================================== */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-16 lg:pt-20 lg:pb-20">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-20 lg:pb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left Copy */}
             <motion.div
@@ -1036,10 +1041,10 @@ export function OqxLanding({
               </p>
 
               {/* Hero CTAs */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
                 <button
                   onClick={handleOpenRegister}
-                  className="relative overflow-hidden shimmer-overlay px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-amber-500 text-slate-950 font-extrabold text-sm shadow-lg hover:brightness-110 transition flex items-center gap-2"
+                  className="relative overflow-hidden shimmer-overlay px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-amber-400 text-slate-950 font-extrabold text-sm shadow-lg hover:brightness-110 transition flex items-center justify-center gap-2"
                 >
                   <Sparkles className="w-4 h-4" />
                   {t.hero.primaryCta}
@@ -1049,7 +1054,7 @@ export function OqxLanding({
                   href={bscContractUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-5 py-3.5 rounded-xl inset-panel hover:border-cyan-400/60 t-primary font-bold text-sm transition flex items-center gap-2"
+                  className="px-5 py-3.5 rounded-xl inset-panel hover:border-cyan-400/60 t-primary font-bold text-sm transition flex items-center justify-center gap-2"
                 >
                   {t.hero.secondaryCta}
                   <ArrowUpRight className="w-4 h-4 text-cyan-400" />
@@ -1058,10 +1063,10 @@ export function OqxLanding({
 
               {/* Connected Status Quick Banner (if already connected & registered) */}
               {isConnected && isConnectedRegistered && (
-                <div className="inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/35 text-xs font-semibold">
+                <div className="inline-flex flex-wrap items-center gap-3 px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-xs font-semibold">
                   <span className="flex items-center gap-1.5 text-[#00FFA3] font-bold">
                     <CheckCircle2 className="w-4 h-4" />
-                    Wallet Connected ({shortAddr(connectedAddress)}) • ID #{connectedUserId}
+                    Wallet Connected ({shortAddr(connectedAddress)}) • {formatOqxId(connectedUserId)}
                   </span>
                   <button
                     onClick={onEnterDashboard}
@@ -1578,7 +1583,7 @@ export function OqxLanding({
                     </h4>
                     <p className="text-xs t-secondary mt-1">
                       Connected Wallet: <span className="font-mono text-cyan-400 font-bold">{shortAddr(connectedAddress)}</span>
-                      {connectedUserId ? ` • Member ID #${connectedUserId}` : ""}
+                      {connectedUserId ? ` • ${formatOqxId(connectedUserId)}` : ""}
                     </p>
                   </div>
                   <button
@@ -1605,7 +1610,7 @@ export function OqxLanding({
                       <div className="text-[10px] font-mono opacity-80 mt-0.5">{isConnected ? `$${walletUsdtBalance.toFixed(0)} USDT` : "Need $25"}</div>
                     </div>
                     <div className={`p-2.5 rounded-xl border text-center ${verifiedSponsor ? "bg-emerald-500/10 border-emerald-500/35 text-[#00FFA3]" : "inset-panel t-secondary"}`}>
-                      <div className="font-mono font-bold">{verifiedSponsor ? `✓ ID #${verifiedSponsor.id}` : "3. Sponsor"}</div>
+                      <div className="font-mono font-bold truncate">{verifiedSponsor ? `✓ ${formatOqxId(verifiedSponsor.id)}` : "3. Sponsor"}</div>
                       <div className="text-[10px] opacity-80 mt-0.5">{verifiedSponsor ? "Verified" : "Enter ID"}</div>
                     </div>
                   </div>
@@ -1650,29 +1655,29 @@ export function OqxLanding({
                       <label className="font-bold t-secondary">2. Sponsor ID or Wallet Address</label>
                       <button
                         type="button"
-                        onClick={() => setSponsorInput("1001")}
+                        onClick={() => setSponsorInput("OQX123456")}
                         className="text-cyan-400 hover:underline font-bold"
                       >
-                        Use Genesis (#1001)
+                        Use Genesis (OQX123456)
                       </button>
                     </div>
                     <input
                       value={sponsorInput}
                       onChange={(e) => setSponsorInput(e.target.value)}
-                      placeholder="Enter Sponsor ID (e.g. 1001) or 0x..."
+                      placeholder="Enter Sponsor ID (e.g. OQX123456) or 0x..."
                       className="w-full inset-panel rounded-xl px-4 py-3 text-sm font-mono font-bold t-primary placeholder:opacity-55 focus:outline-none focus:border-cyan-400"
                     />
                     {verifiedSponsor ? (
-                      <div className="text-[11px] px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[#00FFA3] font-semibold flex items-center justify-between">
-                        <span className="flex items-center gap-1.5">
+                      <div className="text-[11px] px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[#00FFA3] font-semibold flex items-center justify-between gap-2">
+                        <span className="flex items-center gap-1.5 truncate">
                           <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                          Verified Sponsor: <strong className="font-mono">ID #{verifiedSponsor.id}</strong>
+                          Sponsor: <strong className="font-mono">{formatOqxId(verifiedSponsor.id)}</strong>
                         </span>
-                        <span className="font-mono text-[10px] opacity-85">{shortAddr(verifiedSponsor.address)}</span>
+                        <span className="font-mono text-[10px] opacity-85 shrink-0">{shortAddr(verifiedSponsor.address)}</span>
                       </div>
                     ) : (
                       <div className="text-[11px] text-rose-400 font-semibold px-1">
-                        Enter a valid registered Sponsor ID (default: 1001).
+                        Enter a valid registered Sponsor ID (default: OQX123456).
                       </div>
                     )}
                   </div>
@@ -1701,7 +1706,7 @@ export function OqxLanding({
                         <input
                           value={loginIdInput}
                           onChange={(e) => setLoginIdInput(e.target.value)}
-                          placeholder="User ID (e.g. 1001)"
+                          placeholder="User ID (e.g. OQX123456)"
                           className="flex-1 inset-panel rounded-xl px-3 py-2 text-xs font-mono font-bold t-primary focus:outline-none focus:border-cyan-400"
                         />
                         <button

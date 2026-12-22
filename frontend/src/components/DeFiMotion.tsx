@@ -14,7 +14,7 @@ import {
   Sun,
   Moon,
 } from "lucide-react";
-import { shortAddr, publicClient, PROTOCOL_ADDRESS, PROTOCOL_ABI, RANK_TABLE } from "@/lib/protocol";
+import { shortAddr, formatOqxId, publicClient, PROTOCOL_ADDRESS, PROTOCOL_ABI, RANK_TABLE } from "@/lib/protocol";
 import { useThemeMode } from "@/components/Providers";
 
 /**
@@ -174,19 +174,19 @@ export function AmbientBackground() {
       className="fixed inset-0 z-0 overflow-hidden pointer-events-none bg-tech-grid transition-colors duration-300"
       style={{ backgroundColor: "var(--bg-page)" }}
     >
-      {/* Subtle Institutional Radial Glow Orbs */}
+      {/* Subtle Bright Sapphire/Cyan Radial Glow Orbs */}
       <motion.div
         animate={{ x: [0, 24, 0], y: [0, 18, 0] }}
         transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-        className={`absolute -top-36 -left-24 w-[520px] h-[520px] rounded-full blur-[130px] ${
-          isDark ? "bg-blue-600/18" : "bg-blue-400/15"
+        className={`absolute -top-36 -left-24 w-[560px] h-[560px] rounded-full blur-[130px] ${
+          isDark ? "bg-cyan-500/22" : "bg-sky-400/18"
         }`}
       />
       <motion.div
         animate={{ x: [0, -28, 0], y: [0, -20, 0] }}
         transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
-        className={`absolute top-[25%] -right-28 w-[480px] h-[480px] rounded-full blur-[130px] ${
-          isDark ? "bg-indigo-600/15" : "bg-indigo-400/12"
+        className={`absolute top-[25%] -right-28 w-[520px] h-[520px] rounded-full blur-[130px] ${
+          isDark ? "bg-blue-500/20" : "bg-indigo-400/14"
         }`}
       />
       <motion.div
@@ -465,7 +465,7 @@ export function MatrixFlowVisual({
     const content = (
       <>
         <div className="w-full flex items-center justify-between gap-0.5 leading-none">
-          <span className={`text-[9px] sm:text-xs font-extrabold font-mono truncate ${idColor}`}>#{node.id}</span>
+          <span className={`text-[7.5px] sm:text-[10.5px] font-extrabold font-mono truncate ${idColor}`}>{formatOqxId(node.id)}</span>
           <span
             className={`text-[8px] sm:text-[10px] font-bold px-1 py-0.5 rounded shrink-0 ${
               accent === "root" ? "bg-black/25 text-white" : "bg-blue-500/15 text-blue-500"
@@ -500,7 +500,7 @@ export function MatrixFlowVisual({
         whileHover={{ y: -2, scale: 1.03 }}
         whileTap={{ scale: 0.96 }}
         className={`${UNIFORM_BOX} border ${styles} text-center cursor-pointer transition`}
-        title={`Click to view ID #${node.id}'s next 2 levels`}
+        title={`Click to view ${formatOqxId(node.id)}'s next 2 levels`}
       >
         {content}
       </motion.button>
@@ -519,7 +519,7 @@ export function MatrixFlowVisual({
             <Zap className="w-4 h-4 text-blue-500 shrink-0" /> Live 2×2 Matrix Tree
           </h3>
           <p className="text-[11px] sm:text-xs t-secondary mt-0.5">
-            3-Level View (<span className="font-mono font-bold text-blue-500">ID #{rootDisplayId}</span>) • Tap any box to expand next 2 levels
+            3-Level View (<span className="font-mono font-bold text-cyan-400">{formatOqxId(rootDisplayId)}</span>) • Tap any box to expand next 2 levels
           </p>
         </div>
 
@@ -538,7 +538,7 @@ export function MatrixFlowVisual({
                 onClick={resetToMe}
                 className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-xl bg-blue-600 hover:bg-blue-500 text-white transition"
               >
-                <Home className="w-3 h-3" /> My #{userId}
+                <Home className="w-3 h-3" /> My {formatOqxId(userId)}
               </button>
             </>
           )}
