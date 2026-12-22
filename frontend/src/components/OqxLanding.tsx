@@ -1016,14 +1016,9 @@ export function OqxLanding({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
-              className="lg:col-span-7 space-y-4 sm:space-y-5 pt-1"
+              className="lg:col-span-7 space-y-5 pt-2 sm:pt-4"
             >
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full inset-panel border border-emerald-500/35 text-[11px] font-mono font-bold tracking-wide text-emerald-400">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                {t.hero.badge}
-              </div>
-
-              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.06] t-primary">
+              <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight leading-[1.06] t-primary">
                 {lang === "en" ? (
                   <>
                     Own Your Ecosystem.{" "}
@@ -1089,50 +1084,6 @@ export function OqxLanding({
                 bscContractUrl={bscContractUrl}
               />
             </motion.div>
-          </div>
-
-          {/* Trust Strip (Live On-Chain Indicators — No Payout Promises) */}
-          <div className="mt-7 lg:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="smart-card rounded-2xl p-4">
-              <div className="text-[11px] font-bold uppercase tracking-wider t-muted">
-                {t.hero.trust.blockchainLabel}
-              </div>
-              <div className="text-sm font-extrabold t-primary mt-1 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-amber-400" />
-                {t.hero.trust.blockchainVal}
-              </div>
-            </div>
-
-            <div className="smart-card rounded-2xl p-4">
-              <div className="text-[11px] font-bold uppercase tracking-wider t-muted">
-                {t.hero.trust.walletsLabel}
-              </div>
-              <div className="text-sm font-extrabold t-primary mt-1">{t.hero.trust.walletsVal}</div>
-            </div>
-
-            <div className="smart-card rounded-2xl p-4">
-              <div className="text-[11px] font-bold uppercase tracking-wider t-muted">
-                {t.hero.trust.participantsLabel}
-              </div>
-              <div className="text-lg font-extrabold font-mono text-cyan-400 mt-0.5 tabular-nums">
-                <AnimatedCounter value={totalParticipants} decimals={0} />
-              </div>
-            </div>
-
-            <a
-              href={bscContractUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="smart-card rounded-2xl p-4 group block"
-            >
-              <div className="text-[11px] font-bold uppercase tracking-wider t-muted flex items-center justify-between">
-                <span>{t.hero.trust.contractLabel}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-cyan-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
-              </div>
-              <div className="text-sm font-extrabold font-mono text-amber-400 mt-1">
-                {shortAddr(PROTOCOL_ADDRESS)}
-              </div>
-            </a>
           </div>
         </section>
 
