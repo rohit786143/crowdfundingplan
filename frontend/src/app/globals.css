@@ -118,6 +118,26 @@ html {
   color: transparent;
 }
 
+/* Continuous Snake-Light Flowing Through OQX Ribbon Monogram */
+@keyframes oqxSnakeFlow {
+  0% {
+    stroke-dashoffset: 680;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.oqx-snake-beam {
+  stroke-dasharray: 150 530;
+  animation: oqxSnakeFlow 3.2s linear infinite;
+}
+
+.oqx-snake-head {
+  stroke-dasharray: 38 642;
+  animation: oqxSnakeFlow 3.2s linear infinite;
+}
+
 /* Moving Light Beam on ONE / QUEST / XPERIENCE Row Borders */
 @keyframes borderBeamSlide {
   0% {
