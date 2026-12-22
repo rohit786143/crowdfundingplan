@@ -451,26 +451,16 @@ function OqxHeroCoreVisual() {
   ];
 
   return (
-    <div className="relative w-full max-w-[400px] mx-auto smart-card rounded-3xl p-4 sm:p-5 border border-cyan-400/35 overflow-hidden shadow-[0_20px_60px_-20px_rgba(34,211,238,0.35)]">
-      {/* Top Telemetry Bar inside Hero Core Card */}
-      <div className="relative z-10 flex items-center justify-between text-[10px] font-mono font-bold pb-2 mb-1 border-b border-cyan-400/20">
-        <span className="inline-flex items-center gap-1.5 text-[#00FFA3]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#00FFA3] animate-pulse" />
-          ON-CHAIN CORE ACTIVE
-        </span>
-        <span className="text-cyan-300">BEP-20 • 0% CUSTODY</span>
-      </div>
-
+    <div className="relative w-full max-w-[360px] sm:max-w-[390px] mx-auto aspect-square flex items-center justify-center">
       {/* Ambient Cyan/Gold Glow */}
       <div
-        className="absolute inset-6 rounded-full blur-3xl opacity-45 pointer-events-none"
+        className="absolute inset-8 rounded-full blur-3xl opacity-40 pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle at 40% 40%, rgba(34,211,238,0.5), rgba(251,191,36,0.28) 55%, transparent 75%)",
+            "radial-gradient(circle at 35% 35%, rgba(34,211,238,0.45), rgba(245,158,11,0.22) 55%, transparent 75%)",
         }}
       />
 
-      <div className="relative w-full aspect-square max-h-[305px] mx-auto flex items-center justify-center">
       <svg viewBox="0 0 400 400" className="w-full h-full relative z-10 overflow-visible">
         <defs>
           <linearGradient id="fiberCyan" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -588,14 +578,6 @@ function OqxHeroCoreVisual() {
           </text>
         </g>
       </svg>
-      </div>
-
-      {/* Bottom Live Protocol Tags */}
-      <div className="relative z-10 grid grid-cols-3 gap-1.5 pt-2 mt-1 border-t border-cyan-400/20 text-center text-[10px] font-mono font-bold">
-        <div className="py-1 rounded-lg bg-cyan-500/12 text-cyan-300">Immutable</div>
-        <div className="py-1 rounded-lg bg-emerald-500/12 text-[#00FFA3]">Verified</div>
-        <div className="py-1 rounded-lg bg-amber-500/12 text-amber-300">Non-Custodial</div>
-      </div>
     </div>
   );
 }
