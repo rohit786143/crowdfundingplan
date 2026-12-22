@@ -235,6 +235,7 @@ function UserAppInner() {
   const [oqxModalOpen, setOqxModalOpen] = useState(false);
   const [oqxModalTab, setOqxModalTab] = useState<"register" | "connect">("register");
   const [justRegistered, setJustRegistered] = useState(false);
+  const [connectedWalletUsdt, setConnectedWalletUsdt] = useState(0);
 
   // Always start every screen and tab switch cleanly at the top of the page
   useEffect(() => {
@@ -375,13 +376,22 @@ function UserAppInner() {
           setFreshApproved(allow >= parseUsdt(25, d));
         }
       } else if (connectedWallet) {
-        const allow = (await publicClient.readContract({
-          address: USDT_ADDRESS,
-          abi: USDT_ABI,
-          functionName: "allowance",
-          args: [connectedWallet, PROTOCOL_ADDRESS],
-        })) as bigint;
+        const [allow, bal] = (await Promise.all([
+          publicClient.readContract({
+            address: USDT_ADDRESS,
+            abi: USDT_ABI,
+            functionName: "allowance",
+            args: [connectedWallet, PROTOCOL_ADDRESS],
+          }),
+          publicClient.readContract({
+            address: USDT_ADDRESS,
+            abi: USDT_ABI,
+            functionName: "balanceOf",
+            args: [connectedWallet],
+          }),
+        ])) as [bigint, bigint];
         setFreshApproved(allow >= parseUsdt(25, d));
+        setConnectedWalletUsdt(toNum(bal, d));
       }
     } catch (err) {
       console.error(err);
@@ -1091,6 +1101,9 @@ function UserAppInner() {
           connectedAddress={connectedWallet}
           isConnectedRegistered={isConnectedRegistered}
           connectedUserId={connectedUserId}
+          walletUsdtBalance={connectedWalletUsdt}
+          isWrongNetwork={Boolean(isConnected && !IS_LOCAL && connectedChainId !== CHAIN_ID)}
+          verifiedSponsor={verifiedSponsor}
           sponsorInput={sponsorInput}
           setSponsorInput={setSponsorInput}
           loginIdInput={loginInput}
@@ -1295,7 +1308,7 @@ function UserAppInner() {
             </AnimatePresence>
 
             <AnimatePresence mode="wait">
-              {/* TAB 1: CLEAN FORSAGE-STYLE BENTO DASHBOARD */}
+              {/* TAB 1: WORLD-CLASS OQX EXECUTIVE BENTO DASHBOARD */}
               {activeTab === "home" && (
                 <motion.div
                   key="home"
@@ -1303,175 +1316,285 @@ function UserAppInner() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.2 }}
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
+                  className="space-y-5"
                 >
-                  {/* LEFT 7 COLUMNS: Profile Hero + Progress Rings + 6 Clickable Program Cards */}
+                  {/* 4-COLUMN EXECUTIVE KPI STRIP (NexFi × BTitan × Forsage.io) */}
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <div className="smart-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                      <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider t-muted">
+                        <span>Total Earned</span>
+                        <Zap className="w-4 h-4 text-cyan-400" />
+                      </div>
+                      <div className="text-2xl sm:text-3xl font-extrabold font-mono text-cyan-400 mt-2 tabular-nums">
+                        <AnimatedCounter value={totalEarnedNum} prefix="$" />
+                      </div>
+                      <div className="text-[11px] font-medium t-secondary mt-1">All 5 on-chain income streams</div>
+                    </div>
+
+                    <div className="smart-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between ring-1 ring-emerald-500/35">
+                      <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-emerald-500">
+                        <span>Available to Claim</span>
+                        <Coins className="w-4 h-4 text-[#00FFA3]" />
+                      </div>
+                      <div className="text-2xl sm:text-3xl font-extrabold font-mono text-[#00FFA3] mt-2 tabular-nums">
+                        <AnimatedCounter value={availableNum} prefix="$" />
+                      </div>
+                      <div className="text-[11px] font-medium t-secondary mt-1">
+                        {userInfo && Number(userInfo.id) === 1001 ? "Genesis: 100% Direct Cash" : "Min $5 • 24×7 Instant BEP-20"}
+                      </div>
+                    </div>
+
+                    <div className="smart-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                      <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider t-muted">
+                        <span>Direct Partners</span>
+                        <Users className="w-4 h-4 text-amber-400" />
+                      </div>
+                      <div className="text-2xl sm:text-3xl font-extrabold font-mono t-primary mt-2 tabular-nums">
+                        <AnimatedCounter value={directCountNum} decimals={0} />
+                      </div>
+                      <div className="mt-1.5 space-y-1">
+                        <div className="flex justify-between text-[10px] font-mono t-secondary">
+                          <span>Gen 1–7: {Math.min(directCountNum, 5)}/5</span>
+                          <span>Royalty: {Math.min(directCountNum, 10)}/10</span>
+                        </div>
+                        <div className="h-1.5 w-full rounded-full bg-slate-500/20 overflow-hidden">
+                          <div
+                            className="h-full bg-gradient-to-r from-cyan-400 to-amber-400 rounded-full transition-all duration-500"
+                            style={{ width: `${Math.min(100, (directCountNum / 10) * 100)}%` }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="smart-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                      <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider t-muted">
+                        <span>Auto-Reserve / Wallet</span>
+                        <Wallet className="w-4 h-4 text-violet-400" />
+                      </div>
+                      <div className="text-2xl sm:text-3xl font-extrabold font-mono text-amber-400 mt-2 tabular-nums">
+                        ${fmtUsdt(userTotalReserve, decimals)}
+                      </div>
+                      <div className="text-[11px] font-mono t-secondary mt-1 truncate">
+                        Wallet: ${walletBalNum.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USDT
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                  {/* LEFT 7 COLUMNS: OQX Identity Vault + Crystal-Clear 6-Stream Income Architecture */}
                   <div className="lg:col-span-7 flex flex-col gap-5">
-                    {/* Forsage-Style Clean Navy-Blue Metallic Profile Hero Card */}
-                    <div className="relative overflow-hidden shimmer-overlay rounded-2xl p-6 text-white bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#1E3A8A] border border-blue-500/35 shadow-xl">
+                    {/* OQX Executive Identity & Referral Hero Card */}
+                    <div className="relative overflow-hidden shimmer-overlay rounded-2xl p-6 text-white bg-gradient-to-br from-[#0B0E14] via-[#11192B] to-[#0C2538] border border-cyan-500/35 shadow-xl">
                       <div className="relative z-10 flex items-start justify-between gap-4">
-                        <div className="space-y-1">
-                          <div className="text-[11px] font-mono uppercase tracking-widest text-blue-300 font-bold">
-                            BSC On-Chain Member Vault
+                        <div className="space-y-1.5">
+                          <div className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-cyan-300 font-bold">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#00FFA3] animate-pulse" />
+                            OQX On-Chain Member Identity
                           </div>
-                          <div className="text-3xl sm:text-4xl font-black tracking-tight tabular-nums text-white">
-                            <AnimatedCounter value={walletBalNum} prefix="$" />
-                            <span className="text-base font-bold text-blue-300 ml-1.5">USDT</span>
+                          <div className="flex flex-wrap items-baseline gap-2.5">
+                            <span className="text-3xl sm:text-4xl font-black tracking-tight font-mono text-white">
+                              ID #{userInfo ? Number(userInfo.id) : "..."}
+                            </span>
+                            <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40">
+                              Rank {currentRankName}
+                            </span>
+                            <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-400/35">
+                              Mono Pos #{monoNeighbors.globalIndex + 1}
+                            </span>
                           </div>
-                          <div className="text-xs font-mono text-slate-300 pt-0.5">
-                            ID #{userInfo ? Number(userInfo.id) : "..."} • {shortAddr(sessionAddress)} • Sponsor: {shortAddr(userInfo?.sponsor)}
+                          <div className="text-xs font-mono text-slate-300">
+                            Wallet: {shortAddr(sessionAddress)} • Sponsor: {shortAddr(userInfo?.sponsor)}
                           </div>
                         </div>
                         <RankEmblem3D rankName={currentRankName} rankIndex={currentRankIndex} />
                       </div>
 
-                      <div className="relative z-10 mt-6 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
-                        <div>
-                          <div className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Total Earned</div>
-                          <div className="text-xl font-black font-mono text-emerald-400">
-                            <AnimatedCounter value={totalEarnedNum} prefix="$" />
-                          </div>
+                      <div className="relative z-10 mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex-1 min-w-[200px] bg-black/35 border border-cyan-500/30 rounded-xl px-3.5 py-2 text-xs font-mono text-cyan-100 truncate">
+                          {refLink}
                         </div>
-
-                        <div className="flex items-center gap-2">
-                          <div className="hidden sm:block bg-black/30 border border-slate-600/70 rounded-xl px-3 py-1.5 text-[11px] font-mono text-slate-200 truncate max-w-[205px]">
-                            {refLink}
-                          </div>
-                          <motion.button
-                            whileTap={{ scale: 0.95 }}
-                            onClick={() => copyRef(refLink)}
-                            className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition"
-                          >
-                            {copied ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5" />}
-                            {copied ? "Copied!" : "Copy Ref Link"}
-                          </motion.button>
-                        </div>
+                        <motion.button
+                          whileTap={{ scale: 0.95 }}
+                          onClick={() => copyRef(refLink)}
+                          className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-500 hover:brightness-110 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 shadow-sm transition shrink-0"
+                        >
+                          {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                          {copied ? "Copied!" : "Copy Referral Link"}
+                        </motion.button>
                       </div>
                     </div>
 
-                    {/* Dual Progress Rings + Reserve Card */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <motion.div whileHover={{ y: -2 }} className="smart-card rounded-2xl p-4 sm:p-5 flex items-center justify-between">
-                        <RadialProgress
-                          percent={(Math.min(directCountNum, 5) / 5) * 100}
-                          color="#3B82F6"
-                          label="Gen 1-7 Unlock"
-                          valueText={`${Math.min(directCountNum, 5)}/5`}
-                        />
-                        <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-blue-500/15 text-blue-500 border border-blue-500/30">
-                          {directCountNum} Directs
-                        </span>
-                      </motion.div>
-
-                      <motion.div whileHover={{ y: -2 }} className="smart-card rounded-2xl p-4 sm:p-5 flex items-center justify-between">
-                        <RadialProgress
-                          percent={(Math.min(directCountNum, 10) / 10) * 100}
-                          color="#F59E0B"
-                          label="Royalty Tier"
-                          valueText={`${Math.min(directCountNum, 10)}/10`}
-                        />
-                        <div className="text-right">
-                          <div className="text-[10px] font-bold uppercase t-secondary">Reserve</div>
-                          <div className="font-mono font-extrabold text-sm text-amber-500">
-                            ${fmtUsdt(userTotalReserve, decimals)}
-                          </div>
-                        </div>
-                      </motion.div>
-                    </div>
-
-                    {/* 6 Clickable Program / Income Stream Cards + Protocol Footer */}
-                    <div className="smart-card rounded-2xl p-5 flex-1 flex flex-col justify-between gap-4">
-                      <div className="space-y-3.5">
-                        <div className="flex items-center justify-between">
+                    {/* Crystal-Clear 6-Stream Plan Income Architecture */}
+                    <div className="smart-card rounded-2xl p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+                      <div className="space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                           <div>
-                            <h3 className="font-extrabold t-primary text-base tracking-tight">Income Streams Breakdown</h3>
-                            <div className="text-[11px] t-secondary">Click any stream to view ID-wise ledger</div>
+                            <h3 className="font-extrabold t-primary text-base sm:text-lg tracking-tight">
+                              Your Plan Income Streams (100% On-Chain)
+                            </h3>
+                            <div className="text-xs t-secondary">
+                              Click any income stream to inspect exact User ID &amp; transaction ledger
+                            </div>
                           </div>
                           <button
                             onClick={() => setLedgerModalCat("all")}
-                            className="text-xs font-bold text-blue-500 hover:underline flex items-center gap-0.5"
+                            className="px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-400 border border-cyan-500/30 text-xs font-bold flex items-center gap-1 transition"
                           >
-                            My Ledger <ArrowUpRight className="w-3.5 h-3.5" />
+                            Full Ledger <ArrowUpRight className="w-3.5 h-3.5" />
                           </button>
                         </div>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           {[
-                            { cat: "direct" as IncomeCategory, label: "Direct Income ($5)", val: userInfo?.directEarned, borderL: "border-l-emerald-500", text: "text-emerald-500", icon: Zap },
-                            { cat: "monoline" as IncomeCategory, label: "Mono-Line (5↑ 5↓)", val: userInfo?.monoLineEarned, borderL: "border-l-violet-500", text: "text-violet-500", icon: Layers },
-                            { cat: "part1" as IncomeCategory, label: "Part 1 (7-Gen)", val: userInfo?.part1Earned, borderL: "border-l-blue-500", text: "text-blue-500", icon: Network },
-                            { cat: "part2" as IncomeCategory, label: "Part 2 (2×2 Matrix)", val: userInfo?.part2Earned, borderL: "border-l-indigo-500", text: "text-indigo-500", icon: GitBranch },
-                            { cat: "royalty" as IncomeCategory, label: "Royalty Pool", val: userInfo?.royaltyEarned, borderL: "border-l-amber-500", text: "text-amber-500", icon: Crown },
-                            { cat: "claimed" as IncomeCategory, label: "Claimed Cash (75%)", val: userInfo?.totalClaimedCash, borderL: "border-l-teal-500", text: "text-teal-500", icon: Wallet },
+                            {
+                              cat: "direct" as IncomeCategory,
+                              label: "1. Direct Sponsor Income",
+                              rule: "$5.00 per direct → Claimable Balance",
+                              val: userInfo?.directEarned,
+                              barColor: "bg-emerald-500",
+                              borderL: "border-l-emerald-500",
+                              text: "text-emerald-500",
+                              icon: Zap,
+                            },
+                            {
+                              cat: "part1" as IncomeCategory,
+                              label: "2. 7-Generation Pool",
+                              rule: "$10 Entry + 10% Claim • Instant Pass-Up",
+                              val: userInfo?.part1Earned,
+                              barColor: "bg-cyan-500",
+                              borderL: "border-l-cyan-500",
+                              text: "text-cyan-400",
+                              icon: Network,
+                            },
+                            {
+                              cat: "part2" as IncomeCategory,
+                              label: "3. 2×2 Matrix (Entry R. → R7)",
+                              rule: "$10 Entry + Upgrades • 50% Cash + 50% Reserve",
+                              val: userInfo?.part2Earned,
+                              barColor: "bg-indigo-500",
+                              borderL: "border-l-indigo-500",
+                              text: "text-indigo-400",
+                              icon: GitBranch,
+                            },
+                            {
+                              cat: "monoline" as IncomeCategory,
+                              label: "4. Global Mono-Line (5↑ / 5↓)",
+                              rule: "5% of Claims • 5 Up + 5 Down • 0 Directs",
+                              val: userInfo?.monoLineEarned,
+                              barColor: "bg-violet-500",
+                              borderL: "border-l-violet-500",
+                              text: "text-violet-400",
+                              icon: Layers,
+                            },
+                            {
+                              cat: "royalty" as IncomeCategory,
+                              label: "5. Royalty Pool (R5 / R6+)",
+                              rule: "5% of Claims (2.5% + 2.5%) • 10 / 20 / 30",
+                              val: userInfo?.royaltyEarned,
+                              barColor: "bg-amber-500",
+                              borderL: "border-l-amber-500",
+                              text: "text-amber-400",
+                              icon: Crown,
+                            },
+                            {
+                              cat: "claimed" as IncomeCategory,
+                              label: "6. Cash Withdrawn to Wallet",
+                              rule: "Settled direct USDT to wallet (BscScan)",
+                              val: userInfo?.totalClaimedCash,
+                              barColor: "bg-teal-500",
+                              borderL: "border-l-teal-500",
+                              text: "text-teal-400",
+                              icon: Wallet,
+                            },
                           ].map((s) => {
                             const Icon = s.icon;
                             const countForCat = personalLedger.filter((r) => r.category === s.cat).length;
+                            const valNum = toNum(s.val, decimals);
+                            const sharePct =
+                              s.cat === "claimed"
+                                ? totalEarnedNum > 0
+                                  ? Math.min(100, Math.round((valNum / totalEarnedNum) * 100))
+                                  : 0
+                                : totalEarnedNum > 0
+                                ? Math.min(100, Math.round((valNum / totalEarnedNum) * 100))
+                                : 0;
                             return (
                               <motion.button
                                 key={s.label}
                                 type="button"
                                 onClick={() => setLedgerModalCat(s.cat)}
                                 whileHover={{ y: -2 }}
-                                whileTap={{ scale: 0.98 }}
-                                className={`inset-panel border-l-[3px] ${s.borderL} hover:border-blue-500/70 text-left p-3.5 rounded-xl flex items-center justify-between cursor-pointer transition`}
+                                whileTap={{ scale: 0.99 }}
+                                className={`inset-panel border-l-[3px] ${s.borderL} hover:border-cyan-400/70 text-left p-4 rounded-xl flex flex-col justify-between gap-2.5 cursor-pointer transition`}
                               >
-                                <div className="min-w-0">
-                                  <div className="text-[11px] font-bold t-secondary truncate">{s.label}</div>
-                                  <div className={`font-mono font-extrabold text-base mt-0.5 tabular-nums ${s.text}`}>
-                                    ${fmtUsdt(s.val, decimals)}
+                                <div className="flex items-start justify-between gap-2">
+                                  <div className="min-w-0">
+                                    <div className="text-xs font-extrabold t-primary truncate">{s.label}</div>
+                                    <div className="text-[10px] t-muted mt-0.5 leading-snug">{s.rule}</div>
                                   </div>
-                                  <div className="text-[10px] font-semibold t-muted mt-0.5">
-                                    {countForCat} tx • View →
-                                  </div>
+                                  <Icon className={`w-4 h-4 ${s.text} shrink-0 mt-0.5`} />
                                 </div>
-                                <Icon className={`w-4 h-4 ${s.text} opacity-80 shrink-0`} />
+
+                                <div className="flex items-baseline justify-between gap-2">
+                                  <span className={`font-mono font-extrabold text-lg tabular-nums ${s.text}`}>
+                                    ${fmtUsdt(s.val, decimals)}
+                                  </span>
+                                  <span className="text-[10px] font-mono font-bold t-secondary">
+                                    {countForCat} tx • Ledger →
+                                  </span>
+                                </div>
+
+                                <div className="h-1 w-full rounded-full bg-slate-500/15 overflow-hidden">
+                                  <div className={`h-full ${s.barColor} rounded-full`} style={{ width: `${sharePct}%` }} />
+                                </div>
                               </motion.button>
                             );
                           })}
                         </div>
                       </div>
 
-                      <div className="pt-3 border-t border-slate-500/20 grid grid-cols-3 gap-2.5 text-center">
+                      <div className="pt-3 border-t border-[var(--border-card)] grid grid-cols-3 gap-2.5 text-center">
                         <div className="py-2 px-2.5 rounded-xl inset-panel">
-                          <div className="text-[10px] font-bold uppercase t-secondary">Protocol Volume</div>
+                          <div className="text-[10px] font-bold uppercase t-muted">Protocol Volume</div>
                           <div className="font-mono font-extrabold text-sm t-primary mt-0.5">
                             ${globalVolNum.toLocaleString(undefined, { maximumFractionDigits: 0 })}
                           </div>
                         </div>
                         <div className="py-2 px-2.5 rounded-xl inset-panel">
-                          <div className="text-[10px] font-bold uppercase t-secondary">Active Members</div>
-                          <div className="font-mono font-extrabold text-sm text-emerald-500 mt-0.5">
-                            {registeredList.length} On-Chain
+                          <div className="text-[10px] font-bold uppercase t-muted">Active Members</div>
+                          <div className="font-mono font-extrabold text-sm text-[#00FFA3] mt-0.5">
+                            {totalParticipants || registeredList.length} On-Chain
                           </div>
                         </div>
                         <div className="py-2 px-2.5 rounded-xl inset-panel">
-                          <div className="text-[10px] font-bold uppercase t-secondary">Matrix Potential</div>
-                          <div className="font-mono font-extrabold text-sm text-amber-500 mt-0.5">$6,594,360</div>
+                          <div className="text-[10px] font-bold uppercase t-muted">Matrix Potential</div>
+                          <div className="font-mono font-extrabold text-sm text-amber-400 mt-0.5">$6,594,360</div>
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  {/* RIGHT 5 COLUMNS: Instant Claim Desk + Quick Matrix + Live Mono-Line & Royalty Pulse */}
+                  {/* RIGHT 5 COLUMNS: DeFi Swap-Style Unified Claim Desk + Quick Matrix + Mono-Line & Royalty Pulse */}
                   <div className="lg:col-span-5 flex flex-col gap-5">
                     <div className="smart-card rounded-2xl p-6 space-y-4">
                       <div className="flex items-center justify-between">
                         <div>
                           <div className="text-xs font-bold uppercase tracking-wider text-emerald-500">
-                            Available to Claim
+                            Unified Claim Wallet
                           </div>
-                          <div className="text-3xl font-black font-mono tabular-nums mt-0.5 text-emerald-500">
+                          <div className="text-3xl font-black font-mono tabular-nums mt-0.5 text-[#00FFA3]">
                             <AnimatedCounter value={availableNum} prefix="$" />
                           </div>
                         </div>
-                        <div className="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-500 flex items-center justify-center animate-float-icon">
+                        <div className="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-[#00FFA3] flex items-center justify-center animate-float-icon">
                           <Coins className="w-5 h-5" />
                         </div>
                       </div>
 
-                      <div className="inset-panel rounded-xl p-3.5 focus-within:border-emerald-500 transition">
-                        <div className="flex justify-between text-[11px] t-secondary font-semibold mb-1">
+                      <div className="inset-panel rounded-xl p-3.5 focus-within:border-cyan-400 transition space-y-2.5">
+                        <div className="flex justify-between text-[11px] t-secondary font-semibold">
                           <span>Claim Amount (Min $5)</span>
-                          <span className="font-mono font-bold text-emerald-500">BEP-20 Instant</span>
+                          <span className="font-mono font-bold text-[#00FFA3]">BEP-20 Instant</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <input
@@ -1483,13 +1606,22 @@ function UserAppInner() {
                             placeholder={availableNum.toFixed(2)}
                             className="w-full bg-transparent text-2xl font-mono font-extrabold t-primary placeholder:opacity-50 focus:outline-none tabular-nums"
                           />
-                          <button
-                            type="button"
-                            onClick={() => setClaimInput(availableNum > 0 ? availableNum.toFixed(2) : "")}
-                            className="px-3 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-500 border border-emerald-500/35 font-extrabold text-xs transition"
-                          >
-                            MAX
-                          </button>
+                          <span className="text-xs font-mono font-bold t-muted">USDT</span>
+                        </div>
+                        {/* Quick Percentage Pills (NexFi / Uniswap style) */}
+                        <div className="grid grid-cols-4 gap-1.5 pt-1">
+                          {[25, 50, 75, 100].map((pct) => (
+                            <button
+                              key={pct}
+                              type="button"
+                              onClick={() =>
+                                setClaimInput(availableNum > 0 ? ((availableNum * pct) / 100).toFixed(2) : "")
+                              }
+                              className="py-1 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 border border-cyan-500/25 font-mono font-bold text-[11px] transition"
+                            >
+                              {pct === 100 ? "MAX" : `${pct}%`}
+                            </button>
+                          ))}
                         </div>
                       </div>
 
@@ -1615,6 +1747,7 @@ function UserAppInner() {
                       </div>
                     </motion.div>
                   </div>
+                  </div>
                 </motion.div>
               )}
 
@@ -1660,12 +1793,30 @@ function UserAppInner() {
                               </span>
                             </div>
                             <div>
-                              <div className="flex justify-between text-[11px] t-secondary mb-1">
+                              <div className="flex justify-between text-[11px] t-secondary mb-1.5">
                                 <span>Seats Filled</span>
                                 <span className="font-mono font-bold t-primary">{seats} / {r.seats}</span>
                               </div>
-                              <div className="w-full h-2 bg-slate-500/20 rounded-full overflow-hidden">
-                                <div className="h-full bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full" style={{ width: `${pct}%` }} />
+                              {/* Forsage.io-Style Visual Slot Nodes */}
+                              <div className="flex flex-wrap gap-1 mb-2">
+                                {Array.from({ length: Math.min(r.seats, 16) }, (_, idx) => {
+                                  const filled = idx < Math.round((seats / r.seats) * Math.min(r.seats, 16));
+                                  return (
+                                    <span
+                                      key={idx}
+                                      className={`w-2.5 h-2.5 rounded-full border transition ${
+                                        filled
+                                          ? "bg-[#00FFA3] border-[#00FFA3] shadow-[0_0_6px_rgba(0,255,163,0.6)]"
+                                          : isActive
+                                          ? "bg-transparent border-cyan-500/45"
+                                          : "bg-transparent border-slate-500/30"
+                                      }`}
+                                    />
+                                  );
+                                })}
+                              </div>
+                              <div className="w-full h-1.5 bg-slate-500/20 rounded-full overflow-hidden">
+                                <div className="h-full bg-gradient-to-r from-cyan-400 to-[#00FFA3] rounded-full" style={{ width: `${pct}%` }} />
                               </div>
                             </div>
                             <div className="text-xs t-secondary space-y-1">

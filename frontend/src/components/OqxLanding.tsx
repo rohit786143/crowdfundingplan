@@ -47,6 +47,9 @@ interface OqxLandingProps {
   connectedAddress?: Address;
   isConnectedRegistered: boolean;
   connectedUserId?: number;
+  walletUsdtBalance?: number;
+  isWrongNetwork?: boolean;
+  verifiedSponsor?: { id: number; address: Address; rank: number; directs: number } | null;
   sponsorInput: string;
   setSponsorInput: (v: string) => void;
   loginIdInput: string;
@@ -779,6 +782,9 @@ export function OqxLanding({
   connectedAddress,
   isConnectedRegistered,
   connectedUserId,
+  walletUsdtBalance = 0,
+  isWrongNetwork = false,
+  verifiedSponsor = null,
   sponsorInput,
   setSponsorInput,
   loginIdInput,
@@ -1588,6 +1594,22 @@ export function OqxLanding({
                 </div>
               ) : (
                 <div className="space-y-4">
+                  {/* Forsage.io × NexFi Pre-Flight Check Strip */}
+                  <div className="grid grid-cols-3 gap-2 text-[11px] font-semibold">
+                    <div className={`p-2.5 rounded-xl border text-center ${!isWrongNetwork && isConnected ? "bg-emerald-500/10 border-emerald-500/35 text-[#00FFA3]" : "inset-panel t-secondary"}`}>
+                      <div className="font-mono font-bold">{!isWrongNetwork && isConnected ? "✓ BEP-20" : "1. Network"}</div>
+                      <div className="text-[10px] opacity-80 mt-0.5">{NETWORK_LABEL}</div>
+                    </div>
+                    <div className={`p-2.5 rounded-xl border text-center ${isConnected && walletUsdtBalance >= 25 ? "bg-emerald-500/10 border-emerald-500/35 text-[#00FFA3]" : "inset-panel t-secondary"}`}>
+                      <div className="font-mono font-bold">{isConnected && walletUsdtBalance >= 25 ? "✓ $25+ USDT" : "2. Balance"}</div>
+                      <div className="text-[10px] font-mono opacity-80 mt-0.5">{isConnected ? `$${walletUsdtBalance.toFixed(0)} USDT` : "Need $25"}</div>
+                    </div>
+                    <div className={`p-2.5 rounded-xl border text-center ${verifiedSponsor ? "bg-emerald-500/10 border-emerald-500/35 text-[#00FFA3]" : "inset-panel t-secondary"}`}>
+                      <div className="font-mono font-bold">{verifiedSponsor ? `✓ ID #${verifiedSponsor.id}` : "3. Sponsor"}</div>
+                      <div className="text-[10px] opacity-80 mt-0.5">{verifiedSponsor ? "Verified" : "Enter ID"}</div>
+                    </div>
+                  </div>
+
                   {/* Step 1: Wallet Connection Status */}
                   <div className="p-3.5 rounded-xl inset-panel space-y-2.5">
                     <div className="flex items-center justify-between text-xs">
@@ -1622,7 +1644,7 @@ export function OqxLanding({
                     )}
                   </div>
 
-                  {/* Step 2: Sponsor ID + Register ($25 Entry) */}
+                  {/* Step 2: Sponsor ID + Live Verification Badge */}
                   <div className="space-y-2">
                     <div className="flex items-center justify-between text-xs">
                       <label className="font-bold t-secondary">2. Sponsor ID or Wallet Address</label>
@@ -1640,15 +1662,28 @@ export function OqxLanding({
                       placeholder="Enter Sponsor ID (e.g. 1001) or 0x..."
                       className="w-full inset-panel rounded-xl px-4 py-3 text-sm font-mono font-bold t-primary placeholder:opacity-55 focus:outline-none focus:border-cyan-400"
                     />
+                    {verifiedSponsor ? (
+                      <div className="text-[11px] px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-[#00FFA3] font-semibold flex items-center justify-between">
+                        <span className="flex items-center gap-1.5">
+                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                          Verified Sponsor: <strong className="font-mono">ID #{verifiedSponsor.id}</strong>
+                        </span>
+                        <span className="font-mono text-[10px] opacity-85">{shortAddr(verifiedSponsor.address)}</span>
+                      </div>
+                    ) : (
+                      <div className="text-[11px] text-rose-400 font-semibold px-1">
+                        Enter a valid registered Sponsor ID (default: 1001).
+                      </div>
+                    )}
                   </div>
 
                   <button
                     onClick={onRegister}
-                    disabled={loading || !isConnected}
-                    className="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-amber-500 hover:brightness-110 text-slate-950 font-extrabold text-sm shadow-md disabled:opacity-45 transition flex items-center justify-center gap-2"
+                    disabled={loading || !isConnected || !verifiedSponsor}
+                    className="relative overflow-hidden shimmer-overlay w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-amber-500 hover:brightness-110 text-slate-950 font-extrabold text-sm shadow-md disabled:opacity-45 transition flex items-center justify-center gap-2"
                   >
                     <UserPlus className="w-4 h-4" />
-                    {loading ? "Processing On-Chain..." : "Register & Activate ($25 USDT Entry)"}
+                    {loading ? "Confirming On-Chain..." : "Activate On-Chain Entry ($25 USDT)"}
                   </button>
 
                   {/* Optional Read-Only ID Preview (collapsible for testing/verification) */}
