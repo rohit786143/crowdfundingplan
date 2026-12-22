@@ -435,7 +435,7 @@ function OqxLogoMark({ size = 36 }: { size?: number }) {
   );
 }
 
-/** Section 11A: Interactive Live OQX Protocol Architecture Card (Institutional DeFi UI) */
+/** Giant Animated 3D Metallic OQX Emblem with Red × Blue × Gold Light Reflections */
 function OqxHeroCoreVisual({
   totalParticipants,
   onOpenRegister,
@@ -445,125 +445,104 @@ function OqxHeroCoreVisual({
   onOpenRegister: () => void;
   bscContractUrl: string;
 }) {
-  const modules = [
-    {
-      code: "01",
-      title: "Entry & On-Chain ID",
-      sub: "$25 BEP-20 Activation • Unique OQXxxxxxx ID",
-      badge: "PUBLIC",
-      dot: "bg-emerald-400",
-      border: "border-emerald-500/25 hover:border-emerald-400/60",
-    },
-    {
-      code: "02",
-      title: "2×2 Automated Placement",
-      sub: "Smart-contract spillover tree • Zero manual control",
-      badge: "ON-CHAIN",
-      dot: "bg-teal-400",
-      border: "border-teal-500/25 hover:border-teal-400/60",
-    },
-    {
-      code: "03",
-      title: "Generation & Mono-Line Flow",
-      sub: "Multi-layer continuity routed autonomously",
-      badge: "VERIFIED",
-      dot: "bg-amber-400",
-      border: "border-amber-500/25 hover:border-amber-400/60",
-    },
-    {
-      code: "04",
-      title: "NFT Royalty & Recognition",
-      sub: "Milestone tiers & verifiable community status",
-      badge: "POST-CONNECT",
-      dot: "bg-violet-400",
-      border: "border-violet-500/25 hover:border-violet-400/60",
-    },
-  ];
-
   return (
-    <div className="relative w-full max-w-[460px] mx-auto">
-      {/* Subtle Emerald-Gold Halo */}
-      <div
-        className="absolute -inset-4 rounded-3xl blur-3xl opacity-35 pointer-events-none"
+    <div className="relative w-full max-w-[440px] mx-auto py-4 sm:py-6 flex flex-col items-center justify-center select-none">
+      {/* Bright Multi-Color Red / Blue / Gold Light-Reflection Aura */}
+      <motion.div
+        animate={{ scale: [1, 1.08, 1], opacity: [0.55, 0.78, 0.55] }}
+        transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute inset-0 rounded-full blur-3xl pointer-events-none"
         style={{
           background:
-            "radial-gradient(circle at 30% 25%, rgba(16,185,129,0.45), rgba(245,158,11,0.18) 60%, transparent 80%)",
+            "radial-gradient(circle at 30% 35%, rgba(255,46,99,0.52), rgba(37,99,235,0.48) 52%, rgba(251,191,36,0.28) 80%, transparent 92%)",
         }}
       />
 
-      <div className="relative z-10 smart-card rounded-3xl p-5 sm:p-6 border border-emerald-500/25 space-y-4">
-        {/* Card Header */}
-        <div className="flex items-center justify-between pb-3.5 border-b border-[var(--border-card)]">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center">
-              <ShieldCheck className="w-5 h-5 text-emerald-400" />
-            </div>
-            <div>
-              <div className="text-xs font-extrabold t-primary tracking-wide">OQX Smart Protocol</div>
-              <div className="text-[10px] font-mono t-muted">BNB Smart Chain • BEP-20</div>
-            </div>
-          </div>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/12 border border-emerald-500/30 text-[10px] font-mono font-bold text-emerald-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            LIVE
-          </span>
+      {/* Counter-Rotating Light-Reflection Orbital Rings */}
+      <div className="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
+        {/* Outer Prismatic Ring */}
+        <div
+          className="absolute inset-0 rounded-full p-[2px] animate-spin-slow opacity-90"
+          style={{
+            background:
+              "conic-gradient(from 0deg, #ff2e63, #fbbf24, #38bdf8, #3b82f6, transparent 70%, #ff2e63)",
+          }}
+        >
+          <div className="w-full h-full rounded-full bg-[var(--bg-page)]/90 backdrop-blur-xl" />
         </div>
 
-        {/* 4 Modular Plan Architecture Rows */}
-        <div className="space-y-2.5">
-          {modules.map((m) => (
-            <motion.div
-              key={m.code}
-              whileHover={{ x: 3 }}
-              className={`inset-panel rounded-xl p-3 border ${m.border} transition flex items-center justify-between gap-3`}
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <span className="w-7 h-7 rounded-lg bg-white/5 border border-white/10 font-mono text-[11px] font-bold t-secondary flex items-center justify-center shrink-0">
-                  {m.code}
-                </span>
-                <div className="min-w-0">
-                  <div className="text-xs sm:text-sm font-bold t-primary truncate">{m.title}</div>
-                  <div className="text-[11px] t-muted truncate">{m.sub}</div>
-                </div>
-              </div>
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-white/5 text-[9.5px] font-mono font-bold t-secondary shrink-0">
-                <span className={`w-1.5 h-1.5 rounded-full ${m.dot}`} />
-                {m.badge}
-              </span>
-            </motion.div>
-          ))}
+        {/* Inner Reverse-Spinning Light Ring */}
+        <div
+          className="absolute inset-4 rounded-full p-[1.5px] animate-spin-reverse opacity-85"
+          style={{
+            background:
+              "conic-gradient(from 180deg, #38bdf8, transparent 35%, #ff3b6b, #fbbf24, transparent 80%, #38bdf8)",
+          }}
+        >
+          <div className="w-full h-full rounded-full bg-gradient-to-br from-[#1d2d5c]/80 via-[#151e3d]/85 to-[#2b173c]/80 backdrop-blur-xl" />
         </div>
 
-        {/* Live Telemetry & Quick Action Footer */}
-        <div className="pt-3 border-t border-[var(--border-card)] flex items-center justify-between gap-3">
-          <div className="flex items-center gap-4 text-xs font-mono">
-            <div>
-              <div className="text-[10px] t-muted uppercase">Participants</div>
-              <div className="font-extrabold text-emerald-400">
-                <AnimatedCounter value={totalParticipants} decimals={0} />
-              </div>
-            </div>
-            <div className="h-6 w-[1px] bg-[var(--border-card)]" />
-            <div>
-              <div className="text-[10px] t-muted uppercase">Contract</div>
-              <a
-                href={bscContractUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="font-bold t-primary hover:text-emerald-400 transition"
-              >
-                {shortAddr(PROTOCOL_ADDRESS)} ↗
-              </a>
-            </div>
+        {/* Orbiting Specular Light Nodes */}
+        <div className="absolute inset-0 animate-spin-slow pointer-events-none">
+          <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#ff3b6b] shadow-[0_0_18px_4px_rgba(255,59,107,0.85)]" />
+          <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[#38bdf8] shadow-[0_0_18px_4px_rgba(56,189,248,0.85)]" />
+        </div>
+        <div className="absolute inset-4 animate-spin-reverse pointer-events-none">
+          <span className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-3 h-3 rounded-full bg-amber-300 shadow-[0_0_16px_4px_rgba(251,191,36,0.9)]" />
+        </div>
+
+        {/* GIANT ANIMATED 3D OQX WORDMARK WITH MOVING LIGHT REFLECTION */}
+        <motion.div
+          animate={{ y: [0, -7, 0] }}
+          transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
+          className="relative z-10 flex flex-col items-center text-center px-4"
+        >
+          <div className="font-display font-extrabold text-[74px] sm:text-[96px] leading-none tracking-tight oqx-monument-text">
+            OQX
           </div>
 
-          <button
-            onClick={onOpenRegister}
-            className="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition shrink-0"
+          {/* Crisp Mirror Reflection Line */}
+          <div className="w-36 sm:w-44 h-[2px] mt-1.5 rounded-full bg-gradient-to-r from-transparent via-white/80 to-transparent opacity-80" />
+
+          {/* Subtle Inverted Light Reflection */}
+          <div
+            aria-hidden="true"
+            className="font-display font-extrabold text-[42px] sm:text-[52px] leading-none tracking-tight oqx-monument-text opacity-20 -scale-y-100 blur-[1.5px] -mt-2 pointer-events-none"
           >
-            Activate $25 →
-          </button>
-        </div>
+            OQX
+          </div>
+
+          <div className="-mt-3 text-[10px] sm:text-[11px] font-mono font-bold tracking-[0.26em] uppercase text-sky-200">
+            ONE QUEST XPERIENCE
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Sleek Floating Live Telemetry Pill below Giant OQX */}
+      <div className="relative z-10 mt-3 inline-flex flex-wrap items-center justify-center gap-3 px-4 py-2 rounded-full smart-card border border-sky-400/35 text-[11px] font-mono font-bold">
+        <span className="inline-flex items-center gap-1.5 text-emerald-300">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          LIVE BEP-20
+        </span>
+        <span className="text-white/30">•</span>
+        <span className="text-amber-300">
+          <AnimatedCounter value={totalParticipants} decimals={0} /> Members
+        </span>
+        <span className="text-white/30">•</span>
+        <a
+          href={bscContractUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="text-sky-300 hover:text-white transition"
+        >
+          {shortAddr(PROTOCOL_ADDRESS)} ↗
+        </a>
+        <button
+          onClick={onOpenRegister}
+          className="ml-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#ff2e63] to-[#2563eb] text-white font-bold hover:brightness-110 transition"
+        >
+          Join $25
+        </button>
       </div>
     </div>
   );
@@ -837,15 +816,19 @@ export function OqxLanding({
 
   return (
     <div className="min-h-screen relative t-primary bg-dotted-mesh">
-      {/* Subtle Institutional Emerald & Warm Gold Ambient Glow */}
+      {/* Bright Vibrant Red × Electric Blue × Gold Light-Reflection Beams */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div
-          className="absolute -top-44 left-[15%] w-[620px] h-[420px] rounded-full blur-3xl opacity-25"
-          style={{ background: "radial-gradient(circle, rgba(16,185,129,0.45), transparent 70%)" }}
+          className="absolute -top-36 -left-24 w-[620px] h-[520px] rounded-full blur-3xl opacity-45"
+          style={{ background: "radial-gradient(circle, rgba(255,46,99,0.52), transparent 68%)" }}
         />
         <div
-          className="absolute top-[35%] -right-32 w-[520px] h-[520px] rounded-full blur-3xl opacity-18"
-          style={{ background: "radial-gradient(circle, rgba(245,158,11,0.32), transparent 70%)" }}
+          className="absolute -top-24 right-[-6%] w-[640px] h-[560px] rounded-full blur-3xl opacity-50"
+          style={{ background: "radial-gradient(circle, rgba(37,99,235,0.62), transparent 70%)" }}
+        />
+        <div
+          className="absolute top-[44%] left-[28%] w-[560px] h-[440px] rounded-full blur-3xl opacity-30"
+          style={{ background: "radial-gradient(circle, rgba(251,191,36,0.38), rgba(56,189,248,0.3) 55%, transparent 75%)" }}
         />
       </div>
 
@@ -926,7 +909,7 @@ export function OqxLanding({
             {/* Primary CTA: Connect Wallet / Enter Dashboard */}
             <button
               onClick={handlePrimaryConnectClick}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-md transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#ff2e63] via-[#6366f1] to-[#2563eb] hover:brightness-110 text-white font-extrabold text-xs shadow-[0_8px_22px_-6px_rgba(255,46,99,0.55)] transition"
             >
               <Wallet className="w-3.5 h-3.5" />
               {isConnected && isConnectedRegistered
@@ -1046,7 +1029,7 @@ export function OqxLanding({
               <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
                 <button
                   onClick={handleOpenRegister}
-                  className="relative overflow-hidden shimmer-overlay px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-[0_12px_30px_-10px_rgba(16,185,129,0.65)] transition flex items-center justify-center gap-2"
+                  className="relative overflow-hidden shimmer-overlay px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#ff2e63] via-[#f59e0b] to-[#2563eb] hover:brightness-110 text-white font-extrabold text-sm shadow-[0_14px_34px_-10px_rgba(255,46,99,0.65)] transition flex items-center justify-center gap-2"
                 >
                   <Sparkles className="w-4 h-4" />
                   {t.hero.primaryCta}
@@ -1056,10 +1039,10 @@ export function OqxLanding({
                   href={bscContractUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-5 py-3.5 rounded-xl inset-panel hover:border-emerald-400/60 t-primary font-bold text-sm transition flex items-center justify-center gap-2"
+                  className="px-5 py-3.5 rounded-xl inset-panel hover:border-[#38bdf8] t-primary font-bold text-sm transition flex items-center justify-center gap-2"
                 >
                   {t.hero.secondaryCta}
-                  <ArrowUpRight className="w-4 h-4 text-emerald-400" />
+                  <ArrowUpRight className="w-4 h-4 text-sky-400" />
                 </a>
               </div>
 
