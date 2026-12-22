@@ -517,33 +517,6 @@ function OqxHeroCoreVisual({
           </div>
         </motion.div>
       </div>
-
-      {/* Sleek Floating Live Telemetry Pill below Giant OQX */}
-      <div className="relative z-10 mt-3 inline-flex flex-wrap items-center justify-center gap-3 px-4 py-2 rounded-full smart-card border border-sky-400/35 text-[11px] font-mono font-bold">
-        <span className="inline-flex items-center gap-1.5 text-emerald-300">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          LIVE BEP-20
-        </span>
-        <span className="text-white/30">•</span>
-        <span className="text-amber-300">
-          <AnimatedCounter value={totalParticipants} decimals={0} /> Members
-        </span>
-        <span className="text-white/30">•</span>
-        <a
-          href={bscContractUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="text-sky-300 hover:text-white transition"
-        >
-          {shortAddr(PROTOCOL_ADDRESS)} ↗
-        </a>
-        <button
-          onClick={onOpenRegister}
-          className="ml-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#ff2e63] to-[#2563eb] text-white font-bold hover:brightness-110 transition"
-        >
-          Join $25
-        </button>
-      </div>
     </div>
   );
 }
