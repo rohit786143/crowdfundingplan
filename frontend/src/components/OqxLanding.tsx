@@ -1074,14 +1074,19 @@ export function OqxLanding({
               transition={{ duration: 0.4 }}
               className="lg:col-span-7 space-y-5 pt-2 sm:pt-4"
             >
-              <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-extrabold tracking-tight leading-[1.04] t-primary">
+              <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-extrabold tracking-tight leading-[1.08] t-primary">
                 {lang === "en" ? (
                   <>
-                    Own Your Ecosystem.{" "}
-                    <span className="oqx-grad-cyber">Verified Entirely On-Chain.</span>
+                    <span className="block t-primary">Own Your Ecosystem.</span>
+                    <span className="block oqx-line-mix">Verified On-Chain.</span>
+                    <span className="block oqx-line-emerald">Built For Global Freedom.</span>
                   </>
                 ) : (
-                  t.hero.title
+                  <>
+                    <span className="block t-primary">अपना इकोसिस्टम खुद संभालें।</span>
+                    <span className="block oqx-line-mix">पूरी तरह ऑन-चेन सत्यापित।</span>
+                    <span className="block oqx-line-emerald">वैश्विक Web3 आज़ादी के लिए।</span>
+                  </>
                 )}
               </h1>
 
