@@ -417,97 +417,18 @@ const COPY = {
    CUSTOM 3D-STYLE VECTOR VISUALS (OQX BLUEPRINT SECTION 11 — ZERO CASH/COINS)
    ============================================================================ */
 
-/** Exact Continuous-Wave OQX Brand Monogram (Reusable for Navbar, Footer, Modal & Giant Hero) */
-function OqxRibbonSvg({
-  className = "w-14 h-auto",
-  animated = false,
-  idPrefix = "oqx",
-}: {
-  className?: string;
-  animated?: boolean;
-  idPrefix?: string;
-}) {
-  // Exact 3-loop continuous infinity-wave geometry matching user's reference logo (r=42, centers x=64,154,244, y=64)
-  // Path A: Left O -> S-curve down into Middle bottom -> sharp vertical drop
-  const pathA =
-    "M 96 89 A 42 42 0 1 1 97 38 C 107 52, 113 76, 123 90 A 42 42 0 0 0 187 88 L 187 107";
-  // Path B: Middle upper arc -> S-curve down into Right C bottom
-  const pathB =
-    "M 124 37 A 42 42 0 0 1 187 38 C 197 52, 203 76, 213 90 A 42 42 0 0 0 276 89";
-  // Path C: Right C upper arc
-  const pathC = "M 214 37 A 42 42 0 0 1 276 39";
-
+function OqxLogoMark({ size = 36 }: { size?: number }) {
   return (
-    <svg viewBox="10 10 280 108" className={className} fill="none" aria-label="OQX Logo">
-      <defs>
-        <linearGradient id={`${idPrefix}-grad`} x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#FF2E63" />
-          <stop offset="35%" stopColor="#FBBF24" />
-          <stop offset="70%" stopColor="#38BDF8" />
-          <stop offset="100%" stopColor="#00FFA3" />
-        </linearGradient>
-        <filter id={`${idPrefix}-glow`} x="-25%" y="-25%" width="150%" height="150%">
-          <feGaussianBlur stdDeviation="4" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-
-      {/* Crisp Base Monogram (Pure White / High Contrast) */}
-      <g
-        stroke={animated ? "rgba(255,255,255,0.34)" : "#FFFFFF"}
-        strokeWidth="9.5"
-        strokeLinecap="butt"
-        strokeLinejoin="miter"
-      >
-        <path d={pathA} />
-        <path d={pathB} />
-        <path d={pathC} />
-      </g>
-
-      {animated && (
-        <>
-          {/* Glowing Neon Snake Beam Flowing Along the Exact Ribbon Curves */}
-          <g
-            stroke={`url(#${idPrefix}-grad)`}
-            strokeWidth="10"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            filter={`url(#${idPrefix}-glow)`}
-          >
-            <path d={pathA} className="oqx-snake-beam" />
-            <path d={pathB} className="oqx-snake-beam" style={{ animationDelay: "0.75s" }} />
-            <path d={pathC} className="oqx-snake-beam" style={{ animationDelay: "1.35s" }} />
-          </g>
-
-          {/* Bright White Specular Comet Head Racing Inside the Snake */}
-          <g
-            stroke="#FFFFFF"
-            strokeWidth="4"
-            strokeLinecap="round"
-            filter={`url(#${idPrefix}-glow)`}
-          >
-            <path d={pathA} className="oqx-snake-head" />
-            <path d={pathB} className="oqx-snake-head" style={{ animationDelay: "0.75s" }} />
-          </g>
-        </>
-      )}
-    </svg>
+    <img
+      src="/images/oqx-logo-compact.png"
+      alt="OQX — One Quest Xperience"
+      style={{ height: size }}
+      className="w-auto object-contain shrink-0 drop-shadow-[0_2px_10px_rgba(56,189,248,0.35)]"
+    />
   );
 }
 
-function OqxLogoMark({ size = 44 }: { size?: number }) {
-  const width = Math.round(size * 1.65);
-  return (
-    <div style={{ width }} className="shrink-0 flex items-center">
-      <OqxRibbonSvg className="w-full h-auto" animated={false} idPrefix="nav" />
-    </div>
-  );
-}
-
-/** Giant Frameless Animated OQX Ribbon Monogram (No Circle — Large & Clean) */
+/** Giant Frameless Animated OQX Official Logo PNG Showcase (Hero Right) */
 function OqxHeroCoreVisual({
   totalParticipants: _totalParticipants,
   onOpenRegister: _onOpenRegister,
@@ -518,28 +439,30 @@ function OqxHeroCoreVisual({
   bscContractUrl: string;
 }) {
   return (
-    <div className="relative w-full max-w-[520px] mx-auto py-6 sm:py-10 flex flex-col items-center justify-center select-none">
-      {/* Subtle Ambient Violet / Rose / Sky Glow Behind the Giant Frameless Logo */}
+    <div className="relative w-full max-w-[540px] mx-auto py-4 sm:py-8 flex flex-col items-center justify-center select-none">
+      {/* Subtle Ambient Cyan / Violet / Purple Halo Behind the Official PNG Logo */}
       <motion.div
-        animate={{ scale: [1, 1.06, 1], opacity: [0.42, 0.65, 0.42] }}
+        animate={{ scale: [1, 1.07, 1], opacity: [0.45, 0.72, 0.45] }}
         transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
         className="absolute inset-0 rounded-full blur-3xl pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse at 50% 50%, rgba(168,85,247,0.42), rgba(255,46,99,0.22) 48%, rgba(56,189,248,0.18) 72%, transparent 90%)",
+            "radial-gradient(ellipse at 50% 50%, rgba(139,92,246,0.48), rgba(56,189,248,0.28) 52%, transparent 82%)",
         }}
       />
 
-      {/* Giant Frameless Animated Snake-Light Logo */}
+      {/* Floating Official Transparent PNG Logo */}
       <motion.div
-        animate={{ y: [0, -8, 0] }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className="relative z-10 w-full flex flex-col items-center justify-center px-2"
+        animate={{ y: [0, -9, 0] }}
+        transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
+        whileHover={{ scale: 1.03 }}
+        className="relative z-10 w-full flex items-center justify-center px-1"
       >
-        <OqxRibbonSvg className="w-[300px] sm:w-[420px] lg:w-[460px] h-auto overflow-visible" animated={true} idPrefix="hero" />
-        <div className="mt-5 text-[11px] sm:text-xs font-sans font-semibold tracking-[0.34em] uppercase text-slate-200/85">
-          ONE QUEST XPERIENCE
-        </div>
+        <img
+          src="/images/oqx-logo-full.png"
+          alt="OQX — One Quest Xperience"
+          className="w-full max-w-[330px] sm:max-w-[460px] lg:max-w-[500px] h-auto object-contain drop-shadow-[0_14px_34px_rgba(56,189,248,0.38)]"
+        />
       </motion.div>
     </div>
   );
@@ -1121,21 +1044,17 @@ export function OqxLanding({
           ===================================================================== */}
       <header className="sticky top-1.5 z-40 px-2.5 sm:px-6 pt-1.5 w-full">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-2.5 rounded-full oqx-nav-pill flex items-center justify-between gap-2 min-w-0">
-          {/* Brand Logo: OQX */}
-          <a href="#top" className="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            <OqxLogoMark size={32} />
-            <div className="leading-tight">
-              <div className="text-base sm:text-lg font-extrabold tracking-wider t-primary flex items-center gap-1.5">
-                OQX
-                <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-[#00FFA3] border border-emerald-500/30">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#00FFA3] animate-pulse" />
-                  BEP-20 Live
-                </span>
-              </div>
-              <div className="hidden sm:block text-[10px] font-semibold tracking-widest uppercase t-muted">
-                One Quest Xperience
-              </div>
-            </div>
+          {/* Brand Logo: Official OQX Transparent PNG */}
+          <a href="#top" className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <img
+              src="/images/oqx-logo-compact.png"
+              alt="OQX — One Quest Xperience"
+              className="h-7 sm:h-9 w-auto object-contain drop-shadow-[0_2px_10px_rgba(56,189,248,0.35)]"
+            />
+            <span className="hidden md:inline-flex items-center gap-1 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-[#00FFA3] border border-emerald-500/30">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#00FFA3] animate-pulse" />
+              BEP-20 Live
+            </span>
           </a>
 
           {/* Primary Menu Links */}
@@ -1825,15 +1744,11 @@ export function OqxLanding({
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
               {/* Brand */}
               <div className="md:col-span-5 space-y-3">
-                <div className="flex items-center gap-2.5">
-                  <OqxLogoMark size={34} />
-                  <div>
-                    <div className="font-extrabold text-base tracking-wider t-primary">OQX Network</div>
-                    <div className="text-[10px] font-mono uppercase tracking-widest t-muted">
-                      One Quest Xperience • BNB Smart Chain
-                    </div>
-                  </div>
-                </div>
+                <img
+                  src="/images/oqx-logo-full.png"
+                  alt="OQX — One Quest Xperience"
+                  className="h-12 sm:h-14 w-auto object-contain drop-shadow-[0_4px_16px_rgba(56,189,248,0.3)]"
+                />
                 <p className="text-xs t-secondary leading-relaxed max-w-sm">
                   {t.hero.subtitle}
                 </p>

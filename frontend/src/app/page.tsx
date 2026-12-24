@@ -1174,21 +1174,19 @@ function UserAppInner() {
             <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
               {/* Brand */}
               <div className="flex items-center gap-3">
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 via-sky-500 to-amber-500 flex items-center justify-center text-slate-950 font-black text-xs shadow-md"
-                >
-                  OQX
-                </motion.div>
+                <img
+                  src="/images/oqx-logo-compact.png"
+                  alt="OQX"
+                  className="h-7 sm:h-9 w-auto object-contain drop-shadow-[0_2px_10px_rgba(56,189,248,0.35)]"
+                />
                 <div>
-                  <div className="font-extrabold text-sm sm:text-base tracking-tight flex items-center gap-2 t-primary">
-                    <span>OQX Network</span>
+                  <div className="font-extrabold text-xs sm:text-sm tracking-tight flex items-center gap-2 t-primary">
                     <span className="inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-[#00FFA3] border border-emerald-500/30">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#00FFA3] animate-pulse" />
                       {NETWORK_LABEL}
                     </span>
                   </div>
-                  <div className="text-[11px] font-mono font-semibold t-secondary">
+                  <div className="text-[11px] font-mono font-semibold t-secondary mt-0.5">
                     {userInfo ? formatOqxId(userInfo.id) : "OQX..."} • {shortAddr(sessionAddress)}
                   </div>
                 </div>

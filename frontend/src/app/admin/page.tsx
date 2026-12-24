@@ -539,6 +539,11 @@ export default function AdminPanelPage() {
               >
                 <ArrowLeft className="w-4 h-4" />
               </Link>
+              <img
+                src="/images/oqx-logo-compact.png"
+                alt="OQX"
+                className="h-7 sm:h-8 w-auto object-contain hidden sm:block drop-shadow-[0_2px_10px_rgba(56,189,248,0.35)]"
+              />
               <div>
                 <h1 className="font-extrabold text-base flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-cyan-400" />
