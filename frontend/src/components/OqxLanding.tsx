@@ -1043,13 +1043,13 @@ export function OqxLanding({
           1. FLOATING PILL NAVIGATION BAR (TIGHT GAP BELOW TOP TICKER)
           ===================================================================== */}
       <header className="sticky top-1.5 z-40 px-2.5 sm:px-6 pt-1.5 w-full">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-2.5 rounded-full oqx-nav-pill flex items-center justify-between gap-2 min-w-0">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-2.5 rounded-full oqx-nav-pill flex items-center justify-between gap-2 min-w-0 overflow-hidden">
           {/* Brand Logo: Official OQX Transparent PNG */}
           <a href="#top" className="flex items-center gap-2 sm:gap-3 shrink-0">
             <img
               src="/images/oqx-logo-compact.png"
               alt="OQX — One Quest Xperience"
-              className="h-7 sm:h-9 w-auto object-contain drop-shadow-[0_2px_10px_rgba(56,189,248,0.35)]"
+              className="h-5 sm:h-8 md:h-9 w-auto object-contain drop-shadow-[0_2px_10px_rgba(56,189,248,0.35)]"
             />
             <span className="hidden md:inline-flex items-center gap-1 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-[#00FFA3] border border-emerald-500/30">
               <span className="w-1.5 h-1.5 rounded-full bg-[#00FFA3] animate-pulse" />
@@ -1098,12 +1098,14 @@ export function OqxLanding({
               </button>
             </div>
 
-            <ThemeToggleButton />
+            <div className="hidden sm:block">
+              <ThemeToggleButton />
+            </div>
 
             {/* Single Primary CTA: Connect Wallet (Auto-routes to Dashboard if registered, else Register) */}
             <button
               onClick={handlePrimaryConnectClick}
-              className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-blue-600 hover:bg-blue-500 border border-sky-400/45 text-white font-bold text-[11px] sm:text-xs whitespace-nowrap shadow-[0_6px_18px_-6px_rgba(37,99,235,0.65)] transition"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full sm:rounded-xl bg-blue-600 hover:bg-blue-500 border border-sky-400/45 text-white font-bold text-[11px] sm:text-xs whitespace-nowrap shadow-[0_6px_18px_-6px_rgba(37,99,235,0.65)] transition"
             >
               <Wallet className="w-3.5 h-3.5 shrink-0" />
               {isConnected && isConnectedRegistered
@@ -1116,7 +1118,7 @@ export function OqxLanding({
             {isConnected && onDisconnectWallet && (
               <button
                 onClick={onDisconnectWallet}
-                className="p-2 rounded-xl inset-panel hover:border-rose-400/60 text-rose-400 transition"
+                className="p-1.5 sm:p-2 rounded-full sm:rounded-xl inset-panel hover:border-rose-400/60 text-rose-400 transition shrink-0"
                 title="Disconnect Wallet"
               >
                 <LogOut className="w-3.5 h-3.5" />
@@ -1126,7 +1128,7 @@ export function OqxLanding({
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-xl inset-panel t-primary"
+              className="lg:hidden p-1.5 sm:p-2 rounded-full sm:rounded-xl inset-panel t-primary shrink-0"
               aria-label="Toggle Menu"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -1161,6 +1163,7 @@ export function OqxLanding({
                 </a>
               </div>
               <div className="flex items-center gap-2 pt-2 border-t border-[var(--border-card)]">
+                <ThemeToggleButton />
                 <button
                   onClick={() => setLang(lang === "en" ? "hi" : "en")}
                   className="px-3 py-2 rounded-xl inset-panel text-xs font-bold t-primary flex items-center gap-1.5"
