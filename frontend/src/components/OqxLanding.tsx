@@ -1462,7 +1462,10 @@ export function OqxLanding({
                     ) : (
                       <button
                         type="button"
-                        onClick={() => openConnectModal?.()}
+                        onClick={() => {
+                          onRequestConnect?.();
+                          openConnectModal?.();
+                        }}
                         className="btn btn-primary w-full"
                         style={{ width: "100%", padding: "11px 16px" }}
                       >

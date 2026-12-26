@@ -4,6 +4,8 @@ import React, { useEffect, useState, useCallback, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useAccount, useWalletClient, useSwitchChain, useDisconnect } from "wagmi";
+import { getWalletClient } from "wagmi/actions";
+import { wagmiConfig } from "@/lib/wagmi";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { isAddress, type Address } from "viem";
 import { motion, AnimatePresence } from "framer-motion";
@@ -791,15 +793,59 @@ function UserAppInner() {
       let client: any = null;
       if (isConnected && connectedWallet?.toLowerCase() === signerAddress.toLowerCase()) {
         if (!IS_LOCAL && connectedChainId !== CHAIN_ID) {
-          setToast({ type: "info", msg: "Switching wallet to BSC Testnet..." });
+          setToast({
+            type: "info",
+            msg: `Switching wallet to ${IS_TESTNET ? "BSC Testnet" : "BNB Smart Chain"}...`,
+          });
           try {
             await switchChainAsync({ chainId: CHAIN_ID });
-          } catch {
-            setToast({ type: "error", msg: "Please switch your wallet network to BSC Testnet (Chain ID 97)." });
-            return false;
+          } catch (switchErr: any) {
+            // If network is not yet added in SafePal / MetaMask / Trust (4902), add it automatically
+            const eth = typeof window !== "undefined" ? (window as any).ethereum : null;
+            if (eth && (switchErr?.code === 4902 || String(switchErr?.message || "").includes("4902"))) {
+              try {
+                await eth.request({
+                  method: "wallet_addEthereumChain",
+                  params: [
+                    IS_TESTNET
+                      ? {
+                          chainId: "0x61",
+                          chainName: "BNB Smart Chain Testnet",
+                          nativeCurrency: { name: "tBNB", symbol: "tBNB", decimals: 18 },
+                          rpcUrls: ["https://data-seed-prebsc-1-s1.bnbchain.org:8545"],
+                          blockExplorerUrls: ["https://testnet.bscscan.com"],
+                        }
+                      : {
+                          chainId: "0x38",
+                          chainName: "BNB Smart Chain",
+                          nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 },
+                          rpcUrls: ["https://bsc-dataseed.binance.org/"],
+                          blockExplorerUrls: ["https://bscscan.com"],
+                        },
+                  ],
+                });
+              } catch {
+                setToast({
+                  type: "error",
+                  msg: `Please switch your wallet network to ${IS_TESTNET ? "BSC Testnet (Chain ID 97)" : "BNB Smart Chain (Chain ID 56)"}.`,
+                });
+                return false;
+              }
+            } else {
+              setToast({
+                type: "error",
+                msg: `Please switch your wallet network to ${IS_TESTNET ? "BSC Testnet (Chain ID 97)" : "BNB Smart Chain (Chain ID 56)"}.`,
+              });
+              return false;
+            }
           }
         }
-        client = wagmiWalletClient;
+        // Always fetch a fresh walletClient on the active chain so signing works immediately after switchChain
+        try {
+          client = await getWalletClient(wagmiConfig, { chainId: CHAIN_ID });
+        } catch {
+          client = wagmiWalletClient;
+        }
       } else if (IS_LOCAL) {
         client = getDemoWalletClient(signerAddress);
       }

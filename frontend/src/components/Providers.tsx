@@ -5,7 +5,7 @@ import { WagmiProvider } from "wagmi";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { RainbowKitProvider, darkTheme, lightTheme } from "@rainbow-me/rainbowkit";
 import "@rainbow-me/rainbowkit/styles.css";
-import { wagmiConfig } from "@/lib/wagmi";
+import { wagmiConfig, activeChain } from "@/lib/wagmi";
 import { TOP_20_LANGUAGES, type LangCode } from "@/lib/i18n";
 
 type ThemeMode = "dark" | "light";
@@ -83,6 +83,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
         <WagmiProvider config={wagmiConfig}>
           <QueryClientProvider client={queryClient}>
             <RainbowKitProvider
+              initialChain={activeChain}
+              modalSize="compact"
+              showRecentTransactions={false}
               theme={
                 theme === "dark"
                   ? darkTheme({
