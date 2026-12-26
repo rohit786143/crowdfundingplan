@@ -1,7 +1,19 @@
 import type { Metadata } from "next";
-import { Outfit, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Inter, Manrope, Outfit, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  weight: ["400", "500", "600", "700", "800"],
+});
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -22,9 +34,9 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "OQX — One Quest Xperience | Decentralized Web3 Ecosystem on BNB Smart Chain",
+  title: "OQX Network — One Quest Xperience",
   description:
-    "OQX (One Quest Xperience) is a non-custodial, smart-contract-driven Web3 community ecosystem on BNB Smart Chain (BEP20).",
+    "OQX Network — One Quest Xperience. A connected digital ecosystem for learning, community and Web3 exploration on BNB Smart Chain.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -32,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       data-theme="dark"
-      className={`${outfit.variable} ${jakarta.variable} ${jetbrains.variable}`}
+      className={`${inter.variable} ${manrope.variable} ${outfit.variable} ${jakarta.variable} ${jetbrains.variable}`}
     >
       <body className="min-h-screen font-sans antialiased selection:bg-amber-400/25 selection:text-amber-300 overflow-x-hidden">
         <Providers>{children}</Providers>
