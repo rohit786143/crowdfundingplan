@@ -126,11 +126,8 @@ export function OqxLanding({
   const handlePrimaryConnectClick = () => {
     setMenuOpen(false);
     if (!isConnected) {
-      if (onRequestConnect) {
-        onRequestConnect();
-      } else {
-        openConnectModal?.();
-      }
+      onRequestConnect?.();
+      openConnectModal?.();
       return;
     }
     if (isConnectedRegistered) {
