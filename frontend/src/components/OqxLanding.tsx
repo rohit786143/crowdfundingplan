@@ -27,6 +27,7 @@ import {
 import { getTranslations } from "@/lib/i18n";
 import { useLanguage } from "@/components/Providers";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { NetworkNodesBg } from "@/components/NetworkNodesBg";
 import "@/app/oqx-landing.css";
 
 export interface PublicActivityRow {
@@ -140,6 +141,18 @@ export function OqxLanding({
     }
   };
 
+  // Explore OQX button -> Login flow (Direct Dashboard if registered, otherwise Login modal with Wallet + User ID login)
+  const handleExploreLogin = () => {
+    setMenuOpen(false);
+    if (isConnected && isConnectedRegistered) {
+      onEnterDashboard();
+      return;
+    }
+    setShowIdPreview(true);
+    setModalTab("connect");
+    setModalOpen(true);
+  };
+
   const handleCopyContract = async () => {
     try {
       await navigator.clipboard.writeText(PROTOCOL_ADDRESS);
@@ -200,6 +213,7 @@ export function OqxLanding({
 
   return (
     <div className="oqx-ref-page">
+      <NetworkNodesBg />
       {/* =====================================================================
           STICKY HEADER
           ===================================================================== */}
@@ -314,13 +328,11 @@ export function OqxLanding({
               <div className="hero-actions">
                 <button
                   type="button"
-                  onClick={handlePrimaryConnectClick}
+                  onClick={handleExploreLogin}
                   className="btn btn-primary"
                 >
                   {isConnected && isConnectedRegistered
                     ? t.hero.ctaDashboard
-                    : isConnected
-                    ? t.hero.ctaGetStarted
                     : t.hero.ctaExplore}
                   <span>→</span>
                 </button>
