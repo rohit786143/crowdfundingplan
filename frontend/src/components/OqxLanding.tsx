@@ -433,7 +433,7 @@ export function OqxLanding({
               <div className="about-visual reveal">
                 <img
                   alt="A glowing digital Earth surrounded by connected network nodes, representing the OQX global community"
-                  src="/images/ref/about-globe.webp"
+                  src="/images/ref/about-globe-v2.jpg"
                 />
                 <div className="visual-caption">
                   <small>{t.about.captionSmall}</small>
