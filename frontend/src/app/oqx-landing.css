@@ -332,13 +332,42 @@ html[dir="rtl"] .oqx-ref-page .step:not(:last-child)::after {
   position: absolute;
   left: 53.95%;
   top: 39.2%;
-  width: 20.1%;
+  width: 18.4%;
   aspect-ratio: 1 / 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
+  overflow: hidden;
   pointer-events: none;
   z-index: 2;
   animation: oqxHeroGlobeFloat 4.6s ease-in-out infinite;
+  box-shadow: 0 0 28px rgba(0, 198, 255, 0.35);
+}
+
+.oqx-ref-page .hero-globe-backdrop {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #081c42 0%, #050a1e 85%, rgba(5, 5, 11, 0) 100%);
+}
+
+.oqx-ref-page .hero-globe-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  transform-origin: center center;
+  animation: oqxHeroExactSpin 28s linear infinite;
+}
+
+@keyframes oqxHeroExactSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes oqxHeroGlobeFloat {
