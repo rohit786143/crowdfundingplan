@@ -61,7 +61,11 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
         <div
           role="listbox"
           aria-label="Languages"
-          className="absolute right-0 mt-2 w-52 max-h-80 overflow-y-auto rounded-2xl border border-[rgba(132,132,211,0.32)] bg-[#0c0f22]/98 backdrop-blur-xl shadow-[0_20px_55px_rgba(0,0,0,0.65)] p-1.5 z-[300]"
+          style={{
+            backgroundColor: "#0b0e1f",
+            borderColor: "rgba(132, 132, 211, 0.42)",
+          }}
+          className="absolute right-0 mt-2 w-56 max-h-80 overflow-y-auto rounded-2xl border shadow-[0_24px_60px_rgba(0,0,0,0.85)] p-1.5 z-[300]"
         >
           <div className="px-2.5 py-1.5 text-[9px] font-extrabold tracking-[0.16em] uppercase text-[#858aa6]">
             Select Language (Top 10)
