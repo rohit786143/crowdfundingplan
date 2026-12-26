@@ -308,15 +308,36 @@ html[dir="rtl"] .oqx-ref-page .step:not(:last-child)::after {
   pointer-events: none;
 }
 
+.oqx-ref-page .hero-art-stage {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 1672 / 941;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
 .oqx-ref-page .hero-art img {
   display: block;
-  width: auto;
+  width: 100%;
   height: 100%;
   max-width: none;
-  object-fit: contain;
+  object-fit: cover;
   object-position: right center;
   opacity: 1;
-  flex: 0 0 auto;
+}
+
+.oqx-ref-page .hero-globe-spinner {
+  position: absolute;
+  left: 52.1%;
+  top: 46.1%;
+  width: 24.5%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .oqx-ref-page .hero::before {
@@ -631,7 +652,19 @@ html[dir="rtl"] .oqx-ref-page .step:not(:last-child)::after {
   min-height: 0;
   object-fit: cover;
   object-position: center center;
-  opacity: 0.92;
+  opacity: 0.95;
+  border-radius: 50%;
+  transform-origin: center center;
+  animation: oqxGlobeSpin 34s linear infinite;
+}
+
+@keyframes oqxGlobeSpin {
+  0% {
+    transform: scale(1.06) rotate(0deg);
+  }
+  100% {
+    transform: scale(1.06) rotate(360deg);
+  }
 }
 
 .oqx-ref-page .about-visual::after {
@@ -2134,6 +2167,14 @@ html[dir="rtl"] .oqx-ref-page .step:not(:last-child)::after {
     height: 60%;
     width: 100%;
     display: block;
+  }
+  .oqx-ref-page .hero-art-stage {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .oqx-ref-page .hero-globe-spinner {
+    display: none;
   }
   .oqx-ref-page .hero-art img {
     width: 100%;
