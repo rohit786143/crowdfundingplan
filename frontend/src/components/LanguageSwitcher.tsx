@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Globe } from "lucide-react";
-import { TOP_10_LANGUAGES, type LangCode } from "@/lib/i18n";
+import { TOP_20_LANGUAGES, type LangCode } from "@/lib/i18n";
 import { useLanguage } from "@/components/Providers";
 
 interface LanguageSwitcherProps {
@@ -14,7 +14,7 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const current = TOP_10_LANGUAGES.find((l) => l.code === lang) ?? TOP_10_LANGUAGES[0];
+  const current = TOP_20_LANGUAGES.find((l) => l.code === lang) ?? TOP_20_LANGUAGES[0];
 
   useEffect(() => {
     const onClickOutside = (e: MouseEvent) => {
@@ -67,10 +67,7 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
           }}
           className="absolute right-0 mt-2 w-56 max-h-80 overflow-y-auto rounded-2xl border shadow-[0_24px_60px_rgba(0,0,0,0.85)] p-1.5 z-[300]"
         >
-          <div className="px-2.5 py-1.5 text-[9px] font-extrabold tracking-[0.16em] uppercase text-[#858aa6]">
-            Select Language (Top 10)
-          </div>
-          {TOP_10_LANGUAGES.map((item) => {
+          {TOP_20_LANGUAGES.map((item) => {
             const active = item.code === lang;
             return (
               <button

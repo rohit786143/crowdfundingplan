@@ -180,15 +180,149 @@ export async function fetchAllProtocolEvents(): Promise<any[]> {
   }
 }
 
+export interface RankTheme {
+  rank: number;
+  name: string;
+  tier: string;
+  ringPrimary: string;
+  ringSecondary: string;
+  glow: string;
+  xGradStart: string;
+  xGradMid: string;
+  xGradEnd: string;
+  xStroke: string;
+  pillClass: string;
+  borderClass: string;
+}
+
+export const RANK_THEMES: RankTheme[] = [
+  {
+    rank: 0,
+    name: "X",
+    tier: "Bronze",
+    ringPrimary: "#E8934A",
+    ringSecondary: "#9A4D16",
+    glow: "rgba(232, 147, 74, 0.72)",
+    xGradStart: "#F6BE86",
+    xGradMid: "#C47030",
+    xGradEnd: "#5A2B0C",
+    xStroke: "#FCD5A8",
+    pillClass: "bg-[#cd7f32]/20 text-[#f4b375] border-[#e8934a]/50",
+    borderClass: "ring-[#e8934a]/60",
+  },
+  {
+    rank: 1,
+    name: "X1",
+    tier: "Silver",
+    ringPrimary: "#E2E8F0",
+    ringSecondary: "#64748B",
+    glow: "rgba(226, 232, 240, 0.68)",
+    xGradStart: "#FFFFFF",
+    xGradMid: "#94A3B8",
+    xGradEnd: "#334155",
+    xStroke: "#F1F5F9",
+    pillClass: "bg-slate-300/20 text-slate-200 border-slate-300/50",
+    borderClass: "ring-slate-300/60",
+  },
+  {
+    rank: 2,
+    name: "X2",
+    tier: "Gold",
+    ringPrimary: "#FDE047",
+    ringSecondary: "#D97706",
+    glow: "rgba(251, 191, 36, 0.75)",
+    xGradStart: "#FEF08A",
+    xGradMid: "#F59E0B",
+    xGradEnd: "#78350F",
+    xStroke: "#FEF9C3",
+    pillClass: "bg-amber-400/20 text-amber-300 border-amber-400/55",
+    borderClass: "ring-amber-400/65",
+  },
+  {
+    rank: 3,
+    name: "X3",
+    tier: "Diamond",
+    ringPrimary: "#A5F3FC",
+    ringSecondary: "#06B6D4",
+    glow: "rgba(103, 232, 249, 0.8)",
+    xGradStart: "#ECFEFF",
+    xGradMid: "#38BDF8",
+    xGradEnd: "#0E7490",
+    xStroke: "#CFFAFE",
+    pillClass: "bg-cyan-400/20 text-cyan-200 border-cyan-300/55",
+    borderClass: "ring-cyan-300/65",
+  },
+  {
+    rank: 4,
+    name: "X4",
+    tier: "Sapphire",
+    ringPrimary: "#60A5FA",
+    ringSecondary: "#1D4ED8",
+    glow: "rgba(59, 130, 246, 0.8)",
+    xGradStart: "#BFDBFE",
+    xGradMid: "#2563EB",
+    xGradEnd: "#1E3A8A",
+    xStroke: "#93C5FD",
+    pillClass: "bg-blue-500/20 text-blue-300 border-blue-400/55",
+    borderClass: "ring-blue-400/65",
+  },
+  {
+    rank: 5,
+    name: "X5",
+    tier: "Ruby",
+    ringPrimary: "#FB7185",
+    ringSecondary: "#BE123C",
+    glow: "rgba(244, 63, 94, 0.82)",
+    xGradStart: "#FECDD3",
+    xGradMid: "#E11D48",
+    xGradEnd: "#881337",
+    xStroke: "#FDA4AF",
+    pillClass: "bg-rose-500/20 text-rose-300 border-rose-400/55",
+    borderClass: "ring-rose-400/65",
+  },
+  {
+    rank: 6,
+    name: "X6",
+    tier: "Emerald",
+    ringPrimary: "#34D399",
+    ringSecondary: "#047857",
+    glow: "rgba(16, 185, 129, 0.8)",
+    xGradStart: "#A7F3D0",
+    xGradMid: "#10B981",
+    xGradEnd: "#064E3B",
+    xStroke: "#6EE7B7",
+    pillClass: "bg-emerald-500/20 text-emerald-300 border-emerald-400/55",
+    borderClass: "ring-emerald-400/65",
+  },
+  {
+    rank: 7,
+    name: "X7",
+    tier: "Amethyst",
+    ringPrimary: "#E879F9",
+    ringSecondary: "#7E22CE",
+    glow: "rgba(192, 132, 252, 0.85)",
+    xGradStart: "#F5D0FE",
+    xGradMid: "#A855F7",
+    xGradEnd: "#4C1D95",
+    xStroke: "#F0ABFC",
+    pillClass: "bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-400/55",
+    borderClass: "ring-fuchsia-400/70",
+  },
+];
+
+export function getRankTheme(rankIndex: number): RankTheme {
+  return RANK_THEMES[Math.max(0, Math.min(rankIndex, RANK_THEMES.length - 1))] ?? RANK_THEMES[0];
+}
+
 export const RANK_TABLE = [
-  { rank: 0, name: "Entry R.", price: 10, seats: 2, turnover: 20, upgrade: 20, profit: 0 },
-  { rank: 1, name: "R1", price: 20, seats: 4, turnover: 80, upgrade: 40, profit: 40 },
-  { rank: 2, name: "R2", price: 40, seats: 8, turnover: 320, upgrade: 120, profit: 200 },
-  { rank: 3, name: "R3", price: 120, seats: 16, turnover: 1920, upgrade: 600, profit: 1320 },
-  { rank: 4, name: "R4", price: 600, seats: 32, turnover: 19200, upgrade: 2400, profit: 16800 },
-  { rank: 5, name: "R5", price: 2400, seats: 64, turnover: 153600, upgrade: 7200, profit: 146400 },
-  { rank: 6, name: "R6", price: 7200, seats: 128, turnover: 921600, upgrade: 21600, profit: 900000 },
-  { rank: 7, name: "R7", price: 21600, seats: 256, turnover: 5529600, upgrade: 0, profit: 5529600 },
+  { rank: 0, name: "X", tier: "Bronze", price: 10, seats: 2, turnover: 20, upgrade: 20, profit: 0 },
+  { rank: 1, name: "X1", tier: "Silver", price: 20, seats: 4, turnover: 80, upgrade: 40, profit: 40 },
+  { rank: 2, name: "X2", tier: "Gold", price: 40, seats: 8, turnover: 320, upgrade: 120, profit: 200 },
+  { rank: 3, name: "X3", tier: "Diamond", price: 120, seats: 16, turnover: 1920, upgrade: 600, profit: 1320 },
+  { rank: 4, name: "X4", tier: "Sapphire", price: 600, seats: 32, turnover: 19200, upgrade: 2400, profit: 16800 },
+  { rank: 5, name: "X5", tier: "Ruby", price: 2400, seats: 64, turnover: 153600, upgrade: 7200, profit: 146400 },
+  { rank: 6, name: "X6", tier: "Emerald", price: 7200, seats: 128, turnover: 921600, upgrade: 21600, profit: 900000 },
+  { rank: 7, name: "X7", tier: "Amethyst", price: 21600, seats: 256, turnover: 5529600, upgrade: 0, profit: 5529600 },
 ];
 
 export const GEN_TABLE = [

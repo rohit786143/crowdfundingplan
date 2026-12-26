@@ -38,6 +38,7 @@ import {
   ADMIN_ADDRESS,
   PROTOCOL_ABI,
   RANK_TABLE,
+  getRankTheme,
   fmtUsdt,
   shortAddr,
   formatOqxId,
@@ -344,13 +345,13 @@ export default function AdminPanelPage() {
       u.address,
       u.sponsor,
       u.joinDateTime,
-      RANK_TABLE[u.currentRank]?.name || `R${u.currentRank}`,
+      RANK_TABLE[u.currentRank]?.name || (u.currentRank === 0 ? "X" : `X${u.currentRank}`),
       u.directCount,
       fmtUsdt(u.totalEarned, decimals),
       fmtUsdt(u.claimableBalance, decimals),
       fmtUsdt(u.reserveTotal, decimals),
       fmtUsdt(u.totalClaimedCash, decimals),
-      u.royaltyTier === 2 ? "R6+ Pool" : u.royaltyTier === 1 ? "R5 Pool" : "None",
+      u.royaltyTier === 2 ? "X6+ Pool" : u.royaltyTier === 1 ? "X5 Pool" : "None",
     ]);
     const csv = [headers, ...rows].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
@@ -893,7 +894,7 @@ export default function AdminPanelPage() {
                       onChange={(e) => setSelectedRankFilter(e.target.value)}
                       className="w-full inset-panel rounded-xl px-4 py-2.5 text-sm font-semibold t-primary focus:outline-none focus:border-blue-500"
                     >
-                      <option value="ALL">All Ranks (Entry R. → R7)</option>
+                      <option value="ALL">All Ranks (X → X7)</option>
                       {RANK_TABLE.map((r) => (
                         <option key={r.rank} value={String(r.rank)}>
                           Rank: {r.name} (${r.price.toLocaleString()})
@@ -954,12 +955,12 @@ export default function AdminPanelPage() {
                               <div className="text-[10px] t-muted">{u.joinDateTime.slice(11)}</div>
                             </td>
                             <td className="py-3 px-3">
-                              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-500/15 border border-blue-500/30 text-blue-500">
+                              <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${getRankTheme(u.currentRank).pillClass}`}>
                                 {RANK_TABLE[u.currentRank]?.name}
                               </span>
                               {u.royaltyTier > 0 && (
                                 <div className="text-[10px] text-amber-500 font-bold mt-0.5">
-                                  {u.royaltyTier === 2 ? "R6+ Royalty" : "R5 Royalty"}
+                                  {u.royaltyTier === 2 ? "X6+ Royalty" : "X5 Royalty"}
                                 </div>
                               )}
                             </td>
@@ -1008,12 +1009,12 @@ export default function AdminPanelPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="p-5 rounded-xl inset-panel space-y-2">
-                    <div className="text-xs font-bold text-blue-500 uppercase">Tier 1: R5 Pool (2.5% of Claims)</div>
+                    <div className="text-xs font-bold text-rose-400 uppercase">Tier 1: X5 Pool (2.5% of Claims)</div>
                     <div className="text-3xl font-extrabold font-mono t-primary">
                       ${fmtUsdt(stats?.royaltyPoolR5, decimals, 4)}
                     </div>
                     <div className="text-xs font-medium t-secondary">
-                      Qualified R5 Leaders (≥10 Directs &amp; R5): <b className="font-mono text-amber-500">{r5Leaders.length}</b>
+                      Qualified X5 Leaders (≥10 Directs &amp; X5): <b className="font-mono text-amber-500">{r5Leaders.length}</b>
                     </div>
                     {r5Leaders.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 pt-1">
@@ -1027,12 +1028,12 @@ export default function AdminPanelPage() {
                   </div>
 
                   <div className="p-5 rounded-xl inset-panel space-y-2">
-                    <div className="text-xs font-bold text-amber-500 uppercase">Tier 2: R6+ Pool (2.5% of Claims)</div>
+                    <div className="text-xs font-bold text-emerald-400 uppercase">Tier 2: X6+ Pool (2.5% of Claims)</div>
                     <div className="text-3xl font-extrabold font-mono t-primary">
                       ${fmtUsdt(stats?.royaltyPoolR6, decimals, 4)}
                     </div>
                     <div className="text-xs font-medium t-secondary">
-                      Qualified R6+ Leaders (≥10 Directs &amp; R6/R7): <b className="font-mono text-amber-500">{r6Leaders.length}</b>
+                      Qualified X6+ Leaders (≥10 Directs &amp; X6/X7): <b className="font-mono text-amber-500">{r6Leaders.length}</b>
                     </div>
                     {r6Leaders.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 pt-1">

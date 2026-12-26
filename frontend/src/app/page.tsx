@@ -48,6 +48,7 @@ import {
   PROTOCOL_ABI,
   TEST_POOL_ADDRESSES,
   RANK_TABLE,
+  getRankTheme,
   GEN_TABLE,
   GENESIS_ID,
   fmtUsdt,
@@ -649,8 +650,8 @@ function UserAppInner() {
           if (userTierNum === 1 && r5Paid > 0n && r5Cnt > 0) {
             myRows.push({
               category: "royalty",
-              sourceLabel: `R5 Royalty (Day ${args.dayMarker})`,
-              detail: `Cycle #${args.cycleId} • Split among ${r5Cnt} R5 leaders`,
+              sourceLabel: `X5 Royalty (Day ${args.dayMarker})`,
+              detail: `Cycle #${args.cycleId} • Split among ${r5Cnt} X5 leaders`,
               amount: `+$${fmtUsdt(r5Paid / BigInt(r5Cnt), decimals, 4)}`,
               badgeColor: "bg-amber-500/25 text-amber-200 border border-amber-400/50",
               blockNumber: log.blockNumber,
@@ -659,8 +660,8 @@ function UserAppInner() {
           } else if (userTierNum === 2 && r6Paid > 0n && r6Cnt > 0) {
             myRows.push({
               category: "royalty",
-              sourceLabel: `R6+ Royalty (Day ${args.dayMarker})`,
-              detail: `Cycle #${args.cycleId} • Split among ${r6Cnt} R6+ leaders`,
+              sourceLabel: `X6+ Royalty (Day ${args.dayMarker})`,
+              detail: `Cycle #${args.cycleId} • Split among ${r6Cnt} X6+ leaders`,
               amount: `+$${fmtUsdt(r6Paid / BigInt(r6Cnt), decimals, 4)}`,
               badgeColor: "bg-amber-500/25 text-amber-200 border border-amber-400/50",
               blockNumber: log.blockNumber,
@@ -1108,7 +1109,8 @@ function UserAppInner() {
   const previewClaim = claimInput.trim() ? Math.min(Number(claimInput) || 0, availableNum) : availableNum;
   const countdown = getNextRoyaltyCountdown(royaltyData.utc.year, royaltyData.utc.month, royaltyData.utc.day);
   const currentRankIndex = userInfo ? Number(userInfo.currentRank) : 0;
-  const currentRankName = RANK_TABLE[currentRankIndex]?.name || "Entry R.";
+  const currentRankName = RANK_TABLE[currentRankIndex]?.name || "X";
+  const currentRankTheme = getRankTheme(currentRankIndex);
   const nextRankObj = currentRankIndex < 7 ? RANK_TABLE[currentRankIndex + 1] : null;
 
   return (
@@ -1431,7 +1433,7 @@ function UserAppInner() {
                             <span className="text-2xl sm:text-4xl font-black tracking-tight font-mono text-white">
                               {userInfo ? formatOqxId(userInfo.id) : "OQX..."}
                             </span>
-                            <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40">
+                            <span className={`px-2.5 py-0.5 rounded-full text-xs font-mono font-bold border ${currentRankTheme.pillClass}`}>
                               Rank {currentRankName}
                             </span>
                             <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-400/35">
@@ -1504,7 +1506,7 @@ function UserAppInner() {
                             },
                             {
                               cat: "part2" as IncomeCategory,
-                              label: "3. 2×2 Matrix (Entry R. → R7)",
+                              label: "3. 2×2 Matrix (X → X7)",
                               rule: "$10 Entry + Upgrades • 50% Cash + 50% Reserve",
                               val: userInfo?.part2Earned,
                               barColor: "bg-indigo-500",
@@ -1524,7 +1526,7 @@ function UserAppInner() {
                             },
                             {
                               cat: "royalty" as IncomeCategory,
-                              label: "5. Royalty Pool (R5 / R6+)",
+                              label: "5. Royalty Pool (X5 / X6+)",
                               rule: "5% of Claims (2.5% + 2.5%) • 10 / 20 / 30",
                               val: userInfo?.royaltyEarned,
                               barColor: "bg-amber-500",
@@ -1762,7 +1764,7 @@ function UserAppInner() {
                           </div>
                         </div>
                         <div className="p-3 rounded-xl inset-panel">
-                          <div className="text-[11px] font-semibold t-muted">Live R5 + R6 Pools</div>
+                          <div className="text-[11px] font-semibold t-muted">Live X5 + X6 Pools</div>
                           <div className="font-mono font-bold text-sm text-amber-500 mt-0.5">
                             ${fmtUsdt(royaltyData.r5Pool + royaltyData.r6Pool, decimals, 2)}
                           </div>
@@ -1813,18 +1815,22 @@ function UserAppInner() {
                       const canUpgrade = !isActive && r.rank > 0 && prevActive;
                       const pct = Math.min(100, Math.round((seats / r.seats) * 100));
 
+                      const rankTheme = getRankTheme(r.rank);
                       return (
                         <motion.div
                           key={r.rank}
                           whileHover={{ y: -3 }}
                           className={`smart-card rounded-2xl p-5 flex flex-col justify-between ${
-                            isActive ? "ring-1 ring-emerald-500/60" : ""
+                            isActive ? `ring-1 ${rankTheme.borderClass}` : ""
                           }`}
                         >
                           <div className="space-y-3">
-                            <div className="flex items-center justify-between">
-                              <span className="font-extrabold text-base t-primary">{r.name}</span>
-                              <span className="font-mono text-xs font-bold text-blue-500 bg-blue-500/10 border border-blue-500/25 px-2.5 py-0.5 rounded-full">
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex items-center gap-2.5">
+                                <RankEmblem3D rankName={r.name} rankIndex={r.rank} size="sm" locked={!isActive} />
+                                <span className="font-extrabold text-base t-primary leading-tight">{r.name}</span>
+                              </div>
+                              <span className={`font-mono text-xs font-bold border px-2.5 py-0.5 rounded-full ${rankTheme.pillClass}`}>
                                 ${r.price.toLocaleString()}
                               </span>
                             </div>
@@ -2011,22 +2017,22 @@ function UserAppInner() {
                 >
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="smart-card rounded-2xl p-5">
-                      <div className="text-xs font-bold text-blue-500">Tier 1: R5 Pool (2.5%)</div>
+                      <div className="text-xs font-bold text-rose-400">Tier 1: X5 Pool (2.5%)</div>
                       <div className="text-2xl font-extrabold font-mono t-primary mt-1">
                         ${fmtUsdt(royaltyData.r5Pool, decimals, 4)}
                       </div>
                       <div className="text-xs t-secondary mt-1">
-                        Leaders: <b className="font-mono text-amber-500">{royaltyData.r5Count}</b> • ≥10 Directs & R5
+                        Leaders: <b className="font-mono text-amber-500">{royaltyData.r5Count}</b> • ≥10 Directs & X5
                       </div>
                     </div>
 
                     <div className="smart-card rounded-2xl p-5">
-                      <div className="text-xs font-bold text-amber-500">Tier 2: R6+ Pool (2.5%)</div>
+                      <div className="text-xs font-bold text-emerald-400">Tier 2: X6+ Pool (2.5%)</div>
                       <div className="text-2xl font-extrabold font-mono t-primary mt-1">
                         ${fmtUsdt(royaltyData.r6Pool, decimals, 4)}
                       </div>
                       <div className="text-xs t-secondary mt-1">
-                        Leaders: <b className="font-mono text-amber-500">{royaltyData.r6Count}</b> • ≥10 Directs & R6+
+                        Leaders: <b className="font-mono text-amber-500">{royaltyData.r6Count}</b> • ≥10 Directs & X6+
                       </div>
                     </div>
 

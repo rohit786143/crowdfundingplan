@@ -14,7 +14,7 @@ import {
   Sun,
   Moon,
 } from "lucide-react";
-import { shortAddr, formatOqxId, publicClient, PROTOCOL_ADDRESS, PROTOCOL_ABI, RANK_TABLE } from "@/lib/protocol";
+import { shortAddr, formatOqxId, publicClient, PROTOCOL_ADDRESS, PROTOCOL_ABI, RANK_TABLE, getRankTheme } from "@/lib/protocol";
 import { useThemeMode } from "@/components/Providers";
 
 /**
@@ -265,29 +265,234 @@ export function CrowdfundingOrbitCore() {
 }
 
 /**
- * Clean Metallic Rank Badge.
+ * 3D Metallic X-Coin Rank Badge (Bronze X → Silver X1 → Gold X2 → Diamond X3 → Sapphire X4 → Ruby X5 → Emerald X6 → Amethyst X7).
+ * Modeled with a dark brushed-metal bezel, glowing tier ring, concentric circuit arcs, and a sculpted 3D X emblem.
  */
-export function RankEmblem3D({ rankName, rankIndex }: { rankName: string; rankIndex: number }) {
-  const isElite = rankIndex >= 5;
+export function RankEmblem3D({
+  rankName,
+  rankIndex,
+  size = "lg",
+  locked = false,
+}: {
+  rankName: string;
+  rankIndex: number;
+  size?: "sm" | "md" | "lg";
+  locked?: boolean;
+}) {
+  const theme = getRankTheme(rankIndex);
+  const uid = `oqx-xbadge-${rankIndex}-${size}`;
+  const coinDim = size === "sm" ? "w-14 h-14" : size === "md" ? "w-20 h-20" : "w-24 h-24 sm:w-28 sm:h-28";
+
+  // 48 subtle outer bezel ticks around the coin rim
+  const ticks = Array.from({ length: 48 }, (_, i) => i * 7.5);
+
   return (
     <motion.div
-      whileHover={{ scale: 1.06 }}
-      className="relative flex items-center justify-center shrink-0 w-16 h-16 p-1.5"
+      whileHover={{ scale: 1.06, rotate: 1.5 }}
+      transition={{ type: "spring", stiffness: 260, damping: 18 }}
+      className={`relative flex flex-col items-center justify-center shrink-0 select-none ${
+        locked ? "opacity-55 grayscale-[35%]" : ""
+      }`}
     >
-      <span
-        className={`absolute inset-0 rounded-full border border-dashed animate-spin-slow ${
-          isElite ? "border-amber-400/60" : "border-blue-400/55"
-        }`}
-      />
+      {/* Ambient outer halo in the rank's metallic color */}
       <div
-        className={`relative w-12 h-12 rounded-2xl flex flex-col items-center justify-center font-black shadow-lg border ${
-          isElite
-            ? "bg-gradient-to-br from-amber-400 via-amber-500 to-orange-600 border-amber-300/70 text-slate-950"
-            : "bg-gradient-to-br from-blue-500 to-indigo-600 border-blue-300/50 text-white"
-        }`}
+        className={`relative ${coinDim} flex items-center justify-center`}
+        style={{
+          filter: locked ? "none" : `drop-shadow(0 0 14px ${theme.glow})`,
+        }}
       >
-        {isElite && <Crown className="w-3.5 h-3.5 mb-0.5" />}
-        <span className="text-xs font-mono tracking-tight leading-none">{rankName}</span>
+        <svg viewBox="0 0 160 160" className="w-full h-full overflow-visible" aria-label={`${rankName} ${theme.tier} Badge`}>
+          <defs>
+            {/* Outer dark metallic bezel */}
+            <radialGradient id={`${uid}-bezel`} cx="35%" cy="28%" r="72%">
+              <stop offset="0%" stopColor="#323846" />
+              <stop offset="52%" stopColor="#141821" />
+              <stop offset="100%" stopColor="#07090d" />
+            </radialGradient>
+
+            {/* Inner dark brushed face */}
+            <radialGradient id={`${uid}-face`} cx="50%" cy="42%" r="58%">
+              <stop offset="0%" stopColor="#1e2430" />
+              <stop offset="65%" stopColor="#0d1017" />
+              <stop offset="100%" stopColor="#06080d" />
+            </radialGradient>
+
+            {/* Glowing rank ring gradient */}
+            <linearGradient id={`${uid}-ring`} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor={theme.ringPrimary} />
+              <stop offset="45%" stopColor={theme.ringSecondary} />
+              <stop offset="80%" stopColor={theme.ringPrimary} />
+              <stop offset="100%" stopColor={theme.ringSecondary} />
+            </linearGradient>
+
+            {/* 3D sculpted metallic X gradient */}
+            <linearGradient id={`${uid}-xfill`} x1="15%" y1="10%" x2="85%" y2="90%">
+              <stop offset="0%" stopColor={theme.xGradStart} />
+              <stop offset="48%" stopColor={theme.xGradMid} />
+              <stop offset="100%" stopColor={theme.xGradEnd} />
+            </linearGradient>
+
+            {/* Inner dark carbon core for the X with metallic bevel */}
+            <linearGradient id={`${uid}-xcore`} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#181c26" />
+              <stop offset="55%" stopColor="#090b10" />
+              <stop offset="100%" stopColor="#1a1f2c" />
+            </linearGradient>
+
+            <filter id={`${uid}-glow`} x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="3.2" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          {/* Outer Coin Rim */}
+          <circle cx="80" cy="80" r="76" fill={`url(#${uid}-bezel)`} stroke="#3c4354" strokeWidth="1.5" />
+          <circle cx="80" cy="80" r="71.5" fill="none" stroke="#06080c" strokeWidth="2" />
+
+          {/* Micro notched gear bezel ticks */}
+          <g stroke="#525b6e" strokeWidth="1.2" opacity="0.65">
+            {ticks.map((deg) => (
+              <line
+                key={deg}
+                x1="80"
+                y1="5.5"
+                x2="80"
+                y2="9.5"
+                transform={`rotate(${deg} 80 80)`}
+              />
+            ))}
+          </g>
+
+          {/* Dark Recessed Coin Face */}
+          <circle cx="80" cy="80" r="64" fill={`url(#${uid}-face)`} />
+
+          {/* Intense Glowing Rank Ring */}
+          <circle
+            cx="80"
+            cy="80"
+            r="61.5"
+            fill="none"
+            stroke={`url(#${uid}-ring)`}
+            strokeWidth="3.2"
+            filter={`url(#${uid}-glow)`}
+          />
+          <circle
+            cx="80"
+            cy="80"
+            r="58"
+            fill="none"
+            stroke={theme.ringPrimary}
+            strokeWidth="0.9"
+            strokeOpacity="0.55"
+          />
+
+          {/* Concentric Segmented Tech / Circuit Arcs (like the reference coin) */}
+          <g fill="none" strokeLinecap="round">
+            <circle
+              cx="80"
+              cy="80"
+              r="52"
+              stroke={theme.ringPrimary}
+              strokeWidth="1.4"
+              strokeDasharray="24 10 14 12 32 14"
+              opacity="0.55"
+            />
+            <circle
+              cx="80"
+              cy="80"
+              r="46"
+              stroke="#94a3b8"
+              strokeWidth="1.2"
+              strokeDasharray="16 8 28 10 10 12"
+              opacity="0.4"
+            />
+            <circle
+              cx="80"
+              cy="80"
+              r="40"
+              stroke={theme.ringPrimary}
+              strokeWidth="1.1"
+              strokeDasharray="12 10 20 8"
+              opacity="0.45"
+            />
+            <circle
+              cx="80"
+              cy="80"
+              r="34"
+              stroke="#cbd5e1"
+              strokeWidth="1"
+              strokeDasharray="18 12 8 10"
+              opacity="0.3"
+            />
+          </g>
+
+          {/* Sculpted 3D Stylized X Emblem (Outer Metallic Glow Shell) */}
+          <g filter={`url(#${uid}-glow)`}>
+            {/* Primary diagonal slash (top-left to bottom-right) */}
+            <polygon
+              points="43,44 65,44 117,116 95,116"
+              fill={`url(#${uid}-xfill)`}
+              stroke={theme.xStroke}
+              strokeWidth="1.4"
+              strokeLinejoin="round"
+            />
+            {/* Secondary diagonal slash (top-right to bottom-left, split for depth) */}
+            <polygon
+              points="95,44 117,44 89,80 78,66"
+              fill={`url(#${uid}-xfill)`}
+              stroke={theme.xStroke}
+              strokeWidth="1.4"
+              strokeLinejoin="round"
+            />
+            <polygon
+              points="71,82 82,96 65,116 43,116"
+              fill={`url(#${uid}-xfill)`}
+              stroke={theme.xStroke}
+              strokeWidth="1.4"
+              strokeLinejoin="round"
+            />
+          </g>
+
+          {/* Inner Sculpted Dark Bevel Inset on the X for 3D Coin Depth */}
+          <polygon
+            points="49,48 62,48 111,112 98,112"
+            fill={`url(#${uid}-xcore)`}
+            opacity="0.72"
+          />
+          <polygon
+            points="98,48 111,48 88,76 81,67"
+            fill={`url(#${uid}-xcore)`}
+            opacity="0.68"
+          />
+          <polygon
+            points="72,86 79,95 62,112 49,112"
+            fill={`url(#${uid}-xcore)`}
+            opacity="0.68"
+          />
+
+          {/* Top Specular Shine Highlight */}
+          <path
+            d="M 38 35 A 58 58 0 0 1 122 35"
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="1.3"
+            strokeOpacity="0.28"
+            strokeLinecap="round"
+          />
+        </svg>
+
+        {/* Bottom-right Rank Pill Overlay (X, X1, X2, X3...) */}
+        <span
+          className={`absolute -bottom-1 right-0 px-1.5 py-0.5 rounded-md font-mono font-black tracking-tight border shadow-md backdrop-blur-sm ${
+            size === "sm" ? "text-[9px] leading-none" : "text-[11px] leading-none"
+          } ${theme.pillClass}`}
+          style={{ backgroundColor: "rgba(9, 12, 22, 0.92)" }}
+        >
+          {rankName}
+        </span>
       </div>
     </motion.div>
   );
@@ -311,7 +516,7 @@ const compactWallet = (addr?: string) => {
 };
 
 const shortRankLabel = (rankName: string) =>
-  rankName === "Entry R." ? "E.R." : rankName;
+  rankName === "Entry R." ? "X" : rankName;
 
 /**
  * Clean Forsage-Style 3-Level (1 -> 2 -> 4) Uniform-Box Interactive Drill-Down 2x2 Matrix Tree.

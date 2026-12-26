@@ -6,7 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { RainbowKitProvider, darkTheme, lightTheme } from "@rainbow-me/rainbowkit";
 import "@rainbow-me/rainbowkit/styles.css";
 import { wagmiConfig } from "@/lib/wagmi";
-import { TOP_10_LANGUAGES, type LangCode } from "@/lib/i18n";
+import { TOP_20_LANGUAGES, type LangCode } from "@/lib/i18n";
 
 type ThemeMode = "dark" | "light";
 
@@ -48,7 +48,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     document.documentElement.setAttribute("data-theme", initial);
 
     const savedLang = typeof window !== "undefined" ? localStorage.getItem("oqx_lang") : null;
-    const valid = TOP_10_LANGUAGES.find((l) => l.code === savedLang);
+    const valid = TOP_20_LANGUAGES.find((l) => l.code === savedLang);
     const initialLang: LangCode = valid ? valid.code : "en";
     setLangState(initialLang);
     document.documentElement.lang = initialLang;
@@ -56,7 +56,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   }, []);
 
   const setLang = (code: LangCode) => {
-    const meta = TOP_10_LANGUAGES.find((l) => l.code === code);
+    const meta = TOP_20_LANGUAGES.find((l) => l.code === code);
     const next: LangCode = meta ? meta.code : "en";
     setLangState(next);
     if (typeof window !== "undefined") {
@@ -66,7 +66,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     document.documentElement.dir = meta?.rtl ? "rtl" : "ltr";
   };
 
-  const isRtl = Boolean(TOP_10_LANGUAGES.find((l) => l.code === lang)?.rtl);
+  const isRtl = Boolean(TOP_20_LANGUAGES.find((l) => l.code === lang)?.rtl);
 
   const toggleTheme = () => {
     setTheme((prev) => {
