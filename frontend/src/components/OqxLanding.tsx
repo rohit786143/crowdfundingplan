@@ -24,6 +24,9 @@ import {
   formatOqxId,
   shortAddr,
 } from "@/lib/protocol";
+import { getTranslations } from "@/lib/i18n";
+import { useLanguage } from "@/components/Providers";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import "@/app/oqx-landing.css";
 
 export interface PublicActivityRow {
@@ -64,66 +67,6 @@ interface OqxLandingProps {
   onDisconnectWallet?: () => void;
 }
 
-const NAV_LINKS = [
-  { href: "#home", label: "HOME" },
-  { href: "#about", label: "ABOUT" },
-  { href: "#ecosystem", label: "ECOSYSTEM" },
-  { href: "#how-it-works", label: "HOW IT WORKS" },
-  { href: "#technology", label: "TECHNOLOGY" },
-  { href: "#roadmap", label: "ROADMAP" },
-  { href: "#transparency", label: "TRANSPARENCY" },
-  { href: "#docs", label: "DOCS" },
-  { href: "#community", label: "COMMUNITY" },
-  { href: "#faq", label: "FAQ" },
-];
-
-const FAQ_ITEMS = [
-  {
-    q: "What is OQX Network?",
-    a: "OQX Network (One Quest Xperience) is a connected digital ecosystem on BNB Smart Chain focused on learning, community, Web3 exploration and transparent smart-contract participation.",
-  },
-  {
-    q: "How do I connect my wallet and access the Member Dashboard?",
-    a: "Click Connect Wallet or Get Started. Link your self-custody wallet (SafePal, Trust Wallet, or MetaMask on BNB Smart Chain). Registered wallets enter the Member Dashboard directly; new wallets can activate on-chain using a valid Sponsor ID.",
-  },
-  {
-    q: "Are profits or returns guaranteed?",
-    a: "No. This website makes no promise or guarantee of profit, returns or rewards. Participation is governed solely by deterministic smart-contract logic and independent due diligence.",
-  },
-  {
-    q: "Which blockchain reference is currently shown?",
-    a: "The contract link currently shown is on BNB Smart Chain Testnet for public verification and testing before production mainnet release.",
-  },
-  {
-    q: "Has the smart contract been independently audited?",
-    a: "Contract source code is publicly verifiable on BscScan. Independent third-party audit reports will be published in the Documentation Center once completed.",
-  },
-  {
-    q: "Where can I find official participation documents?",
-    a: "Complete participation terms, fees, risks, eligibility rules and product documentation are organized in the Documentation Center and Transparency sections.",
-  },
-  {
-    q: "Where can I find the OQX roadmap?",
-    a: "The Roadmap section outlines the five phases from Foundation & Vision through Community & Launch Readiness.",
-  },
-  {
-    q: "Where are the whitepaper and participation terms?",
-    a: "The Documentation Center lists the OQX Network Overview, Technical Whitepaper, Four Ecosystem Layers, Contract Reference, Audit Report, Terms & Conditions, Risk Disclosure, and Privacy Policy.",
-  },
-  {
-    q: "Is live network activity displayed here?",
-    a: "Yes. The On-Chain Activity Centre reads live verified events directly from the deployed smart contract on BNB Smart Chain without simulating transactions.",
-  },
-  {
-    q: "How can I contact official OQX support?",
-    a: "Official support channels, community links, and security reminders are maintained in the Community & Support section.",
-  },
-  {
-    q: "Where can I review smart-contract and audit information?",
-    a: "Use the Smart Contract & Audit Details area in the Transparency section to copy the contract address or inspect transactions directly on BscScan.",
-  },
-];
-
 export function OqxLanding({
   totalParticipants,
   activityFeed,
@@ -154,12 +97,27 @@ export function OqxLanding({
   onDisconnectWallet,
 }: OqxLandingProps) {
   const { openConnectModal } = useConnectModal();
+  const { lang } = useLanguage();
+  const t = getTranslations(lang);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [copiedAddr, setCopiedAddr] = useState(false);
   const [showBackTop, setShowBackTop] = useState(false);
   const [showIdPreview, setShowIdPreview] = useState(false);
+
+  const navLinks = [
+    { href: "#home", label: t.nav.home },
+    { href: "#about", label: t.nav.about },
+    { href: "#ecosystem", label: t.nav.ecosystem },
+    { href: "#how-it-works", label: t.nav.howItWorks },
+    { href: "#technology", label: t.nav.technology },
+    { href: "#roadmap", label: t.nav.roadmap },
+    { href: "#transparency", label: t.nav.transparency },
+    { href: "#docs", label: t.nav.docs },
+    { href: "#community", label: t.nav.community },
+    { href: "#faq", label: t.nav.faq },
+  ];
 
   const bscContractUrl = `${EXPLORER_BASE}/address/${PROTOCOL_ADDRESS}`;
   const currentYear = new Date().getFullYear();
@@ -233,12 +191,12 @@ export function OqxLanding({
   }, []);
 
   const headerCtaLabel = !isConnected
-    ? "Connect Wallet"
+    ? t.nav.connectWallet
     : isConnectedRegistered
     ? connectedUserId
       ? formatOqxId(connectedUserId)
-      : "Dashboard"
-    : "Get Started";
+      : t.nav.dashboard
+    : t.nav.getStarted;
 
   return (
     <div className="oqx-ref-page">
@@ -258,7 +216,7 @@ export function OqxLanding({
             className={`main-nav ${menuOpen ? "open" : ""}`}
             id="mainNav"
           >
-            {NAV_LINKS.map((link) => (
+            {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -287,13 +245,14 @@ export function OqxLanding({
                   className="btn btn-outline btn-sm"
                   aria-label="Disconnect wallet"
                 >
-                  Disconnect
+                  {t.nav.disconnect}
                 </button>
               )}
             </div>
           </nav>
 
           <div className="header-actions">
+            <LanguageSwitcher compact />
             <button
               type="button"
               onClick={handlePrimaryConnectClick}
@@ -307,8 +266,8 @@ export function OqxLanding({
                 type="button"
                 onClick={onDisconnectWallet}
                 className="disconnect-btn"
-                title="Disconnect Wallet"
-                aria-label="Disconnect Wallet"
+                title={t.nav.disconnect}
+                aria-label={t.nav.disconnect}
               >
                 <LogOut className="w-3.5 h-3.5" />
               </button>
@@ -343,17 +302,15 @@ export function OqxLanding({
           <div aria-hidden="true" className="hero-orbit" />
           <div className="container">
             <div className="hero-content reveal in-view">
-              <div className="eyebrow">OQX NETWORK</div>
+              <div className="eyebrow">{t.hero.eyebrow}</div>
               <h1>
-                <span>One Quest.</span>
+                <span>{t.hero.h1Line1}</span>
                 <span>
-                  Infinite <span className="gradient-text">Xperience.</span>
+                  {t.hero.h1Line2Prefix}{" "}
+                  <span className="gradient-text">{t.hero.h1Line2Accent}</span>
                 </span>
               </h1>
-              <p className="hero-copy">
-                A connected digital ecosystem for Web3, blockchain innovation and a community built
-                to learn, connect and grow together.
-              </p>
+              <p className="hero-copy">{t.hero.copy}</p>
               <div className="hero-actions">
                 <button
                   type="button"
@@ -361,17 +318,17 @@ export function OqxLanding({
                   className="btn btn-primary"
                 >
                   {isConnected && isConnectedRegistered
-                    ? "Enter Dashboard"
+                    ? t.hero.ctaDashboard
                     : isConnected
-                    ? "Get Started ($25)"
-                    : "Explore OQX"}
+                    ? t.hero.ctaGetStarted
+                    : t.hero.ctaExplore}
                   <span>→</span>
                 </button>
                 <a className="btn btn-outline" href="#about">
-                  <span>▶</span> Discover the Vision
+                  <span>▶</span> {t.hero.ctaVision}
                 </a>
               </div>
-              <p className="hero-footnote">ONE NETWORK. MANY POSSIBILITIES. A SHARED EXPERIENCE.</p>
+              <p className="hero-footnote">{t.hero.footnote}</p>
             </div>
           </div>
         </section>
@@ -391,8 +348,8 @@ export function OqxLanding({
                   </svg>
                 </div>
                 <div>
-                  <div className="feature-label">Global Community</div>
-                  <div className="feature-value">Connect &amp; Collaborate</div>
+                  <div className="feature-label">{t.features[0].label}</div>
+                  <div className="feature-value">{t.features[0].value}</div>
                 </div>
               </div>
 
@@ -404,8 +361,8 @@ export function OqxLanding({
                   </svg>
                 </div>
                 <div>
-                  <div className="feature-label">Web3 &amp; Blockchain</div>
-                  <div className="feature-value">Explore Innovation</div>
+                  <div className="feature-label">{t.features[1].label}</div>
+                  <div className="feature-value">{t.features[1].value}</div>
                 </div>
               </div>
 
@@ -417,8 +374,8 @@ export function OqxLanding({
                   </svg>
                 </div>
                 <div>
-                  <div className="feature-label">Our Principle</div>
-                  <div className="feature-value">Transparency First</div>
+                  <div className="feature-label">{t.features[2].label}</div>
+                  <div className="feature-value">{t.features[2].value}</div>
                 </div>
               </div>
 
@@ -430,8 +387,8 @@ export function OqxLanding({
                   </svg>
                 </div>
                 <div>
-                  <div className="feature-label">One Ecosystem</div>
-                  <div className="feature-value">Four Connected Layers</div>
+                  <div className="feature-label">{t.features[3].label}</div>
+                  <div className="feature-value">{t.features[3].value}</div>
                 </div>
               </div>
             </div>
@@ -445,23 +402,20 @@ export function OqxLanding({
           <div className="container">
             <div className="about-grid">
               <div className="about-copy reveal">
-                <div className="section-kicker">ABOUT OQX NETWORK</div>
+                <div className="section-kicker">{t.about.kicker}</div>
                 <h2 className="section-title">
-                  Understand. Participate.
+                  {t.about.titleLine1}
                   <br />
-                  <span className="gradient-text">Grow Together.</span>
+                  <span className="gradient-text">{t.about.titleAccent}</span>
                 </h2>
-                <p className="section-copy">
-                  OQX Network is a connected digital ecosystem bringing learning, community,
-                  blockchain exploration and digital opportunities into one shared experience.
-                </p>
+                <p className="section-copy">{t.about.copy}</p>
                 <ul className="check-list">
-                  <li>Learn about emerging digital technologies</li>
-                  <li>Connect and collaborate with a global-minded community</li>
-                  <li>Explore each ecosystem layer with clarity</li>
+                  {t.about.bullets.map((b, i) => (
+                    <li key={i}>{b}</li>
+                  ))}
                 </ul>
                 <a className="btn btn-primary" href="#ecosystem">
-                  Discover Our Vision <span>→</span>
+                  {t.about.cta} <span>→</span>
                 </a>
               </div>
               <div className="about-visual reveal">
@@ -470,31 +424,25 @@ export function OqxLanding({
                   src="/images/ref/about-globe.webp"
                 />
                 <div className="visual-caption">
-                  <small>GLOBAL COMMUNITY</small>
-                  <strong>One world. One connected network.</strong>
+                  <small>{t.about.captionSmall}</small>
+                  <strong>{t.about.captionStrong}</strong>
                 </div>
               </div>
             </div>
 
             <div className="challenge-row reveal">
               <div>
-                <div className="section-kicker">THE CHALLENGE</div>
-                <h3>Understand the Digital Revolution</h3>
-                <p>
-                  Complex technology, scattered information and uncertainty can make the digital
-                  world difficult to navigate.
-                </p>
+                <div className="section-kicker">{t.about.challengeKicker}</div>
+                <h3>{t.about.challengeTitle}</h3>
+                <p>{t.about.challengeDesc}</p>
               </div>
               <div aria-hidden="true" className="challenge-arrow">
                 →
               </div>
               <div>
-                <div className="section-kicker">OUR APPROACH</div>
-                <h3>One Connected Ecosystem</h3>
-                <p>
-                  A clearer place to learn, explore, verify information and connect with a
-                  community.
-                </p>
+                <div className="section-kicker">{t.about.approachKicker}</div>
+                <h3>{t.about.approachTitle}</h3>
+                <p>{t.about.approachDesc}</p>
               </div>
             </div>
 
@@ -502,30 +450,13 @@ export function OqxLanding({
               aria-label="OQX mission vision and principles"
               className="about-more-grid reveal"
             >
-              <article className="mini-info-card">
-                <span className="mini-card-kicker">OUR MISSION</span>
-                <h3>Make the digital world easier to explore.</h3>
-                <p>
-                  Bring learning, community and transparent on-chain architecture into one connected
-                  experience built for global accessibility.
-                </p>
-              </article>
-              <article className="mini-info-card">
-                <span className="mini-card-kicker">OUR VISION</span>
-                <h3>One connected network. Many possibilities.</h3>
-                <p>
-                  Build a global ecosystem where people can understand emerging technology, connect
-                  with others and make informed choices.
-                </p>
-              </article>
-              <article className="mini-info-card">
-                <span className="mini-card-kicker">OUR PRINCIPLES</span>
-                <h3>Clarity before participation.</h3>
-                <p>
-                  Learning, openness, independent verification, responsible communication and
-                  community-led collaboration.
-                </p>
-              </article>
+              {t.about.cards.map((c, idx) => (
+                <article key={idx} className="mini-info-card">
+                  <span className="mini-card-kicker">{c.kicker}</span>
+                  <h3>{c.title}</h3>
+                  <p>{c.desc}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -536,16 +467,13 @@ export function OqxLanding({
         <section className="section ecosystem-section" id="ecosystem">
           <div className="container">
             <div className="center-heading reveal">
-              <div className="section-kicker">DISCOVER THE OQX ECOSYSTEM</div>
+              <div className="section-kicker">{t.ecosystem.kicker}</div>
               <h2 className="section-title">
-                Four Powerful Layers.
+                {t.ecosystem.titleLine1}
                 <br />
-                <span className="gradient-text">One Unified Network.</span>
+                <span className="gradient-text">{t.ecosystem.titleAccent}</span>
               </h2>
-              <p>
-                Four connected areas designed to bring learning, participation, blockchain
-                exploration and community into one OQX experience.
-              </p>
+              <p>{t.ecosystem.copy}</p>
             </div>
 
             <div className="ecosystem-grid">
@@ -556,11 +484,11 @@ export function OqxLanding({
                     <path d="M9 17v10l11 6 11-6V17M15 30V20m10 10V20" />
                   </svg>
                 </div>
-                <h3>OQX Trade</h3>
-                <p>Explore the trading layer and learn about digital market concepts.</p>
-                <span className="eco-tag">Trade Layer</span>
+                <h3>{t.ecosystem.cards[0].title}</h3>
+                <p>{t.ecosystem.cards[0].desc}</p>
+                <span className="eco-tag">{t.ecosystem.cards[0].tag}</span>
                 <a className="eco-explore" href="#trade-detail">
-                  Explore layer →
+                  {t.ecosystem.exploreLayer}
                 </a>
               </article>
 
@@ -572,11 +500,11 @@ export function OqxLanding({
                     <path d="M4 34c0-7 4-11 11-11s11 4 11 11M25 24c6-.5 10 3 11 9" />
                   </svg>
                 </div>
-                <h3>OQX Community</h3>
-                <p>Learn, share ideas and grow through collaboration and connection.</p>
-                <span className="eco-tag">People &amp; Learning</span>
+                <h3>{t.ecosystem.cards[1].title}</h3>
+                <p>{t.ecosystem.cards[1].desc}</p>
+                <span className="eco-tag">{t.ecosystem.cards[1].tag}</span>
                 <a className="eco-explore" href="#community-detail">
-                  Explore layer →
+                  {t.ecosystem.exploreLayer}
                 </a>
               </article>
 
@@ -587,11 +515,11 @@ export function OqxLanding({
                     <path d="m5 12 15 9 15-9M20 21v16" />
                   </svg>
                 </div>
-                <h3>OQX Web3</h3>
-                <p>Discover blockchain, smart-contract concepts and digital assets.</p>
-                <span className="eco-tag">Blockchain</span>
+                <h3>{t.ecosystem.cards[2].title}</h3>
+                <p>{t.ecosystem.cards[2].desc}</p>
+                <span className="eco-tag">{t.ecosystem.cards[2].tag}</span>
                 <a className="eco-explore" href="#web3-detail">
-                  Explore layer →
+                  {t.ecosystem.exploreLayer}
                 </a>
               </article>
 
@@ -603,98 +531,48 @@ export function OqxLanding({
                     <path d="M8 10h24M8 30h24" />
                   </svg>
                 </div>
-                <h3>OQX Global</h3>
-                <p>Connect across borders, cultures and ideas for a shared future.</p>
-                <span className="eco-tag">Global Network</span>
+                <h3>{t.ecosystem.cards[3].title}</h3>
+                <p>{t.ecosystem.cards[3].desc}</p>
+                <span className="eco-tag">{t.ecosystem.cards[3].tag}</span>
                 <a className="eco-explore" href="#global-detail">
-                  Explore layer →
+                  {t.ecosystem.exploreLayer}
                 </a>
               </article>
             </div>
 
             <div className="ecosystem-details-wrap" id="ecosystem-details">
               <div className="subsection-heading reveal">
-                <div className="section-kicker">EXPLORE THE LAYERS</div>
-                <h3>One network. Four connected experiences.</h3>
-                <p>
-                  Each layer is engineered to connect education, decentralized Web3 participation,
-                  and global collaboration into one unified protocol.
-                </p>
+                <div className="section-kicker">{t.ecosystem.detailsKicker}</div>
+                <h3>{t.ecosystem.detailsTitle}</h3>
+                <p>{t.ecosystem.detailsCopy}</p>
               </div>
               <div className="detail-grid">
-                <article className="detail-card reveal" id="trade-detail">
-                  <div className="detail-top">
-                    <span className="detail-index">01</span>
-                    <span className="status-pill draft">Ecosystem Layer</span>
-                  </div>
-                  <h3>OQX Trade</h3>
-                  <p className="detail-lead">
-                    Markets, trading concepts and digital asset education.
-                  </p>
-                  <ul>
-                    <li>Market and trading education</li>
-                    <li>Structured digital market awareness</li>
-                    <li>Clear fees, risks and operating terms</li>
-                  </ul>
-                  <a className="panel-link" href="#docs">
-                    Review related documents →
-                  </a>
-                </article>
-
-                <article className="detail-card reveal" id="community-detail">
-                  <div className="detail-top">
-                    <span className="detail-index">02</span>
-                    <span className="status-pill live">Live On-Chain</span>
-                  </div>
-                  <h3>OQX Community</h3>
-                  <p className="detail-lead">A space to learn, exchange ideas and collaborate.</p>
-                  <ul>
-                    <li>Community learning and discussions</li>
-                    <li>Transparent on-chain 2×2 community placement</li>
-                    <li>Direct wallet-to-contract participation</li>
-                  </ul>
-                  <a className="panel-link" href="#community">
-                    Community &amp; support →
-                  </a>
-                </article>
-
-                <article className="detail-card reveal" id="web3-detail">
-                  <div className="detail-top">
-                    <span className="detail-index">03</span>
-                    <span className="status-pill live">BEP-20 Verified</span>
-                  </div>
-                  <h3>OQX Web3</h3>
-                  <p className="detail-lead">
-                    Explore blockchain, smart-contract concepts and digital assets.
-                  </p>
-                  <ul>
-                    <li>Blockchain fundamentals and BNB Smart Chain references</li>
-                    <li>Smart-contract architecture and non-custodial flow</li>
-                    <li>Public BscScan verification &amp; live activity</li>
-                  </ul>
-                  <a className="panel-link" href="#contract-audit">
-                    Contract &amp; audit details →
-                  </a>
-                </article>
-
-                <article className="detail-card reveal" id="global-detail">
-                  <div className="detail-top">
-                    <span className="detail-index">04</span>
-                    <span className="status-pill draft">Global Access</span>
-                  </div>
-                  <h3>OQX Global</h3>
-                  <p className="detail-lead">
-                    A borderless community connected by learning and shared experiences.
-                  </p>
-                  <ul>
-                    <li>Global community and regional participation</li>
-                    <li>24/7 permissionless smart-contract access</li>
-                    <li>Borderless Web3 wallet compatibility</li>
-                  </ul>
-                  <a className="panel-link" href="#community">
-                    Connect with the community →
-                  </a>
-                </article>
+                {[
+                  { id: "trade-detail", href: "#docs", pillClass: "draft" },
+                  { id: "community-detail", href: "#community", pillClass: "live" },
+                  { id: "web3-detail", href: "#contract-audit", pillClass: "live" },
+                  { id: "global-detail", href: "#community", pillClass: "draft" },
+                ].map((meta, idx) => {
+                  const d = t.ecosystem.details[idx];
+                  return (
+                    <article key={meta.id} className="detail-card reveal" id={meta.id}>
+                      <div className="detail-top">
+                        <span className="detail-index">0{idx + 1}</span>
+                        <span className={`status-pill ${meta.pillClass}`}>{d.pill}</span>
+                      </div>
+                      <h3>{d.title}</h3>
+                      <p className="detail-lead">{d.lead}</p>
+                      <ul>
+                        {d.points.map((pt, pIdx) => (
+                          <li key={pIdx}>{pt}</li>
+                        ))}
+                      </ul>
+                      <a className="panel-link" href={meta.href}>
+                        {d.link}
+                      </a>
+                    </article>
+                  );
+                })}
               </div>
             </div>
 
@@ -706,8 +584,7 @@ export function OqxLanding({
                 margin: "18px 0 0",
               }}
             >
-              Ecosystem descriptions are informational. Always verify contract addresses directly on
-              BscScan before interacting.
+              {t.ecosystem.footnote}
             </p>
           </div>
         </section>
@@ -718,105 +595,70 @@ export function OqxLanding({
         <section className="section how-section" id="how-it-works">
           <div className="container">
             <div className="how-title reveal">
-              <div className="section-kicker">HOW OQX WORKS</div>
+              <div className="section-kicker">{t.how.kicker}</div>
               <h2>
-                Simple. Transparent. <span className="gradient-text">Powerful.</span>
+                {t.how.titlePrefix}{" "}
+                <span className="gradient-text">{t.how.titleAccent}</span>
               </h2>
             </div>
 
             <div className="steps-grid">
-              <div className="step reveal">
-                <div className="step-number">1</div>
-                <div>
-                  <h3>Explore</h3>
-                  <p>Discover the OQX vision and ecosystem.</p>
+              {t.how.steps.map((st, idx) => (
+                <div key={idx} className="step reveal">
+                  <div className="step-number">{idx + 1}</div>
+                  <div>
+                    <h3>{st.title}</h3>
+                    <p>{st.desc}</p>
+                  </div>
                 </div>
-              </div>
-              <div className="step reveal">
-                <div className="step-number">2</div>
-                <div>
-                  <h3>Understand</h3>
-                  <p>Learn how each layer is designed to work.</p>
-                </div>
-              </div>
-              <div className="step reveal">
-                <div className="step-number">3</div>
-                <div>
-                  <h3>Verify</h3>
-                  <p>Review official information and on-chain references.</p>
-                </div>
-              </div>
-              <div className="step reveal">
-                <div className="step-number">4</div>
-                <div>
-                  <h3>Participate</h3>
-                  <p>Connect your self-custody wallet to join on-chain.</p>
-                </div>
-              </div>
+              ))}
             </div>
 
             <div className="getting-started-wrap" id="getting-started">
               <div className="subsection-heading reveal">
-                <div className="section-kicker">GETTING STARTED GUIDE</div>
-                <h3>Start with understanding. Move forward with confidence.</h3>
-                <p>
-                  Follow these four steps to verify the smart contract, connect your self-custody
-                  wallet, and access your personal OQX Member Dashboard.
-                </p>
+                <div className="section-kicker">{t.how.guideKicker}</div>
+                <h3>{t.how.guideTitle}</h3>
+                <p>{t.how.guideCopy}</p>
               </div>
 
               <div className="guide-grid">
                 <article className="guide-card reveal">
                   <span className="guide-number">01</span>
-                  <h4>Explore OQX</h4>
-                  <p>
-                    Read the About section and understand the purpose and scope of the OQX
-                    ecosystem.
-                  </p>
-                  <a href="#about">About OQX →</a>
+                  <h4>{t.how.guideCards[0].title}</h4>
+                  <p>{t.how.guideCards[0].desc}</p>
+                  <a href="#about">{t.how.guideCards[0].link}</a>
                 </article>
                 <article className="guide-card reveal">
                   <span className="guide-number">02</span>
-                  <h4>Understand the layers</h4>
-                  <p>
-                    Review the four ecosystem areas and how smart-contract participation connects
-                    them.
-                  </p>
-                  <a href="#ecosystem">Explore ecosystem →</a>
+                  <h4>{t.how.guideCards[1].title}</h4>
+                  <p>{t.how.guideCards[1].desc}</p>
+                  <a href="#ecosystem">{t.how.guideCards[1].link}</a>
                 </article>
                 <article className="guide-card reveal">
                   <span className="guide-number">03</span>
-                  <h4>Read &amp; verify</h4>
-                  <p>
-                    Check documentation, live BNB Smart Chain contract references, and on-chain
-                    activity.
-                  </p>
-                  <a href="#transparency">View transparency →</a>
+                  <h4>{t.how.guideCards[2].title}</h4>
+                  <p>{t.how.guideCards[2].desc}</p>
+                  <a href="#transparency">{t.how.guideCards[2].link}</a>
                 </article>
                 <article className="guide-card reveal">
                   <span className="guide-number">04</span>
-                  <h4>Connect &amp; participate</h4>
-                  <p>
-                    Connect SafePal, Trust Wallet, or MetaMask with a verified Sponsor ID to enter
-                    the ecosystem.
-                  </p>
+                  <h4>{t.how.guideCards[3].title}</h4>
+                  <p>{t.how.guideCards[3].desc}</p>
                   <button
                     type="button"
                     onClick={handlePrimaryConnectClick}
                     className="guide-link"
                   >
                     {isConnected && isConnectedRegistered
-                      ? "Open Member Dashboard →"
-                      : "Connect Wallet →"}
+                      ? t.how.guideCards[3].linkDashboard
+                      : t.how.guideCards[3].linkConnect}
                   </button>
                 </article>
               </div>
 
               <p className="inline-notice">
-                <strong>Live Network Status:</strong> Currently active on{" "}
-                <strong>{NETWORK_LABEL}</strong> ({totalParticipants} verified{" "}
-                {totalParticipants === 1 ? "participant" : "participants"} on-chain). Always verify
-                the contract address on BscScan before signing transactions.
+                <strong>{t.how.noticePrefix}</strong> {NETWORK_LABEL} ({totalParticipants}{" "}
+                {t.transparency.cards.participantsUnit}). {t.how.noticeSuffix}
               </p>
             </div>
           </div>
@@ -829,29 +671,20 @@ export function OqxLanding({
           <div className="container">
             <div className="tech-grid">
               <div className="tech-copy reveal">
-                <div className="section-kicker">OUR TECHNOLOGY</div>
+                <div className="section-kicker">{t.tech.kicker}</div>
                 <h2 className="section-title">
-                  Built on Blockchain.
+                  {t.tech.titleLine1}
                   <br />
-                  Powered by <span className="gradient-text">Innovation.</span>
+                  {t.tech.titlePrefix}{" "}
+                  <span className="gradient-text">{t.tech.titleAccent}</span>
                 </h2>
-                <p>
-                  OQX Network&apos;s technology vision is centred on transparent information,
-                  verifiable on-chain execution and a non-custodial approach to digital innovation.
-                </p>
+                <p>{t.tech.copy}</p>
                 <div className="tech-list">
-                  <div className="tech-item">
-                    <span>✓</span> Blockchain exploration
-                  </div>
-                  <div className="tech-item">
-                    <span>✓</span> Verified smart contracts
-                  </div>
-                  <div className="tech-item">
-                    <span>✓</span> Decentralised architecture
-                  </div>
-                  <div className="tech-item">
-                    <span>✓</span> Security-conscious design
-                  </div>
+                  {t.tech.bullets.map((b, idx) => (
+                    <div key={idx} className="tech-item">
+                      <span>✓</span> {b}
+                    </div>
+                  ))}
                 </div>
               </div>
               <div className="tech-visual reveal">
@@ -859,43 +692,18 @@ export function OqxLanding({
                   alt="OQX digital mascot in a futuristic network environment"
                   src="/images/ref/tech-mascot.webp"
                 />
-                <div className="tech-chip">Technology • Community • Innovation</div>
+                <div className="tech-chip">{t.tech.chip}</div>
               </div>
             </div>
 
             <div className="tech-detail-grid reveal">
-              <article className="tech-detail-card">
-                <span>01 / ACCESS</span>
-                <h3>Access &amp; identity</h3>
-                <p>
-                  Wallet-native onboarding via SafePal, Trust Wallet, or MetaMask with unique
-                  on-chain OQX IDs — no email or central database.
-                </p>
-              </article>
-              <article className="tech-detail-card">
-                <span>02 / CONTRACTS</span>
-                <h3>Smart-contract layer</h3>
-                <p>
-                  Deterministic Solidity smart contracts deployed and publicly verifiable on BscScan
-                  with automated accounting.
-                </p>
-              </article>
-              <article className="tech-detail-card">
-                <span>03 / NETWORK</span>
-                <h3>Blockchain network</h3>
-                <p>
-                  Built for BNB Smart Chain (BEP-20) for low gas fees and fast settlement. Current
-                  active deployment: {NETWORK_LABEL}.
-                </p>
-              </article>
-              <article className="tech-detail-card">
-                <span>04 / SECURITY</span>
-                <h3>Security &amp; review</h3>
-                <p>
-                  Non-custodial architecture where members retain control of their private keys and
-                  verify every transaction on-chain.
-                </p>
-              </article>
+              {t.tech.cards.map((card, idx) => (
+                <article key={idx} className="tech-detail-card">
+                  <span>{card.tag}</span>
+                  <h3>{card.title}</h3>
+                  <p>{card.desc}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -906,75 +714,31 @@ export function OqxLanding({
         <section className="section roadmap-section" id="roadmap">
           <div className="container">
             <div className="center-heading reveal">
-              <div className="section-kicker">THE ROAD AHEAD</div>
+              <div className="section-kicker">{t.roadmap.kicker}</div>
               <h2 className="section-title">
-                The OQX <span className="gradient-text">Roadmap.</span>
+                {t.roadmap.titlePrefix}{" "}
+                <span className="gradient-text">{t.roadmap.titleAccent}</span>
               </h2>
-              <p>
-                Structured rollout phases designed to establish strong community foundations,
-                transparent verification, and global Web3 ecosystem growth.
-              </p>
+              <p>{t.roadmap.copy}</p>
             </div>
 
             <div className="roadmap-grid">
-              <article className="roadmap-card reveal">
-                <span className="roadmap-phase">PHASE 01</span>
-                <span className="status-pill live">Completed</span>
-                <h3>Foundation &amp; Vision</h3>
-                <p>
-                  Brand foundation, public website architecture, ecosystem overview and project
-                  positioning.
-                </p>
-                <small>Core identity &amp; platform live</small>
-              </article>
-
-              <article className="roadmap-card reveal">
-                <span className="roadmap-phase">PHASE 02</span>
-                <span className="status-pill draft">In Progress</span>
-                <h3>Documentation</h3>
-                <p>
-                  Publish the technical overview, product scope, participation terms, fee schedule
-                  and risk disclosures.
-                </p>
-                <small>Documentation Center active</small>
-              </article>
-
-              <article className="roadmap-card reveal">
-                <span className="roadmap-phase">PHASE 03</span>
-                <span className="status-pill live">Testnet Live</span>
-                <h3>Technical Verification</h3>
-                <p>
-                  Confirm network deployment, publish verified contract references and conduct
-                  comprehensive testing.
-                </p>
-                <small>BSC Testnet verified on BscScan</small>
-              </article>
-
-              <article className="roadmap-card reveal">
-                <span className="roadmap-phase">PHASE 04</span>
-                <span className="status-pill draft">Active</span>
-                <h3>Product &amp; Integrations</h3>
-                <p>
-                  Member dashboard, live 2×2 matrix viewer, on-chain income ledger and Web3 wallet
-                  workflows.
-                </p>
-                <small>Connected to live smart contract</small>
-              </article>
-
-              <article className="roadmap-card reveal">
-                <span className="roadmap-phase">PHASE 05</span>
-                <span className="status-pill pending">Upcoming</span>
-                <h3>Community &amp; Launch Readiness</h3>
-                <p>
-                  Global community onboarding, mainnet launch verification and ecosystem expansion.
-                </p>
-                <small>Mainnet launch preparation</small>
-              </article>
+              {t.roadmap.phases.map((p, idx) => {
+                const pillStyle =
+                  idx === 0 || idx === 2 ? "live" : idx === 4 ? "pending" : "draft";
+                return (
+                  <article key={idx} className="roadmap-card reveal">
+                    <span className="roadmap-phase">{p.phase}</span>
+                    <span className={`status-pill ${pillStyle}`}>{p.pill}</span>
+                    <h3>{p.title}</h3>
+                    <p>{p.desc}</p>
+                    <small>{p.note}</small>
+                  </article>
+                );
+              })}
             </div>
 
-            <p className="inline-notice">
-              Roadmap milestones evolve with community testing and security verification priorities.
-            </p>
+            <p className="inline-notice">{t.roadmap.notice}</p>
           </div>
         </section>
 
@@ -984,44 +748,46 @@ export function OqxLanding({
         <section className="section transparency-section" id="transparency">
           <div className="container">
             <div className="transparency-head reveal">
-              <div className="section-kicker">OPEN. VERIFIED. INFORMED.</div>
+              <div className="section-kicker">{t.transparency.kicker}</div>
               <h2 className="section-title">
-                Transparency <span className="gradient-text">Matters.</span>
+                {t.transparency.titlePrefix}{" "}
+                <span className="gradient-text">{t.transparency.titleAccent}</span>
               </h2>
-              <p>
-                Verify every smart-contract reference, on-chain participant count, and live
-                transaction directly on BNB Smart Chain Explorer.
-              </p>
+              <p>{t.transparency.copy}</p>
             </div>
 
             <div className="transparency-grid">
               <div className="transparency-card reveal">
-                <small>Network Reference</small>
+                <small>{t.transparency.cards.networkLabel}</small>
                 <strong className="live-accent">{NETWORK_LABEL}</strong>
-                <p>Active public smart contract deployed and verified.</p>
+                <p>{t.transparency.cards.networkDesc}</p>
               </div>
               <div className="transparency-card reveal">
-                <small>Total Participants</small>
-                <strong className="live-accent">{totalParticipants} Verified IDs</strong>
-                <p>Live on-chain member count read directly from contract.</p>
-              </div>
-              <div className="transparency-card reveal">
-                <small>Independent Audit</small>
-                <strong className="pending">Pending Publication</strong>
-                <p>Source code is verified on BscScan; formal audit report upcoming.</p>
-              </div>
-              <div className="transparency-card reveal">
-                <small>Wallet Connection</small>
+                <small>{t.transparency.cards.participantsLabel}</small>
                 <strong className="live-accent">
-                  {isConnected ? shortAddr(connectedAddress) : "Web3 Ready"}
+                  {totalParticipants} {t.transparency.cards.participantsUnit}
                 </strong>
-                <p>Non-custodial SafePal, Trust Wallet &amp; MetaMask support.</p>
+                <p>{t.transparency.cards.participantsDesc}</p>
+              </div>
+              <div className="transparency-card reveal">
+                <small>{t.transparency.cards.auditLabel}</small>
+                <strong className="pending">{t.transparency.cards.auditVal}</strong>
+                <p>{t.transparency.cards.auditDesc}</p>
+              </div>
+              <div className="transparency-card reveal">
+                <small>{t.transparency.cards.walletLabel}</small>
+                <strong className="live-accent">
+                  {isConnected ? shortAddr(connectedAddress) : t.transparency.cards.walletReady}
+                </strong>
+                <p>{t.transparency.cards.walletDesc}</p>
               </div>
             </div>
 
             <div className="contract-box reveal">
               <div className="contract-meta">
-                <small>{NETWORK_LABEL} Contract Reference</small>
+                <small>
+                  {NETWORK_LABEL} {t.transparency.contractLabel}
+                </small>
                 <div className="contract-address" id="contractAddress">
                   {PROTOCOL_ADDRESS}
                 </div>
@@ -1033,7 +799,7 @@ export function OqxLanding({
                   id="copyAddress"
                   onClick={handleCopyContract}
                 >
-                  {copiedAddr ? "Copied ✓" : "Copy Address"}
+                  {copiedAddr ? t.transparency.copiedBtn : t.transparency.copyBtn}
                 </button>
                 <a
                   className="btn btn-primary btn-sm"
@@ -1041,19 +807,16 @@ export function OqxLanding({
                   rel="noopener noreferrer"
                   target="_blank"
                 >
-                  View Explorer ↗
+                  {t.transparency.explorerBtn}
                 </a>
               </div>
             </div>
 
             <div className="verification-wrap" id="contract-audit">
               <div className="subsection-heading reveal">
-                <div className="section-kicker">SMART CONTRACT &amp; AUDIT DETAILS</div>
-                <h3>Verify the details before interacting.</h3>
-                <p>
-                  Every transaction is recorded immutably on-chain. Inspect the contract address and
-                  explorer logs independently at any time.
-                </p>
+                <div className="section-kicker">{t.transparency.auditKicker}</div>
+                <h3>{t.transparency.auditTitle}</h3>
+                <p>{t.transparency.auditCopy}</p>
               </div>
               <div className="audit-grid">
                 <article className="audit-card">
@@ -1078,7 +841,7 @@ export function OqxLanding({
                 </article>
                 <article className="audit-card">
                   <small>Audit report</small>
-                  <strong className="status-pending">Pending Publication</strong>
+                  <strong className="status-pending">{t.transparency.cards.auditVal}</strong>
                   <p>Third-party security review report will be linked here.</p>
                 </article>
                 <article className="audit-card">
@@ -1093,28 +856,29 @@ export function OqxLanding({
             <div className="activity-wrap" id="live-activity">
               <div className="activity-heading">
                 <div>
-                  <div className="section-kicker">LIVE NETWORK ACTIVITY</div>
-                  <h3>On-chain activity centre.</h3>
-                  <p>
-                    Real-time verified events streamed directly from the deployed smart contract on{" "}
-                    {NETWORK_LABEL}.
-                  </p>
+                  <div className="section-kicker">{t.transparency.activityKicker}</div>
+                  <h3>{t.transparency.activityTitle}</h3>
+                  <p>{t.transparency.activityCopy}</p>
                 </div>
-                <span className="status-pill live">● Live On-Chain Feed</span>
+                <span className="status-pill live">{t.transparency.activityLivePill}</span>
               </div>
 
               <div className="activity-summary">
                 <div>
-                  <small>NETWORK</small>
+                  <small>{t.transparency.activitySummary.network}</small>
                   <strong>{NETWORK_LABEL}</strong>
                 </div>
                 <div>
-                  <small>DATA CONNECTION</small>
-                  <strong className="status-live">Connected (RPC Live)</strong>
+                  <small>{t.transparency.activitySummary.connection}</small>
+                  <strong className="status-live">
+                    {t.transparency.activitySummary.connectedVal}
+                  </strong>
                 </div>
                 <div>
-                  <small>VERIFIED EVENTS</small>
-                  <strong>{activityFeed.length} Recent Tx</strong>
+                  <small>{t.transparency.activitySummary.events}</small>
+                  <strong>
+                    {activityFeed.length} {t.transparency.activitySummary.eventsUnit}
+                  </strong>
                 </div>
               </div>
 
@@ -1122,10 +886,9 @@ export function OqxLanding({
                 <table className="activity-table">
                   <thead>
                     <tr>
-                      <th>BLOCK / TIME</th>
-                      <th>EVENT</th>
-                      <th>TRANSACTION</th>
-                      <th>STATUS</th>
+                      {t.transparency.tableHeaders.map((h, i) => (
+                        <th key={i}>{h}</th>
+                      ))}
                     </tr>
                   </thead>
                   <tbody>
@@ -1134,11 +897,8 @@ export function OqxLanding({
                         <td colSpan={4}>
                           <div className="empty-activity">
                             <span>◎</span>
-                            <strong>No recent transactions to display</strong>
-                            <p>
-                              No transactions or member activity are simulated on this page. Use the
-                              explorer link above to inspect the published contract address.
-                            </p>
+                            <strong>{t.transparency.emptyTitle}</strong>
+                            <p>{t.transparency.emptyDesc}</p>
                           </div>
                         </td>
                       </tr>
@@ -1176,7 +936,7 @@ export function OqxLanding({
                             </a>
                           </td>
                           <td className="tx-cell">
-                            <span className="status-pill live">Confirmed</span>
+                            <span className="status-pill live">{t.transparency.confirmed}</span>
                           </td>
                         </tr>
                       ))
@@ -1194,14 +954,12 @@ export function OqxLanding({
         <section className="section docs-section" id="docs">
           <div className="container">
             <div className="center-heading reveal">
-              <div className="section-kicker">OQX KNOWLEDGE &amp; DOCUMENTS</div>
+              <div className="section-kicker">{t.docs.kicker}</div>
               <h2 className="section-title">
-                Documentation <span className="gradient-text">Center.</span>
+                {t.docs.titlePrefix}{" "}
+                <span className="gradient-text">{t.docs.titleAccent}</span>
               </h2>
-              <p>
-                A central place for the information people should be able to review before taking
-                part in the OQX Network ecosystem.
-              </p>
+              <p>{t.docs.copy}</p>
             </div>
 
             <div className="docs-grid">
@@ -1280,8 +1038,8 @@ export function OqxLanding({
 
             <div className="docs-bottom reveal">
               <div>
-                <strong>Looking for the first steps?</strong>
-                <p>Follow the getting started guide or connect your wallet to enter OQX.</p>
+                <strong>{t.docs.bottomTitle}</strong>
+                <p>{t.docs.bottomDesc}</p>
               </div>
               <button
                 type="button"
@@ -1289,8 +1047,8 @@ export function OqxLanding({
                 className="btn btn-primary btn-sm"
               >
                 {isConnected && isConnectedRegistered
-                  ? "Enter Member Dashboard →"
-                  : "Get Started Guide →"}
+                  ? t.docs.bottomCtaDash
+                  : t.docs.bottomCtaGuide}
               </button>
             </div>
           </div>
@@ -1310,19 +1068,16 @@ export function OqxLanding({
                     <path d="M4 41c0-9 5-14 13-14s13 5 13 14M29 29c8-1 14 4 15 12" />
                   </svg>
                 </div>
-                <h3>Join Our Global Community</h3>
-                <p>
-                  Be part of a growing network of people who want to learn, share knowledge and
-                  explore the future of digital technology together.
-                </p>
+                <h3>{t.community.joinTitle}</h3>
+                <p>{t.community.joinDesc}</p>
                 <button
                   type="button"
                   onClick={handlePrimaryConnectClick}
                   className="btn btn-primary btn-sm"
                 >
                   {isConnected && isConnectedRegistered
-                    ? "Open Member Dashboard"
-                    : "Join OQX Network"}{" "}
+                    ? t.community.joinBtnDash
+                    : t.community.joinBtn}{" "}
                   <span>→</span>
                 </button>
               </article>
@@ -1334,18 +1089,16 @@ export function OqxLanding({
                     <path d="m16 24 6 6 11-13" />
                   </svg>
                 </div>
-                <h3>Community Support</h3>
-                <p>
-                  Find official help and verified updates here. Support contacts and social links
-                  are maintained directly by the OQX Network team.
-                </p>
+                <h3>{t.community.supportTitle}</h3>
+                <p>{t.community.supportDesc}</p>
                 <ul className="transparency-points">
                   <li>Official support email — to be published</li>
                   <li>Telegram / X / YouTube — official links pending</li>
                   <li>Community guidelines — transparency first</li>
                 </ul>
                 <a className="panel-link" href="#contact">
-                  Contact &amp; Support<span> →</span>
+                  {t.community.supportLink}
+                  <span> →</span>
                 </a>
               </article>
             </div>
@@ -1397,20 +1150,17 @@ export function OqxLanding({
           <div className="container">
             <div className="faq-grid">
               <div className="faq-intro reveal">
-                <div className="section-kicker">FREQUENTLY ASKED QUESTIONS</div>
+                <div className="section-kicker">{t.faq.kicker}</div>
                 <h2 className="section-title">
-                  Everything you
+                  {t.faq.titleLine1}
                   <br />
-                  <span className="gradient-text">need to know.</span>
+                  <span className="gradient-text">{t.faq.titleAccent}</span>
                 </h2>
-                <p>
-                  Clear answers help people explore the OQX Network ecosystem with confidence and
-                  make informed decisions.
-                </p>
+                <p>{t.faq.copy}</p>
               </div>
 
               <div className="faq-list reveal">
-                {FAQ_ITEMS.map((item, idx) => {
+                {t.faq.items.map((item, idx) => {
                   const isOpen = openFaq === idx;
                   return (
                     <div key={idx} className={`faq-item ${isOpen ? "open" : ""}`}>
@@ -1439,25 +1189,22 @@ export function OqxLanding({
           <div className="container">
             <div className="cta-panel reveal">
               <div className="section-kicker" style={{ justifyContent: "center" }}>
-                YOUR JOURNEY STARTS WITH A QUEST
+                {t.finalCta.kicker}
               </div>
               <h2>
-                Your Journey. Your Quest.
+                {t.finalCta.titleLine1}
                 <br />
-                <span className="gradient-text">Your Xperience.</span>
+                <span className="gradient-text">{t.finalCta.titleAccent}</span>
               </h2>
-              <p>
-                Discover the OQX vision and explore a connected digital ecosystem built around
-                learning, community and on-chain innovation.
-              </p>
+              <p>{t.finalCta.copy}</p>
               <button
                 type="button"
                 onClick={handlePrimaryConnectClick}
                 className="btn btn-primary"
               >
                 {isConnected && isConnectedRegistered
-                  ? "Enter Member Dashboard"
-                  : "Explore OQX"}{" "}
+                  ? t.finalCta.btnDash
+                  : t.finalCta.btnExplore}{" "}
                 <span>→</span>
               </button>
             </div>
@@ -1477,43 +1224,38 @@ export function OqxLanding({
               <span className="brand-tagline">ONE QUEST XPERIENCE</span>
             </a>
             <nav aria-label="Footer navigation" className="footer-links">
-              <a href="#home">Home</a>
-              <a href="#about">About</a>
-              <a href="#ecosystem">Ecosystem</a>
-              <a href="#how-it-works">How It Works</a>
-              <a href="#technology">Technology</a>
-              <a href="#roadmap">Roadmap</a>
-              <a href="#transparency">Transparency</a>
-              <a href="#docs">Documentation</a>
-              <a href="#community">Community</a>
-              <a href="#faq">FAQ</a>
+              {navLinks.map((link) => (
+                <a key={link.href} href={link.href}>
+                  {link.label}
+                </a>
+              ))}
             </nav>
           </div>
 
           <div className="footer-extra">
             <div>
-              <strong>SUPPORT &amp; POLICIES</strong>
-              <a href="#contact">Contact &amp; Support</a>
+              <strong>{t.footer.supportHeading}</strong>
+              <a href="#contact">{t.community.supportLink}</a>
               <a href="#privacy">Privacy Policy</a>
               <a href="#terms">Terms &amp; Conditions</a>
               <a href="#risk-disclosure">Risk Disclosure</a>
             </div>
             <div>
-              <strong>NETWORK &amp; VERIFICATION</strong>
+              <strong>{t.footer.networkHeading}</strong>
               <a href="#contract-audit">Smart Contract &amp; Audit</a>
               <a href="#live-activity">Live Network Activity</a>
               <a href={bscContractUrl} rel="noopener noreferrer" target="_blank">
                 BscScan Explorer ↗
               </a>
-              <Link href="/admin">Admin Panel</Link>
+              <Link href="/admin">{t.footer.adminPanel}</Link>
             </div>
           </div>
 
           <div className="footer-bottom">
-            <span>© {currentYear} OQX Network. All rights reserved.</span>
             <span>
-              Non-custodial BNB Smart Chain protocol • No investment or return guarantees.
+              © {currentYear} {t.footer.rights}
             </span>
+            <span>{t.footer.disclaimer}</span>
           </div>
         </div>
       </footer>
@@ -1557,13 +1299,9 @@ export function OqxLanding({
                   />
                   <div>
                     <h3 className="text-base font-extrabold text-white">
-                      {modalTab === "register"
-                        ? "OQX On-Chain Activation"
-                        : "Connect to OQX Dashboard"}
+                      {modalTab === "register" ? t.modal.titleRegister : t.modal.titleConnect}
                     </h3>
-                    <p className="text-[11px] text-[#858aa6]">
-                      SafePal • Trust Wallet • MetaMask (BEP-20)
-                    </p>
+                    <p className="text-[11px] text-[#858aa6]">{t.modal.subtitle}</p>
                   </div>
                 </div>
                 <button
@@ -1612,12 +1350,9 @@ export function OqxLanding({
                   </div>
                   <div>
                     <h4 className="text-lg font-extrabold text-white">
-                      {justRegistered
-                        ? "Registration Verified On-Chain!"
-                        : "Wallet Recognized On-Chain"}
+                      {justRegistered ? t.modal.verifiedTitle : t.modal.recognizedTitle}
                     </h4>
                     <p className="text-xs text-[#b2b5c9] mt-1">
-                      Connected Wallet:{" "}
                       <span className="font-mono text-[#00c9f4] font-bold">
                         {shortAddr(connectedAddress)}
                       </span>
@@ -1634,7 +1369,7 @@ export function OqxLanding({
                     style={{ width: "100%", padding: "14px 20px" }}
                   >
                     <LogIn className="w-4 h-4" />
-                    Connect &amp; Enter Member Dashboard
+                    {t.modal.enterDashboard}
                   </button>
                 </div>
               ) : (
@@ -1686,11 +1421,13 @@ export function OqxLanding({
                   {/* Step 1: Wallet Connection Status */}
                   <div className="p-3.5 rounded-xl bg-white/[0.04] border border-white/10 space-y-2.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-[#b2b5c9]">1. Self-Custody Wallet</span>
+                      <span className="font-bold text-[#b2b5c9]">{t.modal.walletStep}</span>
                       {isConnected ? (
-                        <span className="text-[#61e6c2] font-mono font-bold">● Connected</span>
+                        <span className="text-[#61e6c2] font-mono font-bold">
+                          {t.modal.connected}
+                        </span>
                       ) : (
-                        <span className="text-amber-400 font-semibold">Not Connected</span>
+                        <span className="text-amber-400 font-semibold">{t.modal.notConnected}</span>
                       )}
                     </div>
                     {isConnected ? (
@@ -1717,7 +1454,7 @@ export function OqxLanding({
                         style={{ width: "100%", padding: "11px 16px" }}
                       >
                         <Wallet className="w-4 h-4" />
-                        Connect SafePal / Trust Wallet / MetaMask
+                        {t.modal.connectBtn}
                       </button>
                     )}
                   </div>
@@ -1725,21 +1462,19 @@ export function OqxLanding({
                   {/* Step 2: Sponsor ID + Live Verification Badge */}
                   <div className="space-y-2">
                     <div className="flex items-center justify-between text-xs">
-                      <label className="font-bold text-[#b2b5c9]">
-                        2. Sponsor ID or Wallet Address
-                      </label>
+                      <label className="font-bold text-[#b2b5c9]">{t.modal.sponsorStep}</label>
                       <button
                         type="button"
                         onClick={() => setSponsorInput("OQX123456")}
                         className="text-[#00c9f4] hover:underline font-bold"
                       >
-                        Use Genesis (OQX123456)
+                        {t.modal.useGenesis}
                       </button>
                     </div>
                     <input
                       value={sponsorInput}
                       onChange={(e) => setSponsorInput(e.target.value)}
-                      placeholder="Enter Sponsor ID (e.g. OQX123456) or 0x..."
+                      placeholder={t.modal.sponsorPlaceholder}
                       className="w-full rounded-xl px-4 py-3 text-sm font-mono font-bold text-white bg-white/[0.04] border border-white/15 placeholder:text-white/35 focus:outline-none focus:border-[#00c9f4]"
                     />
                     {verifiedSponsor ? (
@@ -1768,7 +1503,7 @@ export function OqxLanding({
                     style={{ width: "100%", padding: "14px 20px" }}
                   >
                     <UserPlus className="w-4 h-4" />
-                    {loading ? "Confirming On-Chain..." : "Activate On-Chain Entry ($25 USDT)"}
+                    {loading ? t.modal.confirmingBtn : t.modal.activateBtn}
                   </button>
 
                   {/* Optional Read-Only ID Preview */}
@@ -1779,7 +1514,7 @@ export function OqxLanding({
                       className="text-[11px] font-semibold text-[#858aa6] hover:text-white flex items-center gap-1 mx-auto"
                     >
                       <Lock className="w-3 h-3" />
-                      {showIdPreview ? "Hide ID Preview" : "Preview / Inspect Account by ID"}
+                      {showIdPreview ? t.modal.previewHide : t.modal.previewShow}
                     </button>
                     {showIdPreview && (
                       <div className="mt-3 flex gap-2">
@@ -1795,7 +1530,7 @@ export function OqxLanding({
                           disabled={loading}
                           className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold"
                         >
-                          View
+                          {t.modal.viewBtn}
                         </button>
                       </div>
                     )}
