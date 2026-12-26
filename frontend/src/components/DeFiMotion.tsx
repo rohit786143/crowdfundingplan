@@ -429,49 +429,100 @@ export function RankEmblem3D({
             />
           </g>
 
-          {/* Sculpted 3D Stylized X Emblem (Outer Metallic Glow Shell) */}
-          <g filter={`url(#${uid}-glow)`}>
-            {/* Primary diagonal slash (top-left to bottom-right) */}
-            <polygon
-              points="43,44 65,44 117,116 95,116"
-              fill={`url(#${uid}-xfill)`}
-              stroke={theme.xStroke}
-              strokeWidth="1.4"
-              strokeLinejoin="round"
-            />
-            {/* Secondary diagonal slash (top-right to bottom-left, split for depth) */}
-            <polygon
-              points="95,44 117,44 89,80 78,66"
-              fill={`url(#${uid}-xfill)`}
-              stroke={theme.xStroke}
-              strokeWidth="1.4"
-              strokeLinejoin="round"
-            />
-            <polygon
-              points="71,82 82,96 65,116 43,116"
-              fill={`url(#${uid}-xfill)`}
-              stroke={theme.xStroke}
-              strokeWidth="1.4"
-              strokeLinejoin="round"
-            />
-          </g>
+          {/* Sculpted 3D Stylized X (and Rank Number 1-7 beside X in the same metallic rank color) */}
+          {(() => {
+            const hasDigit = rankIndex >= 1;
+            const digit = hasDigit ? String(rankIndex) : "";
+            const xTransform = hasDigit
+              ? "translate(80 80) translate(-19 0) scale(0.76) translate(-80 -80)"
+              : undefined;
 
-          {/* Inner Sculpted Dark Bevel Inset on the X for 3D Coin Depth */}
-          <polygon
-            points="49,48 62,48 111,112 98,112"
-            fill={`url(#${uid}-xcore)`}
-            opacity="0.72"
-          />
-          <polygon
-            points="98,48 111,48 88,76 81,67"
-            fill={`url(#${uid}-xcore)`}
-            opacity="0.68"
-          />
-          <polygon
-            points="72,86 79,95 62,112 49,112"
-            fill={`url(#${uid}-xcore)`}
-            opacity="0.68"
-          />
+            return (
+              <g>
+                {/* Sculpted X Emblem */}
+                <g transform={xTransform}>
+                  <g filter={`url(#${uid}-glow)`}>
+                    {/* Primary diagonal slash (top-left to bottom-right) */}
+                    <polygon
+                      points="43,44 65,44 117,116 95,116"
+                      fill={`url(#${uid}-xfill)`}
+                      stroke={theme.xStroke}
+                      strokeWidth="1.5"
+                      strokeLinejoin="round"
+                    />
+                    {/* Secondary diagonal slash (top-right to bottom-left, split for depth) */}
+                    <polygon
+                      points="95,44 117,44 89,80 78,66"
+                      fill={`url(#${uid}-xfill)`}
+                      stroke={theme.xStroke}
+                      strokeWidth="1.5"
+                      strokeLinejoin="round"
+                    />
+                    <polygon
+                      points="71,82 82,96 65,116 43,116"
+                      fill={`url(#${uid}-xfill)`}
+                      stroke={theme.xStroke}
+                      strokeWidth="1.5"
+                      strokeLinejoin="round"
+                    />
+                  </g>
+
+                  {/* Inner Sculpted Dark Bevel Inset on the X for 3D Coin Depth */}
+                  <polygon
+                    points="49,48 62,48 111,112 98,112"
+                    fill={`url(#${uid}-xcore)`}
+                    opacity="0.72"
+                  />
+                  <polygon
+                    points="98,48 111,48 88,76 81,67"
+                    fill={`url(#${uid}-xcore)`}
+                    opacity="0.68"
+                  />
+                  <polygon
+                    points="72,86 79,95 62,112 49,112"
+                    fill={`url(#${uid}-xcore)`}
+                    opacity="0.68"
+                  />
+                </g>
+
+                {/* Integrated Metallic Rank Numeral (1–7) right next to X in the exact same rank color */}
+                {hasDigit && (
+                  <g>
+                    <text
+                      x="108"
+                      y="82"
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                      fontSize="58"
+                      fontWeight="900"
+                      fontFamily="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+                      fill={`url(#${uid}-xfill)`}
+                      stroke={theme.xStroke}
+                      strokeWidth="2.6"
+                      strokeLinejoin="round"
+                      paintOrder="stroke fill"
+                      filter={`url(#${uid}-glow)`}
+                    >
+                      {digit}
+                    </text>
+                    <text
+                      x="108"
+                      y="82"
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                      fontSize="58"
+                      fontWeight="900"
+                      fontFamily="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+                      fill={`url(#${uid}-xcore)`}
+                      opacity="0.65"
+                    >
+                      {digit}
+                    </text>
+                  </g>
+                )}
+              </g>
+            );
+          })()}
 
           {/* Top Specular Shine Highlight */}
           <path
@@ -483,16 +534,6 @@ export function RankEmblem3D({
             strokeLinecap="round"
           />
         </svg>
-
-        {/* Bottom-right Rank Pill Overlay (X, X1, X2, X3...) */}
-        <span
-          className={`absolute -bottom-1 right-0 px-1.5 py-0.5 rounded-md font-mono font-black tracking-tight border shadow-md backdrop-blur-sm ${
-            size === "sm" ? "text-[9px] leading-none" : "text-[11px] leading-none"
-          } ${theme.pillClass}`}
-          style={{ backgroundColor: "rgba(9, 12, 22, 0.92)" }}
-        >
-          {rankName}
-        </span>
       </div>
     </motion.div>
   );
