@@ -1462,6 +1462,41 @@ function UserAppInner() {
                       </div>
                     </div>
 
+                    {/* Quick Matrix Upgrade Shortcut Card (Open Tree) */}
+                    <motion.div whileHover={{ y: -2 }} className="smart-card rounded-2xl p-5 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm">
+                            <GitBranch className="w-4 h-4" />
+                          </div>
+                          <div>
+                            <div className="text-sm font-extrabold t-primary">2×2 Matrix Rank: {currentRankName}</div>
+                            <div className="text-xs font-medium t-secondary">
+                              Seats filled: {rankSummary.seatsFilled[currentRankIndex] || 0} / {RANK_TABLE[currentRankIndex]?.seats}
+                            </div>
+                          </div>
+                        </div>
+                        <button
+                          onClick={() => setActiveTab("matrix")}
+                          className="px-3 py-1.5 rounded-lg inset-panel hover:border-blue-500/50 t-primary text-xs font-semibold transition"
+                        >
+                          Open Tree
+                        </button>
+                      </div>
+
+                      {nextRankObj && (
+                        <button
+                          onClick={() => handleSelfUpgrade(nextRankObj.rank, nextRankObj.price)}
+                          disabled={loading || upgradingRank !== null}
+                          className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-sm disabled:opacity-60 transition"
+                        >
+                          {upgradingRank === nextRankObj.rank
+                            ? upgradeStepMsg || `Upgrading ${nextRankObj.name}...`
+                            : `Quick Self-Upgrade to ${nextRankObj.name} ($${nextRankObj.price.toLocaleString()})`}
+                        </button>
+                      )}
+                    </motion.div>
+
                     {/* Crystal-Clear 6-Stream Plan Income Architecture */}
                     <div className="smart-card rounded-2xl p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
                       <div className="space-y-4">
@@ -1697,41 +1732,6 @@ function UserAppInner() {
                           : `Claim USDT (75/10/5/5/5) • $${previewClaim.toFixed(2)}`}
                       </motion.button>
                     </div>
-
-                    {/* Quick Matrix Upgrade Shortcut Card */}
-                    <motion.div whileHover={{ y: -2 }} className="smart-card rounded-2xl p-5 space-y-3">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2.5">
-                          <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm">
-                            <GitBranch className="w-4 h-4" />
-                          </div>
-                          <div>
-                            <div className="text-sm font-extrabold t-primary">2×2 Matrix Rank: {currentRankName}</div>
-                            <div className="text-xs font-medium t-secondary">
-                              Seats filled: {rankSummary.seatsFilled[currentRankIndex] || 0} / {RANK_TABLE[currentRankIndex]?.seats}
-                            </div>
-                          </div>
-                        </div>
-                        <button
-                          onClick={() => setActiveTab("matrix")}
-                          className="px-3 py-1.5 rounded-lg inset-panel hover:border-blue-500/50 t-primary text-xs font-semibold transition"
-                        >
-                          Open Tree
-                        </button>
-                      </div>
-
-                      {nextRankObj && (
-                        <button
-                          onClick={() => handleSelfUpgrade(nextRankObj.rank, nextRankObj.price)}
-                          disabled={loading || upgradingRank !== null}
-                          className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-sm disabled:opacity-60 transition"
-                        >
-                          {upgradingRank === nextRankObj.rank
-                            ? upgradeStepMsg || `Upgrading ${nextRankObj.name}...`
-                            : `Quick Self-Upgrade to ${nextRankObj.name} ($${nextRankObj.price.toLocaleString()})`}
-                        </button>
-                      )}
-                    </motion.div>
 
                     {/* Bottom-Right Fill Card: Global Mono-Line, Royalty & $25 Protocol Pulse */}
                     <motion.div whileHover={{ y: -2 }} className="smart-card rounded-2xl p-5 flex-1 flex flex-col justify-between gap-3.5">
