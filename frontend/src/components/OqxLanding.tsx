@@ -28,7 +28,6 @@ import { getTranslations } from "@/lib/i18n";
 import { useLanguage } from "@/components/Providers";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { NetworkNodesBg } from "@/components/NetworkNodesBg";
-import { HeroGlobeSpinner } from "@/components/HeroGlobeSpinner";
 import "@/app/oqx-landing.css";
 
 export interface PublicActivityRow {
@@ -309,14 +308,13 @@ export function OqxLanding({
           <div className="hero-art">
             <div className="hero-art-stage">
               <picture style={{ width: "100%", height: "100%", display: "block" }}>
-                <source media="(max-width: 560px)" srcSet="/images/ref/hero-mobile-clean.webp" />
+                <source media="(max-width: 560px)" srcSet="/images/ref/hero-mobile.webp" />
                 <img
                   className="hero-art-img"
                   alt="OQX futuristic AI mascot presenting a digital globe"
-                  src="/images/ref/hero-desktop-clean.webp"
+                  src="/images/ref/hero-desktop.webp"
                 />
               </picture>
-              <HeroGlobeSpinner />
             </div>
           </div>
           <div aria-hidden="true" className="hero-orbit" />
