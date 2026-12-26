@@ -1,4 +1,15 @@
 import { getDefaultConfig } from "@rainbow-me/rainbowkit";
+import {
+  safepalWallet,
+  trustWallet,
+  metaMaskWallet,
+  binanceWallet,
+  tokenPocketWallet,
+  okxWallet,
+  coinbaseWallet,
+  rainbowWallet,
+  walletConnectWallet,
+} from "@rainbow-me/rainbowkit/wallets";
 import { http } from "wagmi";
 import { bsc, bscTestnet, hardhat } from "wagmi/chains";
 import deployments from "./deployments.json";
@@ -26,9 +37,30 @@ const orderedChains =
     : ([localHardhat, bscTestnet, bsc] as const);
 
 export const wagmiConfig = getDefaultConfig({
-  appName: "$25 USDT Community Protocol",
+  appName: "OQX Network",
   projectId: process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID || "demo-bsc-community-protocol-id",
   chains: orderedChains,
+  wallets: [
+    {
+      groupName: "Recommended",
+      wallets: [
+        safepalWallet,
+        trustWallet,
+        metaMaskWallet,
+        binanceWallet,
+        walletConnectWallet,
+      ],
+    },
+    {
+      groupName: "More Wallets",
+      wallets: [
+        tokenPocketWallet,
+        okxWallet,
+        coinbaseWallet,
+        rainbowWallet,
+      ],
+    },
+  ],
   transports: {
     [localHardhat.id]: http(
       configuredChainId === 31337
