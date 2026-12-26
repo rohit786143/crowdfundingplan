@@ -673,16 +673,16 @@ html[dir="rtl"] .oqx-ref-page .step:not(:last-child)::after {
 
 .oqx-ref-page .about-visual {
   position: relative;
-  width: min(100%, 520px);
+  width: min(100%, 490px);
   aspect-ratio: 1 / 1;
   min-height: 0;
   height: auto;
   justify-self: center;
-  border-radius: 22px;
-  overflow: hidden;
-  border: 1px solid rgba(132, 131, 215, 0.29);
-  background: #080a16;
-  box-shadow: var(--glow);
+  border-radius: 50%;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
   isolation: isolate;
 }
 
@@ -692,38 +692,38 @@ html[dir="rtl"] .oqx-ref-page .step:not(:last-child)::after {
   min-height: 0;
   object-fit: cover;
   object-position: center center;
-  opacity: 0.95;
+  opacity: 0.98;
   border-radius: 50%;
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(circle, #000 56%, rgba(0, 0, 0, 0.75) 66%, transparent 73%);
+  -webkit-mask-image: radial-gradient(circle, #000 56%, rgba(0, 0, 0, 0.75) 66%, transparent 73%);
   transform-origin: center center;
   animation: oqxGlobeSpin 34s linear infinite;
 }
 
 @keyframes oqxGlobeSpin {
   0% {
-    transform: scale(1.06) rotate(0deg);
+    transform: rotate(0deg);
   }
   100% {
-    transform: scale(1.06) rotate(360deg);
+    transform: rotate(360deg);
   }
 }
 
 .oqx-ref-page .about-visual::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(0deg, rgba(5, 5, 11, 0.75), transparent 55%),
-    linear-gradient(90deg, rgba(5, 5, 11, 0.08), transparent 55%);
+  display: none;
 }
 
 .oqx-ref-page .visual-caption {
   position: absolute;
   z-index: 2;
-  left: 22px;
-  right: 22px;
-  bottom: 19px;
+  left: 0;
+  right: 0;
+  bottom: -14px;
   display: grid;
-  gap: 4px;
+  gap: 3px;
+  text-align: center;
+  pointer-events: none;
 }
 
 .oqx-ref-page .visual-caption small {
