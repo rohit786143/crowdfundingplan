@@ -81,10 +81,10 @@ export function HeroGlobeSpinner() {
           const y1 = Math.min(th - 1, y0 + 1);
           const fy = v - y0;
 
-          // Subtle 3D directional lighting (bright top-left, rich depth on rim)
-          const light = Math.max(0.76, Math.min(1.16, 0.88 + (-dx * 0.22 - dy * 0.18 + nz0 * 0.24)));
-          const edgeFade = r > 0.93 ? Math.max(0, (1.0 - r) / 0.07) : 1.0;
-          const fresnel = Math.pow(1.0 - nz0, 2.8) * 0.78;
+          // Crisp bright 3D directional lighting for crystal-clear continent & city-light visibility
+          const light = Math.max(0.95, Math.min(1.32, 1.08 + (-dx * 0.2 - dy * 0.16 + nz0 * 0.22)));
+          const edgeFade = r > 0.96 ? Math.max(0, (1.0 - r) / 0.04) : 1.0;
+          const fresnel = Math.pow(1.0 - nz0, 3.0) * 0.65;
 
           dstIdx[nPix] = (y * size + x) * 4;
           lonBase[nPix] = lon;
@@ -129,14 +129,19 @@ export function HeroGlobeSpinner() {
           const sh = shadeArr[i];
           const rim = rimGlow[i];
 
-          const r = (tex[i00] * w00 + tex[i10] * w10 + tex[i01] * w01 + tex[i11] * w11) * sh + rim * 55;
-          const g = (tex[i00 + 1] * w00 + tex[i10 + 1] * w10 + tex[i01 + 1] * w01 + tex[i11 + 1] * w11) * sh + rim * 195;
-          const b = (tex[i00 + 2] * w00 + tex[i10 + 2] * w10 + tex[i01 + 2] * w01 + tex[i11 + 2] * w11) * sh + rim * 255;
+          // Crisp contrast & clarity boost while preserving exact Earth colors
+          const rawR = tex[i00] * w00 + tex[i10] * w10 + tex[i01] * w01 + tex[i11] * w11;
+          const rawG = tex[i00 + 1] * w00 + tex[i10 + 1] * w10 + tex[i01 + 1] * w01 + tex[i11 + 1] * w11;
+          const rawB = tex[i00 + 2] * w00 + tex[i10 + 2] * w10 + tex[i01 + 2] * w01 + tex[i11 + 2] * w11;
+
+          const r = ((rawR - 18) * 1.18 + 18) * sh + rim * 48;
+          const g = ((rawG - 18) * 1.18 + 18) * sh + rim * 195;
+          const b = ((rawB - 18) * 1.18 + 18) * sh + rim * 255;
 
           const dIdx = dstIdx[i];
-          out[dIdx] = r > 255 ? 255 : r;
-          out[dIdx + 1] = g > 255 ? 255 : g;
-          out[dIdx + 2] = b > 255 ? 255 : b;
+          out[dIdx] = r < 0 ? 0 : r > 255 ? 255 : r;
+          out[dIdx + 1] = g < 0 ? 0 : g > 255 ? 255 : g;
+          out[dIdx + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
           out[dIdx + 3] = alphaLut[i];
         }
 
