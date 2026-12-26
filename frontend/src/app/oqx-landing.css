@@ -330,14 +330,25 @@ html[dir="rtl"] .oqx-ref-page .step:not(:last-child)::after {
 
 .oqx-ref-page .hero-globe-spinner {
   position: absolute;
-  left: 52.1%;
-  top: 46.1%;
-  width: 24.5%;
+  left: 53.95%;
+  top: 39.2%;
+  width: 20.1%;
   aspect-ratio: 1 / 1;
   transform: translate(-50%, -50%);
-  mix-blend-mode: screen;
+  border-radius: 50%;
   pointer-events: none;
   z-index: 2;
+  animation: oqxHeroGlobeFloat 4.6s ease-in-out infinite;
+}
+
+@keyframes oqxHeroGlobeFloat {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) translateY(0px);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-4px);
+  }
 }
 
 .oqx-ref-page .hero::before {
