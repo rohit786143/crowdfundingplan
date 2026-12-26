@@ -333,14 +333,14 @@ html[dir="rtl"] .oqx-ref-page .step:not(:last-child)::after {
 .oqx-ref-page .hero-globe-spinner {
   position: absolute;
   left: 53.95%;
-  top: 39.2%;
-  width: 18.6%;
+  top: 37.6%;
+  width: 21.4%;
   aspect-ratio: 1 / 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   pointer-events: none;
   z-index: 2;
-  filter: drop-shadow(0 0 18px rgba(0, 201, 244, 0.45));
+  filter: drop-shadow(0 0 22px rgba(0, 201, 244, 0.52));
   animation: oqxHeroGlobeFloat 4.6s ease-in-out infinite;
 }
 
@@ -2197,8 +2197,8 @@ html[dir="rtl"] .oqx-ref-page .step:not(:last-child)::after {
   .oqx-ref-page .hero-globe-spinner {
     display: block;
     left: 53.95%;
-    top: 39.21%;
-    width: 18.6%;
+    top: 37.6%;
+    width: 21.4%;
   }
   .oqx-ref-page .hero::before {
     background: linear-gradient(180deg, #05050b 0%, rgba(5, 5, 11, 0.98) 30%, rgba(5, 5, 11, 0.78) 52%, rgba(5, 5, 11, 0.12) 100%);
@@ -2367,8 +2367,8 @@ html[dir="rtl"] .oqx-ref-page .step:not(:last-child)::after {
   .oqx-ref-page .hero-globe-spinner {
     display: block;
     left: 33.16%;
-    top: 39.21%;
-    width: 26.6%;
+    top: 37.6%;
+    width: 30.6%;
   }
   .oqx-ref-page .hero::before {
     background: linear-gradient(180deg, #05050b 0%, rgba(5, 5, 11, 0.99) 33%, rgba(5, 5, 11, 0.88) 48%, rgba(5, 5, 11, 0.1) 100%);
