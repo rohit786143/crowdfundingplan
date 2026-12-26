@@ -2110,16 +2110,12 @@ html[dir="rtl"] .oqx-ref-page .step:not(:last-child)::after {
 }
 
 @media (max-width: 1050px) and (min-width: 821px) {
-  .oqx-ref-page .hero-art img {
-    height: 92%;
+  .oqx-ref-page .hero-art-stage {
+    height: 100%;
+    aspect-ratio: 1672 / 941;
   }
   .oqx-ref-page .hero-content {
-    max-width: 560px;
-  }
-  .oqx-ref-page .hero::before {
-    background:
-      linear-gradient(90deg, #05050b 0%, rgba(5, 5, 11, 0.97) 30%, rgba(5, 5, 11, 0.72) 51%, rgba(5, 5, 11, 0.16) 83%, rgba(5, 5, 11, 0.12) 100%),
-      linear-gradient(0deg, #05050b 0%, transparent 25%, transparent 82%, rgba(5, 5, 11, 0.35) 100%);
+    max-width: 540px;
   }
 }
 
@@ -2181,23 +2177,28 @@ html[dir="rtl"] .oqx-ref-page .step:not(:last-child)::after {
     inset: auto 0 0;
     height: 60%;
     width: 100%;
-    display: block;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
     mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.7) 26%, #000 48%);
     -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.7) 26%, #000 48%);
   }
   .oqx-ref-page .hero-art-stage {
-    width: 100%;
     height: 100%;
-    aspect-ratio: auto;
-  }
-  .oqx-ref-page .hero-globe-spinner {
-    display: none;
+    width: auto;
+    aspect-ratio: 1672 / 941;
   }
   .oqx-ref-page .hero-art img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 73% center;
+    object-position: center center;
+  }
+  .oqx-ref-page .hero-globe-spinner {
+    display: block;
+    left: 53.95%;
+    top: 39.21%;
+    width: 18.6%;
   }
   .oqx-ref-page .hero::before {
     background: linear-gradient(180deg, #05050b 0%, rgba(5, 5, 11, 0.98) 30%, rgba(5, 5, 11, 0.78) 52%, rgba(5, 5, 11, 0.12) 100%);
@@ -2348,12 +2349,26 @@ html[dir="rtl"] .oqx-ref-page .step:not(:last-child)::after {
     left: 0;
     right: 0;
     width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .oqx-ref-page .hero-art-stage {
+    height: 100%;
+    width: auto;
+    aspect-ratio: 1152 / 941;
   }
   .oqx-ref-page .hero-art img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center center;
+  }
+  .oqx-ref-page .hero-globe-spinner {
+    display: block;
+    left: 33.16%;
+    top: 39.21%;
+    width: 26.6%;
   }
   .oqx-ref-page .hero::before {
     background: linear-gradient(180deg, #05050b 0%, rgba(5, 5, 11, 0.99) 33%, rgba(5, 5, 11, 0.88) 48%, rgba(5, 5, 11, 0.1) 100%);
